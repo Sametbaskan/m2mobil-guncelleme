@@ -3433,11 +3433,16 @@ function updateKW(dt){ const it=S.eq&&S.eq.wing, K=it&&KW[it.id], hb=bones&&bone
   if(!KV.obj||KV.key!==m&&!KV.obj.parent) return;
   if(KV.obj.parent!==playerGroup) playerGroup.add(KV.obj);
   hb.getWorldPosition(_wv1); playerGroup.worldToLocal(_wv1); const k=Math.max(.001,_wv1.y)/131.7;
-  /* Spine2'nin bekleme (idle) duruşuna göre dönüşü: bekleme anında alınan referansa göre fark; kanat gövde eğilip dönünce onunla birlikte döner */
-  const qpg=playerGroup.getWorldQuaternion(new THREE.Quaternion()).invert(), now=qpg.multiply(hb.getWorldQuaternion(new THREE.Quaternion())), qd=new THREE.Quaternion();
-  if(!KV.ref||KV.ref.hb!==hb){ KV.ref={hb,q:null,n:0}; }
-  if(/idle/.test(P.anim||'')&&!P.atk&&!P.dash&&!S.dead&&!P.mounted){ if(!KV.ref.q) KV.ref.q=now.clone(); else if(KV.ref.n<60){ KV.ref.q.slerp(now,.1); KV.ref.n++; } }   // ilk saniyelerde bekleme duruşunun ortalaması
-  if(KV.ref.q) qd.copy(now).multiply(KV.ref.q.clone().invert());
+  /* kanadın yönü gövdeden hesaplanır (referans yakalamadan): X = sol omuz − sağ omuz, Y = Spine2 → boyun (X'e dik), Z = X × Y.
+     Karakter dik dururken bu taban birim matrise eşit; eğilince/dönünce kanat sırtla birlikte döner. Kemik yoksa düz durur. */
+  const qd=new THREE.Quaternion(), bL=bones.LeftShoulder||bones.LeftArm, bR=bones.RightShoulder||bones.RightArm, bN=bones.Neck||bones.Head;
+  if(bL&&bR&&bN){ const vL=bL.getWorldPosition(new THREE.Vector3()), vR=bR.getWorldPosition(new THREE.Vector3()), vN=bN.getWorldPosition(new THREE.Vector3()), vS=hb.getWorldPosition(new THREE.Vector3());
+    playerGroup.worldToLocal(vL); playerGroup.worldToLocal(vR); playerGroup.worldToLocal(vN); playerGroup.worldToLocal(vS);
+    const X=vL.sub(vR).normalize(), Y=vN.sub(vS); Y.addScaledVector(X,-Y.dot(X)).normalize(); const Z=new THREE.Vector3().crossVectors(X,Y).normalize();
+    if(X.lengthSq()>.5&&Y.lengthSq()>.5){ const m=new THREE.Matrix4().makeBasis(X,Y,Z); qd.setFromRotationMatrix(m);
+      const yaw=Math.atan2(-X.z,X.x), qy=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw), tilt=qy.clone().invert().multiply(qd);
+      qd.copy(qy).multiply(new THREE.Quaternion().slerp(tilt,.45));   // gövdenin dönüşü tam, öne/yana eğilmesi yarım: koşarken kanat dik kalır
+      KV.qs=KV.qs||qd.clone(); KV.qs.slerp(qd,Math.min(1,dt*12)); qd.copy(KV.qs); } }
   const back=new THREE.Vector3(0,0,-4).applyQuaternion(qd).multiplyScalar(k);   // 4 cm geride: kalın zırhın içine girmesin
   KV.obj.position.set(_wv1.x+back.x,_wv1.y+back.y,_wv1.z+back.z); KV.obj.quaternion.copy(qd); KV.obj.scale.setScalar(k*(1+.015*Math.sin(time*1.6)));
   KV.obj.visible=!S.dead&&playerGroup.visible; kwGlow(dt,K,it.u|0,k); }
