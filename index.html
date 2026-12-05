@@ -876,7 +876,11 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
     await FS.writeFile({path:'ota_new/state.json',directory:D,encoding:'utf8',recursive:true,data:JSON.stringify({build:R.build,files:Object.fromEntries(need)})});
     await rm('ota_old'); if(cur||await rd('ota/state.json')) await FS.rename({from:'ota',to:'ota_old',directory:D,toDirectory:D}).catch(()=>{});
     await FS.rename({from:'ota_new',to:'ota',directory:D,toDirectory:D}); await rm('ota_old');
+    try{ localStorage.setItem('ota_done',String(R.build)); }catch(e){}
     ui.show('Güncelleme tamam, oyun yeniden açılıyor…',1); setTimeout(()=>location.reload(),600); }
+  try{ const d=localStorage.getItem('ota_done'); if(d){ localStorage.removeItem('ota_done'); const t=document.createElement('div'); t.textContent='✓ Oyun güncellendi ('+new Date(+d*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')';
+    t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 16px;background:rgba(20,16,10,.92);border:1px solid #c9a25a;color:#ffe08a;font:600 14px system-ui,sans-serif;border-radius:4px;transition:opacity .6s';
+    (document.body||document.documentElement).appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),700); },4000); } }catch(e){}
   window.OTA_RUN=run().catch(e=>{ console.warn('[Güncelleme] yapılamadı, mevcut sürümle devam:',e); ui.hide(); });
 })();
 </script>
