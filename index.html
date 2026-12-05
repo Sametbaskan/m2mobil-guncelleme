@@ -849,7 +849,11 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-(function(){ const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return; const FS=C.Plugins&&C.Plugins.Filesystem; if(!FS) return;
+window.OTA_SELF=1796448498;   // yayında bu dosyanın sürümüyle değiştirilir
+(function(){ const C=window.Capacitor;
+  const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
+  if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
+  if(!C||!C.isNativePlatform||!C.isNativePlatform()) return; const FS=C.Plugins&&C.Plugins.Filesystem; if(!FS) return;
   const REPO='Sametbaskan/m2mobil-guncelleme', D='DATA', RAW=s=>'https://raw.githubusercontent.com/'+REPO+'/'+s+'/';
   const ui=(()=>{ let el=null; return { show(t,pct){ if(!el){ el=document.createElement('div'); el.id='otaUI'; el.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(8,6,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#f0dfb0;font:600 15px system-ui,sans-serif';
         el.innerHTML='<div id="otaT"></div><div style="width:min(420px,70vw);height:12px;border:1px solid #8a6d3a;background:#1a140c"><div id="otaB" style="height:100%;width:0;background:linear-gradient(#f2cf7a,#b8862e)"></div></div><div id="otaS" style="font-size:12px;color:#b9a77f"></div>'; document.body.appendChild(el); }
@@ -862,6 +866,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
     const base=await (await fetch('ota-base.json',{cache:'no-store'})).json().catch(()=>null); if(!base) return;
     let cur=await rd('ota/state.json');
     if(cur&&cur.build<base.build){ await rm('ota'); cur=null; }                      // yeni APK, eski güncellemelerden daha yeni
+    if(cur&&(window.OTA_SELF|0)!==cur.build){ let n=0; try{ n=+sessionStorage.getItem('otaRe')||0; sessionStorage.setItem('otaRe',String(n+1)); }catch(e){ n=9; } if(n<2){ location.reload(); return; } }   // eski sayfa açılmışsa güncel olanla yeniden aç
     const sha=(await (await tmo(7000,fetch('https://api.github.com/repos/'+REPO+'/commits/main',{cache:'no-store'}))).json()).sha; if(!sha) return;
     const R=await (await tmo(15000,fetch(RAW(sha)+'manifest.json',{cache:'no-store'}))).json();
     if((R.minApk|0)>(base.apk|0)){ ui.show('Yeni uygulama sürümü gerekli',1); ui.sub('Dokun: indirme sayfası açılır'); document.getElementById('otaUI').onclick=()=>{ location.href=R.apkUrl||('https://github.com/'+REPO+'/releases/latest'); }; return; }
@@ -881,7 +886,8 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
   try{ const d=localStorage.getItem('ota_done'); if(d){ localStorage.removeItem('ota_done'); const t=document.createElement('div'); t.textContent='✓ Oyun güncellendi ('+new Date(+d*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')';
     t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 16px;background:rgba(20,16,10,.92);border:1px solid #c9a25a;color:#ffe08a;font:600 14px system-ui,sans-serif;border-radius:4px;transition:opacity .6s';
     (document.body||document.documentElement).appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),700); },4000); } }catch(e){}
-  window.OTA_RUN=run().catch(e=>{ console.warn('[Güncelleme] yapılamadı, mevcut sürümle devam:',e); ui.hide(); });
+  window.OTA_RUN=run().catch(e=>{ console.warn('[Güncelleme] yapılamadı, mevcut sürümle devam:',e); ui.hide();
+    const t=document.createElement('div'); t.textContent='Güncelleme yapılamadı: '+((e&&e.message)||e); t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 14px;background:rgba(40,10,10,.92);border:1px solid #c05050;color:#ffc0c0;font:600 13px system-ui,sans-serif;border-radius:4px'; (document.body||document.documentElement).appendChild(t); setTimeout(()=>t.remove(),7000); });
 })();
 </script>
 <link rel="stylesheet" href="auth/auth.css">
