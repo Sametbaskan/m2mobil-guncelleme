@@ -1,0 +1,72 @@
+M2 Mobil – Metin2 harita verisi
+
+Kaynak: d1str4ught/m2dev-client (assets/OutdoorA1/metin2_map_a1, Property, Terrain, Zone)
+Dönüştürme: scratchpad araçları m2obj.py (GR2 → GLB), m2map_export.py (yükseklik/döşeme/gölge/su/attr → terrain.bin + map.json)
+
+a1/map.json     doku seti, alanlar, nesne yerleşimi (Metin2 metre), ağaç noktaları (SpeedTree yerine oyunun kendi ağaçları)
+a1/terrain.bin  alan başına: height u16 131², tile u8 258², attr u8 256², su hücreleri u8 128²
+a1/tex/         arazi dokuları (512 px WebP)
+a1/shadow/      pişmiş gölge haritaları (256² WebP)
+a1/models/      bina ve süs nesneleri (GLB, gömülü WebP doku)
+
+Metin2 varlıklarının hakları sahiplerine aittir; bu depo kişisel, ticari olmayan bir hayran projesidir.
+
+npc/            NPC modelleri (GR2 iskeletli → GLB deri + wait/wait1 animasyonları, m2npc.py)
+a1/npc.json     NPC yerleşimi: d1str4ught/m2dev-server share/locale/english/map/metin2_map_a1/npc.txt, adlar mob_names_tr.txt
+mob/            canavar modelleri (stray_dog, wolf, wolf_blue, wolf_gray, wild_boar, red_wild_boar, bear; 8 animasyon)
+a1/regen.json   canavar doğma noktaları: m2dev-server metin2_map_a1/regen.txt [vnum, x, y, sx, sy, adet]
+mob/ (ek)       Boz Ayı (bear_gray), Siyah Ayı (bear_black), Kaplan (tiger), Beyaz Yeminli Asker (bksoldier): taş çağrıları için
+mob/ (ek)       Metin taşı (metinstone_01 + 5 doku), patronlar (mountain_dog_god, wild_boar_god, tiger_god, bear_brown, tiger_big, bkfourth, bkboss), Beyaz Yeminliler (bkarcher, bkknight)
+a1/regen.json   + stone.txt Metin taşları, boss.txt patronları ve grupları (group.txt üyeleriyle açılmış)
+wpn/            Metin2 silahları (110 klasik silah: kılıç, hançer, yay, çift el, çan, yelpaze): d1str4ught/m2dev-client assets/item/ymir work/item/weapon/*.gr2 → GLB (m2wpn.py; köşeler equip kemiğinin yerel uzayında)
+icon/           silah simgeleri: assets/icon/icon/item/<vnum>.tga → WebP
+                silah değerleri (index.html M2W_DATA): m2dev-server share/conf/item_proto.txt + item_names_tr.txt
+../models/<sınıf>/t*,o*,c*.json   silah türü hareket setleri: savaşçı twohand_sword, ninja onehand_sword, şaman bell (m2hero_wset.py)
+../models/<sınıf>/arm/   Metin2 zırh gövdeleri (sınıf/cinsiyet başına 5 model + doku değişimleri; msm ShapeData 3–12): assets/PC|pc2|patch1/ymir work/pc|pc2/<sınıf>/*.gr2 → m2arm.py
+icon/ (ek)      zırh, kask, kalkan, ayakkabı, bilezik, kolye, küpe simgeleri; değerler (index.html M2E_DATA): item_proto.txt + item_names_tr.txt
+                iksir ve ok simgeleri (27001–27006, 08000); satıcı listeleri: m2dev-server sql/player.sql shop_item (9001, 9002, 9003)
+                taş çağrısı: m2dev-server-src src/game/char_state.cpp (__StateIdle_Stone) + group.txt
+b1/, c1/        Joan (Chunjo) ve Pyungmoo (Jinno) köyleri: assets/OutdoorB1|C1/metin2_map_b1|c1 + Zone/ymir work/zone/b|c (m2map_export2.py, m2map_models2.py); npc.json/regen.json: m2dev-server map/metin2_map_b1|c1 (npc, regen, stone, boss + group.txt)
+npc/ (ek)       jinno_patrol_bow, sinsu_patrol_bow
+a3/, b3/, c3/   Jayang (Shinsoo), Bokjung (Chunjo), Bakra (Jinno) 2. köyleri: assets/OutdoorA3|B3|C3 + Zone/ymir work/zone/a|b|c, dungeon/devil_tower|thief_dungeon
+a2/             Seungryong Vadisi: assets/OutdoorA2/map_a2 (sunucuda map_n_threeway)
+regen.json      tüm haritalar: regen 'r' satırları group_group.txt grup havuzundan (olasılığa göre, sabit tohumla) seçilen grubun üyeleri; kayıtlar boşluk ya da sekme ayraçlı okunur
+npc/ (ek)       hunter, musician, old_pirate, peddler, rice_cake_seller, timid_boy, tombstone1, widow, woodcutter, young_merchant, yu_hwa_rang
+mob/ (ek)       Siyah Rüzgar / Fırtına haydutları (thief1-3, thiefboss1-3), maenghwan, bou, gupae, chuhen, Yabaniler (barbarian_*), zehirli örümcekler (spider_poison, spider_redpoison),
+                bksecond, bkthird, orklar (orc_*), Milgyo tarikatı (milgyo_*), giant_scorpion; Gölge Metini çağrıları için çöl canavarları (evil_eye, scorpionman_*, snakeman_*, outlaw)
+                metinstone_06/07/09 dokuları; m2mob.py (motlist WAIT/WALK/RUN/NORMAL_ATTACK/FRONT_DAMAGE/FRONT_DEAD → idle/walk/run/attack/hit/death)
+
+Sesler (m2/snd/): m2dev-client assets Sound, sound_m, sound2, patch2 ve metin2_patch_* ses klasörleri (wav → Ogg Opus mono 32 kb/sn) ve bgm/ (m2bg, login_window, characterselect → Ogg Opus 56 kb/sn).
+snd.json: hareket ses betikleri (.mss) — karakter/silah hareketleri, savaşçı ve suikastçı becerileri, canavar saldırı/hasar/ölüm, arayüz sesleri (root/*.py'deki kullanım yerleri). Üretici: m2tools/m2snd.py.
+
+Beceriler (m2/skill/, m2/icon/50300·50401…50511·50513): simgeler ETC/ymir work/ui/skill/<sınıf>/<hareket>_0N.sub → skill<sınıf>.dds parçası; kitap/Ruh Taşı simgeleri icon/item (item_list.txt).
+Beceri verisi: m2dev-server sql/player.sql skill_proto, sql/common.sql SKILL_POWER_BY_LEVEL, client locale/tr/skilldesc.txt, item_names_tr.txt; kurallar char_skill.cpp ve training_grandmaster_skill.quest.
+
+Sura ve şaman beceri efektleri (models/fx/sura, models/fx/sam): PC/ymir work/pc/<sura|shaman>/effect .mse/.mde/.dds/.msf, fxconv.py ile. Beceri animasyonları models/<sura|surak|sam|samk>/m2_<hareket>.json: pc/pc2 skill .gr2 + .msa (metin2_patch_etc öncelikli), m2tools/m2hero_sk.py. Lisans DOĞRULANMADI.
+desert/         Yongbi Çölü (istemci outdoordesert1/metin2_map_n_desert_01, sunucu metin2_map_n_desert_01): tools/m2harita/m2map.py + m2spawn.py
+                SpeedTree bitkileri (palmiye, kaktüs, aloe) okunamadığı için çölde ağaç noktaları çizilmez; regen.txt'teki 6006 grup satırları (Sv 99-100, Metin2'de yok) alınmadı
+mob/ (ek)       örümcekler (spider_young, spider_nipper, spider_soldier), giant_desert_turtle, misterious_diseased_* (Dayanıklılık Metini çağrıları): m2mob.py
+su              water.wtr yüksekliği i32 × HeightScale (cm): önceki haritalarda 0 okunmuştu, düzeltildi
+snow/           Sohan Dağı (istemci metin2_patch_snow/map_n_snowm_01, sunucu map_n_snowm_01); SpeedTree ağaçları (ladin, kış ağaçları) okunamadığı için ağaç noktaları çizilmez
+flame/          Doyyumhwan (istemci metin2_patch_flame/metin2_map_n_flame_01, sunucu metin2_map_n_flame_01); SpeedTree ağaçları (kurumuş sarmaşık ağaçları) çizilmez
+fdung/          Kor Alev Zindanı (istemci metin2_patch_flame_dungeon/metin2_map_n_flame_dungeon_01, sunucu data/dungeon/flame_dungeon fd_a..fd_f + fd_fild_boss, flame_dungeon.quest konumları); aşama kapıları yok, tüm odalar açık; Cehennem Ateşi Metini yıkılınca Razadör odasına ışınlanma
+mob/ (ek)       fire_ghost1, fire_king1 (w21 doku değişimi), firegolem_soldier/magician/general/boss, yamachun_boss (Razadör); npc/spy1 (Yaralı Asker)
+icon/ (ek)      ateş bölgesi eşyaları (malzemeler, Tecrübe Yüzüğü, Hırsız Eldiveni, Cesaret Pelerini, Kan Hapı, Unutkanlık Kitabı, sandıklar, Geçit Bileti, zindan anahtarları): item_list.txt ikonları
+npc/ (ek)       seal_stone (İsfet Steli), flame_door_npc, bridge_block_chain (zindan kapıları)
+fdung/          regen.json 7. alan = zindan aşaması (1-6 fd_a..fd_f, 7 Razadör odası)
+
+Arayüz (m2/ui/): Valkor'dan kalan altın çerçeve/AI görselleri yerine Metin2 istemci arayüz dokuları — d1str4ught/m2dev-client assets/ETC/ymir work/ui
+                pattern/ (board, thinboard, titlebar, chat_bar, gauge_slot, hpgauge/spgauge), public/ (large/xlarge düğmeler, close, slot_base, check),
+                game/taskbar/ (karakter, envanter, sistem, saldırı, beceri simgeleri), game/windows/ (btn_plus, tab_button_large, money_icon, face_*),
+                minimap/minimap (halka; M/X/−/+ çalışır), intro/loading/gauge_*, intro/select/*_button, intro/empire/empireflag_*
+                .sub parçaları ilgili .dds atlaslarından kesildi, WebP'ye çevrildi (küçük simgeler en yakın komşuyla büyütüldü). ic_blank: taş simge zemininden üretildi.
+                Lisans DOĞRULANMADI (test yerine geçer; yayın öncesi değiştirilecekler listesinde).
+
+login_bg.webp, lg_user/lg_lock/lg_btn.webp: kullanıcının DrakonM2 giriş tasarımından (eski kutular arka plandan silindi); uygulama simgesi (icon/): DrakonM2 logosundan.
+
+Binek ve evcil hayvan modelleri (m2/ride, m2/pet): d1str4ught/m2dev-client içinden GR2 -> GLB dönüştürüldü; bonus değerleri m2dev-server ride*.quest dosyalarından.
+Efsun Nesnesi / Efsun Ekleme ikonları (m2/icon/71084, 71085): d1str4ught/m2dev-client icon/item.
+Karakter seçim/oluşturma ekranı: intro/select/select.jpg, IntroSelect.dds (ejder okları), locale/tr/ui/select (sınıf kanjileri) — d1str4ught/m2dev-client.
+Biyolog Chaegirab ve Seon-Pyeong modelleri (m2/npc/chagirap, backchon) ve görev eşyası ikonları: d1str4ught/m2dev-client; görev kuralları m2dev-server collect_quest_lv*.quest.
+Kostüm zırhları (Kobra Kıyafeti, Azrail Zırhı; models/*/arm/cos_*.json) ve Ejderha Tanrı / Kritik / Delici ikonları: d1str4ught/m2dev-client metin2_patch_etc_costume1 ve icon/item.
+Kanat modeli ve dokuları: models/wing/NOTICE.txt (Wing 379, serbest kullanım).
