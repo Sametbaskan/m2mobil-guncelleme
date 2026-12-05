@@ -854,7 +854,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796511465;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796512168;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
