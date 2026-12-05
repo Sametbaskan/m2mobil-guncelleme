@@ -361,6 +361,11 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 #upgw .t i{position:absolute;right:3px;top:2px;width:13px;height:13px;line-height:12px;font-style:normal;font-size:10px;color:#e8d0a0;border:1px solid #8a7656;background:linear-gradient(#3a2a20,#1a120c);cursor:pointer}
 #upBody{padding:6px 7px 2px}#upBody .n{color:#f6e3a0;font-weight:700;font-size:11px}#upBody .w{color:#fff}#upBody .bad{color:#ff6a5a}#upBody .good{color:#7dff7a}#upBody .bn{color:#8fd3ff}#upBody .p{color:#ffd76a}#upBody .dim{color:#9a8e7a}
 #upBody .row{display:flex;align-items:center;gap:7px;text-align:left;margin:5px 0 3px}#upBody .ic{flex:none;width:34px;height:52px;background:radial-gradient(#2c2219,#140f0b);border:1px solid #6e5a42;display:flex;align-items:center;justify-content:center}#upBody .ic img{max-width:30px;max-height:48px;object-fit:contain}
+#upgw.tr{width:262px;top:max(6px,calc(50vh - 190px));max-height:calc(100vh - 12px);display:flex;flex-direction:column}#upgw.tr.hidden{display:none}#upgw.tr #upBody{padding:6px 8px 0;overflow:auto;min-height:0}
+#upBody .trtop{display:flex;gap:7px;align-items:stretch;margin-bottom:6px}#upBody .tric{flex:none;width:40px;display:flex;align-items:center;justify-content:center;background:#0c0a08;border:1px solid #6e5a42;box-shadow:inset 0 0 0 1px #000}#upBody .tric img{max-width:34px;max-height:100px;object-fit:contain}
+#upBody .trtip{flex:1;min-width:0;padding:4px 3px;background:rgba(0,0,0,.55);border:1px solid #4a3d2e;line-height:13px;font-size:10px}#upBody .trtip .n{font-size:10.5px}#upBody .trtip .at{color:#a6e88a}#upBody .trtip .h{color:#e8d8a8;margin-top:5px}#upBody .trtip .cl{color:#c8c8c8}#upBody .trtip .cl s{text-decoration:none;color:#6a6a6a}
+#upBody .trm{display:flex;align-items:center;gap:8px;margin:2px 0;padding:1px 2px;text-align:left;background:linear-gradient(#211a14,#140f0b);border:1px solid #4a3d2e}#upBody .trm .ic{flex:none;width:26px;height:26px;background:#0c0a08;border:1px solid #6e5a42;display:flex;align-items:center;justify-content:center}#upBody .trm .ic img{max-width:24px;max-height:24px;object-fit:contain}#upBody .trm span{color:#e6e0d0;font-size:11px}
+#upBody .trp{color:#e6e0d0;margin:5px 0 2px}
 #upBody hr{border:0;border-top:1px solid rgba(150,125,90,.45);margin:5px 2px}
 #upBody .res{font-size:13px;font-weight:700;margin:5px 0 2px;letter-spacing:.3px}#upBody .res.ok{color:#7dff7a;text-shadow:0 0 6px rgba(80,255,80,.5)}#upBody .res.no{color:#ff4a3a;text-shadow:0 0 6px rgba(255,60,40,.6);font-size:15px}
 #upBody .gone{color:#ff3a2a;font-weight:700;font-size:12px;animation:upPulse .8s ease-in-out 3}@keyframes upPulse{50%{opacity:.35}}
@@ -768,7 +773,7 @@ body.qsedit #slots .slot{outline-offset:0}
     <button class="rb" id="tmT" aria-label="Menüyü aç" aria-expanded="false"><i>◀</i></button>
   </div>
   <div id="biow" class="win panel hidden"><h2>Biyolog Chaegirab <span class="x" data-close="biow"><img data-ui="close" alt=""></span></h2><div id="bioBody"></div></div>
-  <div id="bsw" class="win panel hidden"><h2>Seon-Pyeong <span class="x" data-close="bsw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="bsKp">0</b><small>Biyolog görevlerinin eşyaları, ruh taşları ve özüt</small></div><div class="avlist" id="bsList"></div></div>
+  <div id="bsw" class="win panel hidden"><h2>Biyolog Malzemeleri <span class="x" data-close="bsw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="bsKp">0</b><small>Biyolog görevlerinin eşyaları, ruh taşları ve özüt</small></div><div class="avlist" id="bsList"></div></div>
   <div id="avw" class="win panel hidden"><h2>Avcı <span class="x" data-close="avw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="avKp">0</b><small>Seviyene yakın canavarlar (en çok 15 seviye altı) puan verir: normal 1 · güçlü 2–3 · Metin taşı 10 · patron 50</small></div><div class="avtabs"><button class="btn on" data-avt="r">Binekler</button><button class="btn" data-avt="p">Evcil Hayvanlar</button><button class="btn" data-avt="c">Kostüm</button></div><div class="avlist" id="avList"></div></div>
   <div id="qsBar" class="hidden"><span>Yuvaları sürükleyip istediğin yere bırak</span><button class="btn" id="qsAdd2">＋ Yuva</button><button class="btn" id="qsDel2">− Yuva</button><button class="btn" id="qsReset">Varsayılan</button><button class="btn" id="qsDone">Bitti</button></div>
   <div id="lcol">
@@ -849,7 +854,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796448904;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796503841;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -3324,14 +3329,14 @@ const bioWaitMs=()=>Math.max(0,bioSt().t-Date.now());
 const bioFmt=ms=>{ const s=Math.ceil(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
 function bioDrink(){ const b=bioSt(), q=BIO[b.s];
   if(!q){ say('Biyolog: bütün görevleri tamamladın.','c-sys'); return; }
-  if(itemCount('m2i71035')<1){ say('Araştırmacının Özütü yok. Seon-Pyeong\'dan alabilirsin.','c-bad'); return; }
+  if(itemCount('m2i71035')<1){ say('Araştırmacının Özütü yok. Biyolog\'un Malzeme Dükkânı\'ndan alabilirsin.','c-bad'); return; }
   if(b.ph!==0||bioWaitMs()<=0){ say('Özüt yalnız teslim beklemesi sürerken işe yarar.','c-bad'); return; }
   takeItem('m2i71035',1); b.t=0; say('Araştırmacının Özütü içildi: bekleme bitti, hemen teslim edebilirsin.','c-xp'); saveGame(); bioRender(); }
 function bioGive(){ const b=bioSt(), q=BIO[b.s]; if(!q) return;
   if(S.lvl<q.lv){ say(`Bu görev için ${q.lv}. seviye gerekli.`,'c-bad'); return; }
-  if(b.ph===1){ const sid='m2i'+q.st; if(itemCount(sid)<1){ say(`${BION[q.st]} gerekli. Bölge canavarlarından nadiren düşer ya da Seon-Pyeong'dan alınır.`,'c-bad'); return; }
+  if(b.ph===1){ const sid='m2i'+q.st; if(itemCount(sid)<1){ say(`${BION[q.st]} gerekli. Bölge canavarlarından nadiren düşer ya da Biyolog'un Malzeme Dükkânı'ndan alınır.`,'c-bad'); return; }
     takeItem(sid,1); bioReward(); return; }
-  const id='m2i'+q.it; if(itemCount(id)<1){ say(`${BION[q.it]} yok. Canavarlardan topla ya da Seon-Pyeong'dan al.`,'c-bad'); return; }
+  const id='m2i'+q.it; if(itemCount(id)<1){ say(`${BION[q.it]} yok. Canavarlardan topla ya da Biyolog'un Malzeme Dükkânı'ndan al.`,'c-bad'); return; }
   if(bioWaitMs()>0){ say(`Biyolog: araştırmam sürüyor, ${bioFmt(bioWaitMs())} sonra gel.`,'c-bad'); return; }
   takeItem(id,1); b.t=Date.now()+BIO_WAIT; b.dr=0;
   { /* kabul şansı %100 (Metin2'de %60 / %10) */ b.n++; if(b.n>=q.n){ if(q.st){ b.ph=1; b.t=0; say(`Biyolog: ${q.n} ${BION[q.it]} tamam! Şimdi bana ${BION[q.st]} getir.`,'c-xp'); } else { b.t=0; bioReward(); return; } }
@@ -3362,9 +3367,10 @@ function bioRender(){ const el=$('bioBody'); if(!el) return; const b=bioSt(), q=
     else h.push(`<p class="bio-i">Araştırma tamam! Bir ödül seç:</p><div class="bio-btns col">${q.ch.map((r,i)=>`<button class="btn" data-bio="pick" data-i="${i}">${bioTxt(r)}</button>`).join('')}</div>`);
     if(b.ph!==2) h.push(`<p class="bio-r">Ödül: ${q.ch?'üç bonustan biri ('+q.ch.map(bioTxt).join(' / ')+')':bioTxt(q.r)}${q.box?' + '+BION[q.box]:''}</p>`); }
   if(S.bioR&&S.bioR.length){ const sum={}; for(const [k,v] of S.bioR) sum[k]=(sum[k]||0)+v; h.push(`<div class="bio-got"><b>Kazanılan kalıcı bonuslar</b>${bioTxt(Object.entries(sum))}</div>`); }
+  h.push('<div class="bio-btns"><button class="btn" data-bio="shop">Malzeme Dükkânı</button></div>');
   el.innerHTML=h.join(''); }
 setInterval(()=>{ const t=$('bioT'); if(!t) return; const w=bioWaitMs(); if(w>0) t.textContent=bioFmt(w); else bioRender(); },1000);
-/* Seon-Pyeong: biyolog malzemeleri canavar puanıyla */
+/* Biyolog Malzeme Dükkânı (eskiden Seon-Pyeong): biyolog malzemeleri canavar puanıyla */
 function bsOpen(){ closeWins(); bsRender(); $('bsw').classList.remove('hidden'); }
 function bsList(){ const L=[]; for(const q of BIO){ L.push([q.it,q.pr,q.lv]); if(q.st) L.push([q.st,q.sp,q.lv]); } L.push([71035,50,0]); return L; }
 function bsRender(){ $('bsKp').textContent=(S.kp|0).toLocaleString('tr-TR'); const cur=BIO[bioSt().s];
@@ -4458,14 +4464,15 @@ $('dpBody').addEventListener('click',e=>{ const c=e.target.closest('[data-di]');
 /* ===================== METİN2 +9 DÖNÜŞÜMÜ (item_proto REFINE · refine_proto 501/610/530; char_item.cpp RefineItem: efsunlar yeni eşyaya geçer, sonuç +0)
    M2TRF: +0 taban vnum → [hedef taban vnum, bedel] · bedel A/B/C: malzemeler + Yang, başarı %100 */
 const M2TRF={140:[270,'A'],150:[280,'A'],200:[470,'B'],240:[200,'A'],270:[460,'B'],280:[470,'B'],1100:[4040,'A'],2140:[2160,'A'],2160:[2370,'B'],3150:[3190,'B'],4040:[1340,'B'],5100:[5330,'A'],5330:[5340,'B'],7140:[7190,'A'],7190:[7370,'B'],11290:[12010,'C'],11490:[12020,'C'],11690:[12030,'C'],11890:[12040,'C'],15160:[15370,'C'],15180:[15390,'C'],15200:[15410,'C'],15220:[15430,'C']};
-const M2TRC={A:{m:[[25040,2],[70031,1]],cost:100000},B:{m:[[25040,2],[70031,3],[51001,200]],cost:50000000},C:{m:[[71129,3],[71123,3]],cost:200000}};
-for(const [v,n,ic,pr,ds] of [[25040,'Kutsama Kağıdı','kutsama_kagidi',150000,'Dönüşüm Ustası\'nda +9 silahları bir üst silaha dönüştürmek için gerekir.'],[70031,'Eskrim Broşürü','eskrim_brosuru',250000,'Dönüşüm Ustası\'nda +9 silah dönüşümünde kullanılır.'],
+const M2TRC={A:{m:[[25040,5],[70031,5],[70253,10],[70254,10]],cost:1000000},B:{m:[[25040,2],[70031,3],[51001,200]],cost:50000000},C:{m:[[71129,3],[71123,3]],cost:200000}};
+for(const [v,n,ic,pr,ds] of [[25040,'Kutsama Kağıdı','kutsama_kagidi',150000,'Seon-Pyeong\'da +9 silahları bir üst silaha dönüştürmek için gerekir.'],[70031,'Eskrim Broşürü','eskrim_brosuru',250000,'Seon-Pyeong\'da +9 silah dönüşümünde kullanılır.'],
+  [70253,'Yeşil Ot','yesil_ot',20000,'Seon-Pyeong\'da 65. seviye +9 silahları dönüştürmek için gerekir.'],[70254,'Mor Ot','mor_ot',20000,'Seon-Pyeong\'da 65. seviye +9 silahları dönüştürmek için gerekir.'],
   [51001,'Enerji Parçası','enerji_parcasi',5000,'Yüksek seviye silah dönüşümünde kullanılan enerji kırığı.'],[71123,'Ejderha Pulu','ejderha_pulu',300000,'+9 zırh ve ayakkabıları bir üst eşyaya dönüştürmek için gerekir.'],[71129,'Ejderha Pençesi','ejderha_pencesi',300000,'+9 zırh ve ayakkabıları bir üst eşyaya dönüştürmek için gerekir.']])
   if(!ITEMS['m2i'+v]) registerItem('m2i'+v,{name:n,icon:`m2/icon/${v}.webp`,slot:null,stack:true,price:pr,desc:ds});   // Metin2 ikonu (icon/item)
 /* Büyülü Metal (25041) ve Işınlama Yüzüğü (70058): Metin2 item_proto/item_names_tr, simgeler istemciden (25041 → icon/item/30064) */
 registerItem('m2i25041',{name:'Büyülü Metal',icon:'m2/icon/25041.webp',slot:null,stack:true,price:500000,desc:'Demircide yükseltmede kullanılırsa eşya yok olmaz: başarısız olursa yalnızca + seviyesi bir düşer.'});
 registerItem('m2i70058',{name:'Işınlama Yüzüğü',icon:'m2/icon/70058.webp',slot:null,stack:false,price:1000000,desc:'Kullanınca harita listesi açılır; nerede olursan ol istediğin haritaya ışınlanırsın. Tükenmez.'});
-const M2TR_GOODS=['m2i25040','m2i70031','m2i51001','m2i71123','m2i71129','m2i25041','m2i70058'];
+const M2TR_GOODS=['m2i25040','m2i70031','m2i70253','m2i70254','m2i51001','m2i71123','m2i71129','m2i25041','m2i70058'];
 
 /* ===== Kor Alev Zindanı ilerlemesi (flame_dungeon.quest): Ateş Diyarı Bekçisi'nden giriş (Sv 100, Geçit Bileti), 60 dk süre,
    Am-heh rastgele bir odayı açar (kapı + iç kapı kalkar): A/C odadaki herkes ölünce · B mühür taşına Altın Dişli Çark (%1 düşer, 1/5 doğru)
@@ -4595,22 +4602,27 @@ const m2ItemId=v=>LEGEND_WEAPONS['m2w'+v]?'m2w'+v:ARMOR_ITEMS['m2e'+v]?'m2e'+v:n
 function m2TrOf(it){ const v=m2Vnum(it), T=v&&M2TRF[v]; if(!T) return null; return {to:T[0],id:m2ItemId(T[0]),c:M2TRC[T[1]]}; }
 let m2TrNPC=null;
 function openM2Trans(ref){ if(UPGW.busy) return; const it=ref&&slotAt(ref), d=it&&ITEMS[it.id];
-  if(!it){ say('Dönüşüm Ustası: Bana +9 bir silah, zırh ya da ayakkabı getir; onu bir üst eşyaya dönüştüreyim.','c-sys'); return; }
-  const T=m2TrOf(it); if(!T){ say(`Dönüşüm Ustası: ${d.name} dönüştürülemez.`,'c-bad'); return; }
-  if((it.u|0)<9){ say(`Dönüşüm Ustası: ${d.name} önce +9 olmalı.`,'c-bad'); return; }
-  if(!T.id){ say(`Dönüşüm Ustası: Bu eşyanın dönüşeceği eşya henüz oyunda yok.`,'c-bad'); return; }
-  UPGW.mode='m2trans'; UPGW.ref=ref; UPGW.it=it; UPGW.res=null; $('upgw').querySelector('.t').firstChild.nodeValue='Dönüşüm'; $('upgw').classList.remove('hidden'); winPos($('upgw'),'upgw'); upgRender(); }
+  if(!it){ say('Seon-Pyeong: Bana +9 bir silah, zırh ya da ayakkabı getir; onu bir üst eşyaya dönüştüreyim.','c-sys'); return; }
+  const T=m2TrOf(it); if(!T){ say(`Seon-Pyeong: ${d.name} dönüştürülemez.`,'c-bad'); return; }
+  if((it.u|0)<9){ say(`Seon-Pyeong: ${d.name} önce +9 olmalı.`,'c-bad'); return; }
+  if(!T.id){ say(`Seon-Pyeong: Bu eşyanın dönüşeceği eşya henüz oyunda yok.`,'c-bad'); return; }
+  UPGW.mode='m2trans'; UPGW.ref=ref; UPGW.it=it; UPGW.res=null; $('upgw').querySelector('.t').firstChild.nodeValue='Yükseltme'; $('upgw').classList.add('tr'); $('upgw').classList.remove('hidden'); SFX.ui&&SFX.ui('open'); winPos($('upgw'),'upgw'); upgRender(); }
+function m2TrTip(id,src){ const d=ITEMS[id], L=LEGEND_WEAPONS[id], A=ARMOR_ITEMS[id]; let h=`<div class="n">${d.name}+0</div>`;   // Seon-Pyeong penceresi: dönüşecek eşyanın +0 bilgisi (Metin2 tooltip düzeni)
+  if(L) h+=`<div class="${S.lvl<L.reqLv?'bad':'w'}">Seviye: ${L.reqLv}</div><div class="w">Saldırı değeri ${wRng(L.aR,0,L)}</div>${L.mR[1]?`<div class="w">Büyülü saldırı değeri ${wRng(L.mR,0,L)}</div>`:''}<div class="bn">Saldırı Hızı +${L.aspd}%</div>${m2ApLines(L,0).map(x=>`<div class="bn">${x}</div>`).join('')}`;
+  else if(A) h+=`<div class="${S.lvl<A.reqLv?'bad':'w'}">Seviye: ${A.reqLv}</div>${A.defs[0]?`<div class="w">Savunma ${A.defs[0]}</div>`:''}${m2ApLines(A,0).map(x=>`<div class="bn">${x}</div>`).join('')}`;
+  if(src&&src.a&&src.a.length) h+=src.a.map(x=>`<div class="at">${atLine(x)}</div>`).join('');
+  const cm=(L||A||{}).cm|0; h+=`<div class="h">[ Giyilebilir ]</div><div class="cl">${vClsLine(Object.keys(CLS_BIT).filter(c=>cm&CLS_BIT[c]))}</div>`; return h; }
 function m2TrRender(){ const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk');
-  if(R&&R.ok){ b.innerHTML=`<div class="res ok">Dönüşüm başarılı</div><div class="n">${ITEMS[R.id].name}</div>`; ok.classList.add('off'); return; }
+  const top=(id,src)=>`<div class="trtop"><div class="tric"><img src="${ITEMS[id].icon}" alt=""></div><div class="trtip">${m2TrTip(id,src)}</div></div>`;
+  if(R&&R.ok){ b.innerHTML=top(R.id,R.src)+`<div class="res ok">Dönüşüm başarılı</div>`; ok.classList.add('off'); return; }
   if(!it){ b.innerHTML=''; ok.classList.add('off'); return; }
-  const T=m2TrOf(it), d=ITEMS[it.id], nd=ITEMS[T.id]; let all=S.yang>=T.c.cost;
-  let h=`<div class="n">${d.name} +${it.u|0}</div><div class="w">→ <b style="color:#ffd76a">${nd.name} +0</b>${nd.reqLv?` · Seviye ${nd.reqLv}`:''}</div><div class="dim">Efsunlar yeni eşyaya geçer. Başarı şansı: %100</div><hr>`;
-  for(const [v,c] of T.c.m){ const id='m2i'+v, have=itemCount(id); if(have<c) all=false; h+=`<div class="row"><div class="ic"><img src="${ITEMS[id].icon}" alt=""></div><div>${ITEMS[id].name} <b style="color:${have>=c?'#9f9':'#ff6a5a'}">${c}</b> <span class="dim">(sende ${have})</span></div></div>`; }
-  h+=`<div class="p">Dönüşüm bedeli: <b style="color:${S.yang>=T.c.cost?'#ffd76a':'#ff6a5a'}">${fmt(T.c.cost)} Yang</b></div>`; b.innerHTML=h; ok.classList.toggle('off',!all||UPGW.busy); }
+  const T=m2TrOf(it); let all=S.yang>=T.c.cost, h=top(T.id,it);
+  for(const [v,c] of T.c.m){ const id='m2i'+v, have=itemCount(id); if(have<c) all=false; h+=`<div class="trm"><div class="ic"><img src="${ITEMS[id].icon}" alt=""></div><span>${ITEMS[id].name} x${c} <b class="${have>=c?'good':'bad'}">(${have})</b></span></div>`; }
+  h+=`<div class="trp">Yükseltme bedeli: <b class="${S.yang>=T.c.cost?'w':'bad'}">${T.c.cost} Yang</b></div>`; b.innerHTML=h; ok.classList.toggle('off',!all||UPGW.busy); }
 function m2TrGo(){ if(UPGW.busy) return; const ref=UPGW.ref, it=UPGW.it; if(!ref||!it||slotAt(ref)!==it){ upgClose(); return; } const T=m2TrOf(it); if(!T||!T.id||(it.u|0)<9) return;
   if(S.yang<T.c.cost){ say('Dönüşüm için yeterli Yang yok.','c-bad'); return; } for(const [v,c] of T.c.m) if(itemCount('m2i'+v)<c){ say('Dönüşüm için malzemeler eksik.','c-bad'); return; }
   S.yang-=T.c.cost; for(const [v,c] of T.c.m) takeItem('m2i'+v,c);
-  const ni={id:T.id,n:1,u:0}; if(it.a&&it.a.length) ni.a=it.a.map(x=>[x[0],x[1]]); slotPut(ref,ni); UPGW.it=null; UPGW.res={ok:true,id:T.id};
+  const ni={id:T.id,n:1,u:0}; if(it.a&&it.a.length) ni.a=it.a.map(x=>[x[0],x[1]]); slotPut(ref,ni); UPGW.it=null; UPGW.res={ok:true,id:T.id,src:ni};
   say(`Dönüşüm başarılı: ${ITEMS[T.id].name} +0`,'c-xp'); SFX.refOk&&SFX.refOk(); INVV++; saveGame(); if(!$('mw').classList.contains('hidden')) renderMenu(true); m2TrRender(); }
 /* ===================== METİN2 EFSUN (birebir kurallar: sql/player.sql item_attr · item_attribute.cpp · item.cpp AlterToMagicItem · char_item.cpp USE_CHANGE/ADD_ATTRIBUTE)
    M2ATR: [bonus, olasılık ağırlığı, 1–5. seviye değerleri, eşya kümesi başına azami seviye: silah·zırh·bilezik·ayakkabı·kolye·kask·kalkan·küpe]
@@ -5405,7 +5417,7 @@ const UPGW={ref:null,it:null,busy:false,res:null};
 function openUpg(ref){ const it=slotAt(ref), d=it&&ITEMS[it.id]; if(!d) return;
   if(!upgCat(it.id)){ say(`Demirci: ${d.name} yükseltilemez. Silah, zırh, kask, kalkan, ayakkabı ve eldiven getir.`,'c-bad'); return; }
   if(UPGW.busy) return; UPGW.mode=''; UPGW.ref=ref; UPGW.it=it; UPGW.res=null; $('upgw').querySelector('.t').firstChild.nodeValue='Yükseltme'; $('upgw').classList.remove('hidden'); winPos($('upgw'),'upgw'); upgRender(); }
-function upgClose(){ if(UPGW.busy) return; UPGW.ref=UPGW.it=null; UPGW.res=null; UPGW.mode=''; $('upgw').classList.add('hidden'); }
+function upgClose(){ if(UPGW.busy) return; UPGW.ref=UPGW.it=null; UPGW.res=null; UPGW.mode=''; $('upgw').classList.add('hidden'); $('upgw').classList.remove('tr'); }
 /* ---- Silah Ustası: kılıç dönüşümü (yükseltme penceresi "dönüşüm" kipinde) ---- */
 function transCand(){ const out=[]; if(S.eq&&S.eq.w1&&SW_TRANS_OF[S.eq.w1.id]) out.push({k:'eq',id:'w1'}); S.inv.forEach((it,i)=>{ if(it&&SW_TRANS_OF[it.id]) out.push({k:'inv',i}); });
   out.sort((a,b)=>(slotAt(b).u|0)-(slotAt(a).u|0)); return out; }
@@ -5457,7 +5469,7 @@ function m2UpgGo(){ if(UPGW.busy) return; const ref=UPGW.ref, it=UPGW.it; if(!re
     else if(bm){ it.u=Math.max(0,u-1); UPGW.res={ok:false,down:true,from:u,to:it.u}; say(`Yükseltme başarısız oldu; Büyülü Metal ${d.name} eşyasını korudu (+${u} → +${it.u}).`,'c-bad'); SFX.refFail(); }
     else { slotPut(ref,null); UPGW.res={ok:false,gone:true,name:d.name,from:u}; UPGW.it=null; say(`Yükseltme başarısız oldu, ${d.name} +${u} yok oldu.`,'c-bad'); SFX.refFail(); }
     S.hp=Math.min(S.hp,maxHP()); INVV++; saveGame(); if(!$('mw').classList.contains('hidden')) renderMenu(true); m2UpgRender(); },900); }
-function upgRender(){ if(UPGW.mode==='m2trans'){ m2TrRender(); return; } if(UPGW.mode==='trans'){ transRender(); return; } if(UPGW.it&&m2Vnum(UPGW.it)||UPGW.res&&UPGW.res.gone&&UPGW.m2){ UPGW.m2=1; m2UpgRender(); return; } UPGW.m2=0; const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk');
+function upgRender(){ $('upgw').classList.toggle('tr',UPGW.mode==='m2trans'); if(UPGW.mode==='m2trans'){ m2TrRender(); return; } if(UPGW.mode==='trans'){ transRender(); return; } if(UPGW.it&&m2Vnum(UPGW.it)||UPGW.res&&UPGW.res.gone&&UPGW.m2){ UPGW.m2=1; m2UpgRender(); return; } UPGW.m2=0; const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk');
   if(!it||(R&&R.gone)){ b.innerHTML=(R?`<div class="res no">BAŞARISIZ</div><div class="gone">EŞYA YOK OLDU</div><div class="dim" style="margin:4px 0">${R.name} +${R.from} parçalandı.</div>`:''); ok.classList.add('off'); return; }
   const d=ITEMS[it.id], u=upgLv(it), mx=u>=upgMax(it), cur=upgStats(it,u), nx=mx?null:upgStats(it,u+1), need=mx?0:UPG.stones[u], cost=mx?0:upgYang(it.id,u), have=stoneCount();
   let h=`<div class="n">${d.name}${u?' +'+u:''}</div>`+(d.reqLv?`<div class="${S.lvl<d.reqLv?'bad':'w'}">Seviye: ${d.reqLv}</div>`:'');
@@ -5519,7 +5531,7 @@ function askGroundDrop(ref){ const it=slotAt(ref), d=it&&ITEMS[it.id]; if(!d) re
   m2Dlg('Eşyayı at',`${nm} yere atılsın mı?`,[['Yere at',()=>{ const cur=slotAt(ref); if(!cur||cur.id!==it.id||(cur.n||1)!==(it.n||1)||(cur.u|0)!==(it.u|0)) return; const it2=cur; slotPut(ref,null); INVV++;
       const f=P.pos.clone(); f.x+=Math.sin(P.yaw)*1.4; f.z+=Math.cos(P.yaw)*1.4; dropAt(f,'it',{id:it2.id,n:it2.n||1,u:it2.u|0,obj:it2}); const dd=drops[drops.length-1]; if(dd){ dd.own=1; dd.x=f.x; dd.z=f.z; }
       say(`${nm} yere atıldı.`,'c-sys'); SFX.drop(); saveGame(); renderMenu(true); }],['Vazgeç',()=>{}]]); }
-function dropOnSmith(x,y,ref){ if(npcMap()&&m2TrNPC&&document.elementFromPoint(x,y)===canvas&&npcHitScreen(m2TrNPC,x,y)){ if(Math.hypot(P.pos.x-m2TrNPC.pos.x,P.pos.z-m2TrNPC.pos.z)>12){ say('Dönüşüm Ustası: Eşyanı dönüştürmek için yanıma gel.','c-sys'); return true; } openM2Trans(ref); return true; }
+function dropOnSmith(x,y,ref){ if(npcMap()&&m2TrNPC&&document.elementFromPoint(x,y)===canvas&&npcHitScreen(m2TrNPC,x,y)){ if(Math.hypot(P.pos.x-m2TrNPC.pos.x,P.pos.z-m2TrNPC.pos.z)>12){ say('Seon-Pyeong: Eşyanı dönüştürmek için yanıma gel.','c-sys'); return true; } openM2Trans(ref); return true; }
   if(npcMap()&&transNPC&&document.elementFromPoint(x,y)===canvas&&npcHitScreen(transNPC,x,y)){ if(Math.hypot(P.pos.x-transNPC.pos.x,P.pos.z-transNPC.pos.z)>12){ say('Silah Ustası: Silahını dönüştürmek için yanıma gel.','c-sys'); return true; } openTrans(ref); return true; }
   if(!npcMap()||!smithNPC) return false; const el=document.elementFromPoint(x,y); if(el!==canvas) return false;
   const pr=(dy)=>{ const v=smithNPC.pos.clone(); v.y+=dy; v.project(camera); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z]; };
@@ -5746,7 +5758,7 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
   $('mw').addEventListener('pointerdown',e=>{ const b=e.target.closest('#cvBox'); if(!b||e.target.closest('button')) return; e.stopPropagation(); CV.drag={x:e.clientX,id:e.pointerId}; try{ b.setPointerCapture(e.pointerId); }catch(_){} },true);
   addEventListener('pointermove',e=>{ if(CV.drag&&e.pointerId===CV.drag.id){ CV.yaw+=(e.clientX-CV.drag.x)*.012; CV.drag.x=e.clientX; } });
   for(const ev of ['pointerup','pointercancel']) addEventListener(ev,e=>{ if(CV.drag&&e.pointerId===CV.drag.id) CV.drag=null; });
-  $('biow').addEventListener('click',e=>{ const b=e.target.closest('[data-bio]'); if(!b||b.disabled) return; const k=b.dataset.bio; if(k==='give') bioGive(); else if(k==='drink') bioDrink(); else if(k==='pick') bioReward(+b.dataset.i); });
+  $('biow').addEventListener('click',e=>{ const b=e.target.closest('[data-bio]'); if(!b||b.disabled) return; const k=b.dataset.bio; if(k==='give') bioGive(); else if(k==='drink') bioDrink(); else if(k==='pick') bioReward(+b.dataset.i); else if(k==='shop') bsOpen(); });
   $('bsw').addEventListener('click',e=>{ const b=e.target.closest('[data-bsbuy]'); if(b) bsBuy(+b.dataset.bsbuy,+b.dataset.n); });
   for(const w of ['biow','bsw']) $(w).addEventListener('pointerdown',e=>e.stopPropagation());
   for(const b of document.querySelectorAll('#topbtns .rb,#lcol .rb,#qsBar button')) b.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -5996,7 +6008,7 @@ async function loadM2(id){
   }catch(e){ console.warn('[M2] model yüklenemedi: '+nm,e); } }));
   let NPC=[]; try{ NPC=await fetch(B+'npc.json').then(ok).then(r=>r.json()); }catch(e){ console.warn('[M2] npc.json yok',e); }
   for(const o of NPC.filter(q=>q.v===9003)){ const ry=o.d>0?(o.d-1)*Math.PI/4:0; NPC.push({v:-2,m:'hunter',n:'Avcı',x:o.x+Math.cos(ry)*3,z:o.z-Math.sin(ry)*3,d:o.d}); NPC.push({v:-3,m:'chagirap',n:'Biyolog Chaegirab',x:o.x-Math.cos(ry)*3,z:o.z+Math.sin(ry)*3,d:o.d}); NPC.push({v:-4,m:'backchon',n:'Seon-Pyeong',x:o.x-Math.cos(ry)*5.6,z:o.z+Math.sin(ry)*5.6,d:o.d}); }   // satıcının bir yanında Avcı, öbür yanında Biyolog ve malzemecisi   // Avcı: her köyde Genel Mağaza satıcısının yanında
-  const npcM={}; await Promise.all([...new Set([...NPC.map(o=>o.m),...(NPC.some(o=>o.v===20016)?['alchemist']:[])])].map(async m=>{ try{ npcM[m]=await GL.loadAsync('m2/npc/'+m+'.glb'); }catch(e){ console.warn('[M2] NPC modeli yüklenemedi: '+m,e); } }));
+  const npcM={}; await Promise.all([...new Set([...NPC.map(o=>o.m),])].map(async m=>{ try{ npcM[m]=await GL.loadAsync('m2/npc/'+m+'.glb'); }catch(e){ console.warn('[M2] NPC modeli yüklenemedi: '+m,e); } }));
   let REG=[]; try{ REG=await fetch(B+'regen.json').then(ok).then(r=>r.json()); }catch(e){ console.warn('[M2] regen.json yok',e); }
   await Promise.all([...new Set(REG.map(r=>M2MOB[r[0]]&&M2MOB[r[0]].tx).filter(t=>t&&!M2STEX[t]))].map(t=>new THREE.TextureLoader().loadAsync('m2/mob/'+t+'.webp').then(x=>{ x.flipY=false; x.colorSpace=THREE.SRGBColorSpace; M2STEX[t]=x; }).catch(e=>console.warn('[M2] taş dokusu: '+t,e))));
   const STV=REG.map(r=>r[0]).filter(v=>M2STONE_GRP[v]).flatMap(v=>M2STONE_GRP[v].flatMap(g=>g[1])).concat(c.xmob||[]);   // taşların çağırdığı canavarlar + haritanın sonradan çağırdığı (ör. Barones'in ini)
@@ -6074,11 +6086,12 @@ const M2NPC_ROLE={9001:{vend:'w'},9002:{vend:'a'},9003:{vend:'han'},9012:{tp:1},
   11002:{talk:'Köy güvende. Dışarıda kurtlar ve yaban köpekleri dolaşıyor, dikkatli ol.'},11003:{talk:'Savaşmaya hazır mısın? Köyün dışında güçlerini sınayabilirsin.'},11004:{talk:'Köy güvende. Dışarıda kurtlar ve yaban köpekleri dolaşıyor, dikkatli ol.'},11005:{talk:'Savaşmaya hazır mısın? Köyün dışında güçlerini sınayabilirsin.'},   // Chunjo (b1) ve Jinno (c1) köy muhafızları
   9009:{talk:'Bugün balıklar pek oltaya gelmiyor...'},20355:{talk:'Askerlerim köyün girişlerini tutuyor.'},20354:{talk:'Şehrin kapıları her zaman açık, ama gözümüz üstünde.'}};
 for(let v=20300;v<=20307;v++) M2NPC_ROLE[v]={vend:'trainer'};
-M2NPC_ROLE[20394]={fn:()=>fdEntryNpc()}; M2NPC_ROLE[30130]={fn:()=>sdTomb()}; M2NPC_ROLE[20073]={fn:n=>dtNpc(n)}; M2NPC_ROLE[20074]={fn:n=>dtNpc(n)}; M2NPC_ROLE[20366]={fn:n=>dtNpc(n)}; M2NPC_ROLE[-2]={fn:()=>avciOpen()}; M2NPC_ROLE[-3]={fn:()=>bioOpen()}; M2NPC_ROLE[-4]={fn:()=>bsOpen()}; M2NPC_ROLE[20385]={fn:()=>fdMan()}; M2NPC_ROLE[20386]={fn:n=>fdStone(n)};
+M2NPC_ROLE[20394]={fn:()=>fdEntryNpc()}; M2NPC_ROLE[30130]={fn:()=>sdTomb()}; M2NPC_ROLE[20073]={fn:n=>dtNpc(n)}; M2NPC_ROLE[20074]={fn:n=>dtNpc(n)}; M2NPC_ROLE[20366]={fn:n=>dtNpc(n)}; M2NPC_ROLE[-2]={fn:()=>avciOpen()}; M2NPC_ROLE[-3]={fn:()=>bioOpen()}; M2NPC_ROLE[20385]={fn:()=>fdMan()}; M2NPC_ROLE[20386]={fn:n=>fdStone(n)};
 const M2NPCU=[]; let M2NPC_SAVE=null;
 function m2Npcs(D){
   M2NPC_SAVE={npcs:npcs.splice(0,npcs.length),smith:smithNPC,trans:transNPC}; transNPC=null; smithNPC=null;
   const gx=MAP.gate.x, gz=MAP.gate.z; let n0=0;
+  for(const o of D.NPC) if(o.v===-4&&MAP.spawn){ const sx=MAP.spawn.x, sz=MAP.spawn.z, x=sx+5.5, z=sz-2.5; o.x=x+D.c.ox; o.z=z+D.c.oz; o.d=0; o.deg=THREE.MathUtils.radToDeg(Math.atan2(sx-x,sz-z)); }   // Seon-Pyeong: köy meydanında, doğma noktasının yanında, meydana bakar
   for(const o of D.NPC){ const gl=D.npcM[o.m]; if(!gl) continue; const x=o.x-D.c.ox, z=o.z-D.c.oz, ro=M2NPC_ROLE[o.v]||{};
     const g=new THREE.Group(); g.userData.m2npc=1; g.position.set(x,hAt(x,z),z);
     g.rotation.y=o.deg!==undefined?THREE.MathUtils.degToRad(o.deg):o.d>0?THREE.MathUtils.degToRad((o.d-1)*45):Math.atan2(gx-x,gz-z);   // Metin2 yönü: 1..8 → 0..315°, 0 → meydana bak
@@ -6090,13 +6103,13 @@ function m2Npcs(D){
     if(!ro.vend&&!ro.tp&&!ro.smith&&!ro.talk&&!ro.depo&&!ro.fn&&!o.k) n.talk='Merhaba yolcu. Yongan Köyü\'ne hoş geldin.';
     if(ro.depo) n.depo=1;
     if(ro.smith){ smithNPC=n; n.talk='Yükseltmek istediğin eşyayı üzerime sürükle.'; }
-    if(o.v===-1){ m2TrNPC=n; n.talk='+9 silahını, zırhını ya da ayakkabını üzerime sürükle; onu bir üst eşyaya dönüştüreyim.'; }
+    if(o.v===-4){ m2TrNPC=n; n.talk='+9 silahını ya da zırhını üzerime sürükleyip bırak; malzemeler tamamsa onu bir üst eşyaya dönüştürürüm.'; }
     const mx=new THREE.AnimationMixer(m), A={}; for(const c of gl.animations) A[c.name]=mx.clipAction(c);
     const w=A.wait||Object.values(A)[0]; if(w){ w.play(); w.time=Math.random()*w.getClip().duration; }
     if(A.wait&&A.wait1){ A.wait1.setLoop(THREE.LoopOnce,1); mx.addEventListener('loop',e=>{ if(e.action===A.wait&&Math.random()<.35){ A.wait1.reset().play(); A.wait.crossFadeTo(A.wait1,.25,false); } });
       mx.addEventListener('finished',e=>{ if(e.action===A.wait1){ A.wait.reset().play(); A.wait1.crossFadeTo(A.wait,.25,false); } }); }
     n.md={mx}; M2NPCU.push(n); n0++;
-    if(ro.smith&&D.npcM.alchemist&&!D.NPC.some(q=>q.v===-1)){ D.NPC.push({m:'alchemist',v:-1,n:'Dönüşüm Ustası',x:o.x+Math.cos(g.rotation.y)*3.2,z:o.z-Math.sin(g.rotation.y)*3.2,d:o.d}); } }
+  }
   console.info('[M2] '+n0+' NPC yerleşti');
 }
 /* M2 canavarları: Metin2 modelleri (m2/mob/*.glb: idle·idle1·walk·run·attack·attack1·hit·death) + mob_proto değerleri (seviye, hız)
