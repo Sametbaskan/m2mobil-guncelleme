@@ -849,7 +849,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796448498;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796448904;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -874,8 +874,9 @@ window.OTA_SELF=1796448498;   // yayında bu dosyanın sürümüyle değiştiril
     const need=Object.entries(R.files).filter(([p,h])=>base.files[p]!==h);
     const tot=need.reduce((a,[p])=>a+((R.size&&R.size[p])||1),0)||1; let done=0;
     ui.show('Güncelleniyor…',0); await rm('ota_new');
-    for(const [p,h] of need){ const to='ota_new/'+p; ui.sub(p.split('/').pop());
-      if(cur&&cur.files&&cur.files[p]===h){ try{ await FS.mkdir({path:to.slice(0,to.lastIndexOf('/')),directory:D,recursive:true}); }catch(e){} await FS.copy({from:'ota/'+p,to,directory:D,toDirectory:D}); }
+    const made=new Set(); const mk=async dir=>{ if(made.has(dir)) return; made.add(dir); try{ await FS.mkdir({path:dir,directory:D,recursive:true}); }catch(e){} };   // klasör önce açılır (indirici kendisi açmıyor)
+    for(const [p,h] of need){ const to='ota_new/'+p; ui.sub(p.split('/').pop()); await mk(to.slice(0,to.lastIndexOf('/')));
+      if(cur&&cur.files&&cur.files[p]===h){ await FS.copy({from:'ota/'+p,to,directory:D,toDirectory:D}); }
       else await FS.downloadFile({url:RAW(sha)+p.split('/').map(encodeURIComponent).join('/'),path:to,directory:D,recursive:true});
       done+=(R.size&&R.size[p])||1; ui.show('Güncelleniyor…',done/tot); }
     await FS.writeFile({path:'ota_new/state.json',directory:D,encoding:'utf8',recursive:true,data:JSON.stringify({build:R.build,files:Object.fromEntries(need)})});
