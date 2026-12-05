@@ -1,0 +1,1 @@
+Metin2 sura beceri efektleri: d1str4ught/m2dev-client PC/ymir work/pc/*/effect, fxconv.py. Lisans DOĞRULANMADI.

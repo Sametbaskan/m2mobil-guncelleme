@@ -1,0 +1,11 @@
+"Savaşçı Erkek" karakter modeli: kullanıcı tarafından sağlandı. Kaynak/lisans DOĞRULANMADI
+(Metin2 türevi görünüyor; ticari oyundan çıkarılmış olabilir). Herkese açık yayından önce
+lisans doğrulanmalı veya model değiştirilmeli. Oyunda isteğe bağlı seçenektir (varsayılan: klasik).
+Beden Savaşçısı beceri klipleri (block, slam, gcut, gspin .json): Mixamo "Great Sword Pack" (kullanıcı yükledi, Mixamo koşulları; ham FBX repoda yok). block=great sword blocking, slam=great sword jump attack, gcut=great sword slash (3), gspin=great sword high spin attack. Kalça yüksekliği Ch45 -> oyun iskeletine ölçeklendi (tools/skills/gs_clips.py).
+
+Koşu (run.json, 2026-11-17): Mixamo "Running" (Adobe Mixamo, Mixamo lisansı ile oyunda kullanılabilir); parmak kanalları atıldı, kalça bu kahramanın ölçeğine taşındı. Önceki KinemIQ koşusu git geçmişinde.
+
+Metin2 savaşçı animasyonları (m2wait, m2run, m2combo, m2_*.json, 2026-11-22): Metin2 pc/warrior onehand_sword ve skill GR2 kliplerinden (github.com/d1str4ught/m2dev-client) tools/m2_rt.py ile aktarıldı; kaynak/lisans DOĞRULANMADI (ticari oyundan çıkarılmış).
+
+M2 Mobil: Metin2 yerli karakter (m2tools/m2hero.py) — gövde warrior_novice + saç hair_1_1, kendi iskeleti ve animasyonları
+(1h wait/run/combo_01-04, general/dead, 10 beceri: sk_*). Kaynak: d1str4ught/m2dev-client. Haklar sahiplerine aittir.

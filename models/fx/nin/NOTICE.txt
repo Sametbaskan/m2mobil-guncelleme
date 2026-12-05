@@ -1,0 +1,1 @@
+Ninja beceri efektleri (fx.json + tex/*.webp, 2026-11-23): Metin2 istemci varlıklarından (d1str4ught/m2dev-client, pc/assassin/effect .mse/.mde/.dds/.msf) fxconv.py ile dönüştürüldü. Lisans DOĞRULANMADI.

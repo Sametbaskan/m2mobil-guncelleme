@@ -1,0 +1,1 @@
+Metin2 savaşçı beceri efektleri (www/models/fx/war, 2026-11-22): Metin2 pc/warrior/effect .mse/.mde/.dds dosyalarından (github.com/d1str4ught/m2dev-client) tools/fxconv.py ile JSON+webp; kaynak/lisans DOĞRULANMADI (ticari oyundan çıkarılmış).

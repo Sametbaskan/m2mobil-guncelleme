@@ -1,0 +1,3 @@
+Kanat modeli: "Wing 379" (SZ_Wing_233) — kullanıcının indirdiği sayfada "kişisel ve ticari kullanım için serbest" yazıyor.
+Değişiklikler: FBX -> GLB (doku ayrı), Stand/Run klipleri clips.json; 5 kademe dokusu orijinal dokudan renk dönüşümüyle üretildi (cirak/celik/kor/golge/kahraman.webp); ikonlar img/wings/.
+Ham FBX depoda yok.

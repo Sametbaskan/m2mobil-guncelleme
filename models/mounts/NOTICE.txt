@@ -1,0 +1,3 @@
+marty.glb.b64.txt — "Cat Marty" binek modeli ve animasyonları (Metin2 için hazırlanmış "veltor-monture-cat-marty" paketi, kullanıcının sağladığı). Lisans bilgisi pakette yok.
+Dönüşüm: tools/marty/mt_glb.py (GR2 → iskeletli GLB; klipler wait, walk, run, wait1; doku DDS → JPEG).
+img/mounts/marty_seal.webp — modelin yüzünden oluşturulan mühür simgesi.

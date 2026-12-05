@@ -1,0 +1,7 @@
+"Sura Erkek" karakter modeli: kullanıcı tarafından sağlandı. Kaynak/lisans DOĞRULANMADI
+(Metin2 türevi görünüyor; ticari oyundan çıkarılmış olabilir). Herkese açık yayından önce
+lisans doğrulanmalı veya model değiştirilmeli. Karakter oluşturma ekranından seçilebilir.
+
+Koşu (run.json, 2026-11-17): Mixamo "Running" (Adobe Mixamo, Mixamo lisansı ile oyunda kullanılabilir); parmak kanalları atıldı, kalça bu kahramanın ölçeğine taşındı. Önceki KinemIQ koşusu git geçmişinde.
+
+M2 Mobil: Metin2 yerli karakter (m2tools/m2hero.py) — novice gövde + hair_1_1, kendi iskeleti ve Metin2 animasyonları. Kaynak: d1str4ught/m2dev-client. Haklar sahiplerine aittir.

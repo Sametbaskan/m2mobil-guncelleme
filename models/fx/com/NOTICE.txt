@@ -1,0 +1,1 @@
+Metin2 ortak efektleri (vuruş, kritik, delici, sersemleme, zehir, yanma, yavaşlama, seviye atlama, beceri yükseltme, iksir, güçlendirme döngüleri): d1str4ught/m2dev-client Effect/ymir work/effect ve PC/ymir work/pc/*/effect (.mse/.mde/.dds), root/playersettingmodule.py kayıtlarına göre; fxconv.py ile. Lisans DOĞRULANMADI.
