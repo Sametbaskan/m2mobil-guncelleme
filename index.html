@@ -858,7 +858,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796550557;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796558020;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -3869,9 +3869,18 @@ function fxPlay(fx,name,fade=.15){
   const to=fx.acts[name]; if(!to||fx.dead&&name!=='death') return false;
   const from=fx.curA; to.reset(); to.timeScale=fx.ts[name]||1; to.setEffectiveWeight(1); to.play();
   if(from&&from!==to) from.crossFadeTo(to,fade,false); else to.fadeIn(fade);
-  if(fx.snd) m2MobSnd(fx,name);
+  if(fx.snd){ m2MobSnd(fx,name); m2MobFx(fx,name); }
   fx.cur=name; fx.curA=to; if(fx.tongue) fx.tongue.visible=(name==='tongue'||name==='catchfly'); return true;
 }
+/* Canavar hareket efektleri (Metin2 .msa MotionEventType 1 → tools/m2efekt/mobfx.py → models/fx/mob): [sn, efekt, kemik, konum(cm), takılı, takip].
+   Takılı değilse efekt canavarın ayak noktasına + yönüne göre döndürülmüş konuma konur (Metin2 istemcisi gibi); takılıysa kemiğe bağlanır. */
+let MOBFX={}; fetch('models/fx/mob/mobfx.json').then(r=>r.ok?r.json():{}).then(j=>{ MOBFX=j||{}; m2fxLoad('mob'); }).catch(()=>{});
+function m2MobFx(fx,name){ const L=MOBFX[fx.snd]&&MOBFX[fx.snd][name]; if(window.__mfxdbg) console.info('[MFX]',fx.snd,name,!!L,!!M2FX.packs.mob,PFXOFF); if(!L||PFXOFF||!M2FX.packs.mob) return; const g=fx.sg; if(!g) return; const ts=fx.ts[name]||1;
+  for(const [t,n,bone,off,att,fol] of L) later(t/ts,()=>{ if(fx.dead||!g.parent) return; g.updateMatrixWorld(true);
+    const wp=new THREE.Vector3().setFromMatrixPosition(g.matrixWorld), fw=new THREE.Vector3(0,0,1).transformDirection(g.matrixWorld), ws=new THREE.Vector3().setFromMatrixScale(g.matrixWorld);   // g canavar grubunun içinde: dünya konumu/yönü/ölçeği
+    const o={yaw:Math.atan2(fw.x,fw.z),scale:ws.x,off:[off[0],off[2],-off[1]],dur:4};
+    const b=att&&fx.bone?fx.bone(bone):null; if(b){ o.obj=b; o.follow=!!fol; } else o.at=wp;
+    m2fxPlay('mob',n,o); }); }
 function fxCanAtk(fx){ return !fx.dead&&fx.atkT<=0&&fx.lockT<=0&&fx.cur!=='hop'&&!!fx.acts[fx.atkName||'tongue']; }
 function fxAttack(fx){ if(!fxCanAtk(fx)) return; fxPlay(fx,fx.atkName||'tongue',.1); fx.atkT=fx.atkDur; fx.lockT=0; }   // nextAtk (varsa) mob güncellemesinde saldırıdan ÖNCE çağrılır: varyantı seçer (atkName/atkDur/atkImpact)
 function fxDeath(fx){ if(fx.dead) return; for(const k in fx.acts){ if(k!==fx.cur&&k!=='death') fx.acts[k].stop(); } fxPlay(fx,'death',.12); fx.dead=true; fx.atkT=0; fx.lockT=0; }
@@ -4266,7 +4275,7 @@ function m2PoisonMe(){ PST.pz=time+30; popup('ZEHİRLENDİN',P.pos.clone().setY(
   const tick=()=>{ if(S.dead||PST.pz<=0){ PST.pz=0; return; } const r=Math.max(0,50-m2Ap('POISON_REDUCE')); let d=Math.min(Math.trunc(maxHP()*r/1000),Math.max(0,Math.ceil(S.hp)-1));
     if(d>0){ S.hp-=d; popup('-'+d,P.pos.clone().setY(P.pos.y+2.1),'dot'); } if(--n>0) later(3,tick); else PST.pz=0; }; later(3,tick); }
 function damagePlayer(n,src){
-  if(S.dead||performance.now()<DEATH.grace) return; if(R()<dodgeCh()+(S.fwT>0?(S.fwDodge||0):0)){ popup('KAÇTI',P.pos.clone().setY(P.pos.y+2.1),'heal'); return; } const red=(S.buff>0?(S.buffRed||.75):1)*(S.fsT>0?(S.fsRed||1):1); if(uaV('DODGE')&&ri(1,100)<=uaV('DODGE')){ popup('KAÇTI',P.pos.clone().setY(P.pos.y+2.1),'heal'); return; }   // Dehşet: kaçınma
+  if(window.__god||S.dead||performance.now()<DEATH.grace) return; if(R()<dodgeCh()+(S.fwT>0?(S.fwDodge||0):0)){ popup('KAÇTI',P.pos.clone().setY(P.pos.y+2.1),'heal'); return; } const red=(S.buff>0?(S.buffRed||.75):1)*(S.fsT>0?(S.fsRed||1):1); if(uaV('DODGE')&&ri(1,100)<=uaV('DODGE')){ popup('KAÇTI',P.pos.clone().setY(P.pos.y+2.1),'heal'); return; }   // Dehşet: kaçınma
   { const rng=!!(src&&src.T&&src.T.ranged), bk=rng?m2At('DODGE'):m2At('BLOCK'); if(src&&bk&&ri(1,100)<=bk){ popup(rng?'KAÇTI':'BLOK',P.pos.clone().setY(P.pos.y+2.1),'heal'); return; } }   // efsun: yakın dövüşü bloklama · oktan kaçınma
   n=Math.max(1,Math.round(m2Hit(n,defGrade())*red*(100-uaV('RESIST_NORMAL'))/100*(uaV('MANASHIELD')?uaV('MANASHIELD')/100:1))); n=m2ResMob(n,src); S.combat=6; m2MobAffect(src);   // Kutsama: hasar direnci · Karanlık Koruma: hasarın yalnız bu yüzdesi alınır
   if((uaV('REFLECT_MELEE')||m2At('REFLECT_MELEE'))&&src&&!src.dead&&src.group&&!(src.T&&src.T.ranged)){ const rf=Math.max(1,Math.round(n*(uaV('REFLECT_MELEE')+m2At('REFLECT_MELEE'))/100)); playerHit(src,1,false,true,0xbfe0ff,rf); }   // Yansıtma / Büyülü Zırh   // Metin2: saldırı − savunma (3'ten azsa 1–5)
@@ -6318,7 +6327,9 @@ function m2MobMk(d){ return ()=>{
   const mixer=new THREE.AnimationMixer(root), acts={}; for(const c of gl.animations){ const a=mixer.clipAction(c); acts[c.name]=a; if(c.name!=='idle'&&c.name!=='idle1'&&c.name!=='walk'&&c.name!=='run'){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } }
   const dur=k=>acts[k]?acts[k].getClip().duration:0;
   const fx={kind:'croc',atkName:'attack',mixer,acts,cur:'idle',curA:acts.idle||null,lockT:0,atkT:0,dead:false,sinceHit:9,ts:{},atkDur:dur('attack')||1,atkImpact:(dur('attack')||1)*.45,walkRef:d.wr,runRef:d.rr,runAt:2.2,
-    nextAtk:f=>{ const k=acts.attack1&&R()<.5?'attack1':'attack'; f.atkName=k; f.atkDur=dur(k); f.atkImpact=dur(k)*.45; }, snd:d.m, sg:g};
+    nextAtk:f=>{ const sp=['special','special1'].filter(k=>acts[k]); let k=acts.attack1&&R()<.5?'attack1':'attack';
+      if(sp.length&&(d.b||d.sa)&&R()<.35) k=sp[ri(0,sp.length-1)];   // patron özel saldırısı (Metin2 SPECIAL hareketi + efektleri)
+      f.atkName=k; f.atkDur=dur(k); f.atkImpact=dur(k)*(k.startsWith('special')?.55:.45); }, snd:d.m, sg:g, bone:n=>root.getObjectByName(n.replace(/\s+/g,'_'))};
   if(d.tx&&M2STEX[d.tx]) root.traverse(o=>{ if(o.isSkinnedMesh){ o.material.map=M2STEX[d.tx]; o.material.emissive=new THREE.Color(0xffffff); o.material.emissiveMap=M2STEX[d.tx]; o.material.emissiveIntensity=0; } });
   if(acts.idle){ acts.idle.play(); acts.idle.time=R()*dur('idle'); }
   return {g,legs:[],arms:[],head:null,tail:null,h:d.h,fx,root,ranged:!!d.rg}; }; }
