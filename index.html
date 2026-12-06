@@ -858,7 +858,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796573167;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796573362;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -2158,7 +2158,7 @@ function mobP(type,lvl){ const T=TYPES[type]; if(T&&T._p&&T._p.lv===lvl) return 
   else { const L=M2SD.lt[clamp(lvl|0,1,120)-1], hm=T?T.hp||1:1, am=T?T.atk||1:1, em=T?T.exp||1:1, boss=!!(T&&T.boss);
     p={rk:boss?4:0,lv:lvl|0,st:L[0],dx:L[1],ht:L[2],iq:L[3],dmin:Math.round(L[4]*am),dmax:Math.round(L[5]*am),hp:Math.round(L[6]*hm),gmin:L[7],gmax:L[8],exp:Math.round(L[9]*em),df:L[10],mul:1}; }
   p.att=p.lv*2+p.st*2; p.def=p.lv+p.ht+p.df; if(T&&!r) T._p=null; else if(T) T._p=p; return p; }
-const S = { skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
+const S = { rs1:0, skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
 
 /* ============================== DERECE SİSTEMİ ==============================
    Puan yalnızca canavar öldürerek kazanılır (grantRank). PvP, ölüm, zaman ve bölge puanı değiştirmez.
@@ -2428,7 +2428,7 @@ for(const [id,G] of Object.entries(GEAR)){
    Liste tablolardan otomatik çıkar: yeni bir eşya LEGEND_WEAPONS / ARMOR_ITEMS'e eklenince ek ayar gerekmez.
    Eşyanın kendi seviyesi, düşeceği yer ve özellikleri değişmez; yalnız deneme kopyası (it.test) seviye şartı olmadan kuşanılır. */
 const testGiftIds=()=>['marty_seal',...Object.keys(ARMOR_ITEMS).filter(id=>ARMOR_ITEMS[id].slot==='armor'&&armorOk(ARMOR_ITEMS[id]))];   // Metin2 silahları denemede verilmez (110 silah çantayı doldurur); sınıfın 10 gövde zırhı görünüm denemesi için
-function giftTestItems(){ const key=id=>'valkor.gift.'+id+'.'+SAVEKEY; let ls; try{ ls=localStorage; ls.getItem('x'); }catch(e){ return; }
+function giftTestItems(){ return; const key=id=>'valkor.gift.'+id+'.'+SAVEKEY; let ls; try{ ls=localStorage; ls.getItem('x'); }catch(e){ return; }
   setTimeout(()=>{ const got=[];
     for(const id of testGiftIds()){ if(!ITEMS[id]) continue; let done; try{ done=ls.getItem(key(id)); }catch(e){ done=1; } if(done) continue;
       if(hasItem(id)){ try{ ls.setItem(key(id),'1'); }catch(e){} continue; }
@@ -2537,13 +2537,16 @@ function locSnapshot(){
   }catch(e){ return LOCSAVED; }
 }
 function pickStartLoc(){ const l=LOCSAVED; if(l&&l.map==='m2fdung') return {map:'m2flame',x:FDC.out.x,z:FDC.out.z,yaw:FDC.out.yaw};   /* flame_dungeon.quest login: zindan dışına */ if(locValid(l)) return l; if(l&&locValid(l.safe)&&!kingBlocked(l.safe.map)) return l.safe; const h=kingHome(), sp=MAPS[h].spawn; return {map:h,x:sp.x,z:sp.z,yaw:sp.yaw}; }   // yeni karakter krallığının 1. köyünde başlar   // kayıtlı konum → son güvenli konum → köy
-function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
+function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({rs1:S.rs1|0,t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
 /* eski (Valkor) statüleri → Metin2: sınıf başlangıç değerleri, seviyeye göre statü puanı iadesi, seviye HP/SP ortalaması, tecrübe çubuğu oranı korunur (bir kez) */
 function m2StatMigrate(){ if(S.m2st===1) return; const B=baseStat(), L=clamp(S.lvl|0,1,MAXLV), old=Math.floor(70*Math.pow(L,1.9)), fr=clamp((S.exp||0)/old,0,.999);
   Object.assign(S,B); S.qd=Math.min(3,Math.floor(fr*4)); S.pts=(Math.min(L,91)-1)*3+(L<91?S.qd:0); S.rhp=(L-1)*40; S.rsp=(L-1)*20; S.exp=Math.floor(fr*expNeed(L)); S.m2st=1;
   S.hp=maxHP(); S.sp=maxSP(); if(L>1) later(2,()=>say(`Metin2 statü sistemine geçildi: ${S.pts} statü puanın iade edildi. Dağıtmak için Karakter penceresi (V).`,'c-xp')); saveGame(); }
 function loadGame(){ try{ initInv(); }catch(e){} const d=safe(()=>JSON.parse(localStorage.getItem(SAVEKEY)||'null')); LOC_LIVE=false; LASTSAFE=null; LOCSAVED=(d&&d.loc&&typeof d.loc==='object')?d.loc:null; if(d&&typeof d==='object'){ for(const k of Object.keys(d)) if(k!=='sk'&&k!=='skm'&&k!=='skg'&&k!=='skp'&&k in S && typeof d[k]===typeof S[k]) S[k]=d[k]; if(isWar()&&(d.skv|0)<2){ sanitizeSkills({},{}); S.skv=2; setTimeout(()=>say('Savaşçı becerileri yenilendi: harcadığın beceri puanları iade edildi, yeniden dağıtabilirsin.','c-xp'),4000); } else sanitizeSkills(d.sk,d); S.skv=2; initInv(); for(const k in BASESTAT) S[k]=Math.max(BASESTAT[k],Math.min(STATCAP,Math.floor(S[k])||BASESTAT[k])); S.pts=Math.max(0,Math.floor(S.pts)||0); if(d.qd===undefined) S.qd=qOf(); S.qd=Math.max(0,Math.min(3,S.qd|0)); S.rp=(typeof d.rp==='number'&&isFinite(d.rp)&&d.rk===rankSum(d.rp))?Math.max(RANK_MIN,Math.min(RANK_MAX,Math.round(d.rp))):0; S.guild=typeof d.guild==='string'?d.guild.slice(0,16):''; fixWeapon(); return true; } fixWeapon(); return false; }
-{ const _lg=loadGame; loadGame=function(){ _lg(); try{ m2AddonFix(); }catch(e){ console.warn(e); } }; }   // Sv 30/75 silah sabit efsunları
+/* bir kerelik temizlik (rs1): deneme eşyaları dahil envanter ve kuşanılanlar silinir; yalnız başlangıç silahı kuşanılı kalır, +500.000.000 Yang. Depo, binek, evcil hayvan, seviye ve beceriler korunur. */
+function m2Reset1(){ if(S.rs1) return; S.rs1=1; if(Array.isArray(S.inv)) S.inv=S.inv.map(()=>null); S.eq={w1:{id:M2W_START[heroCls()]||'m2w10',n:1,u:0}}; S.yang=(S.yang||0)+500000000; S.weap=0; INVV++; saveGame();
+  setTimeout(()=>{ say('Envanter sıfırlandı: deneme eşyaları kaldırıldı, başlangıç silahın kuşanılı. Hediye: 500.000.000 Yang.','c-xp'); banner('+500.000.000 Yang'); },4000); }
+{ const _lg=loadGame; loadGame=function(){ _lg(); try{ m2AddonFix(); m2Reset1(); }catch(e){ console.warn(e); } }; }   // Sv 30/75 silah sabit efsunları
 
 /* ============================== oyuncu karakteri (FBX) ============================== */
 const playerGroup = new THREE.Group(); scene.add(playerGroup);
