@@ -858,7 +858,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796572744;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796573167;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -3624,7 +3624,7 @@ function kpAdd(m){ const p=mobP(m.type,m.lvl); if(!p||p.lv<S.lvl-15) return; con
 /* Avcı penceresi: Binekler / Evcil Hayvanlar */
 let AVT='r';
 function avciOpen(){ closeWins(); AVT=AVT||'r'; avRender(); $('avw').classList.remove('hidden'); say('Avcı: Seviyene yakın canavarları avla, puanlarınla binek ve evcil hayvan al.','c-sys'); }
-const avCos=()=>[...Object.keys(KW).map(id=>[id,25000]),['kw_tuy',1000],...COS_BODY.map(r=>[r[0],r[4]]),...COSW_L.map(id=>[id,6000]),...BOOSTS.map(r=>[r[0],4000])];
+const avCos=()=>[...Object.keys(KW).map(id=>[id,25000]),['kw_tuy',1000],...COS_BODY.map(r=>[r[0],r[4]]),...BOOSTS.map(r=>[r[0],4000])];
 function avRender(){ $('avKp').textContent=(S.kp|0).toLocaleString('tr-TR'); for(const b of document.querySelectorAll('#avw [data-avt]')) b.classList.toggle('on',b.dataset.avt===AVT);
   if(AVT==='c'){ $('avList').innerHTML=avCos().map(([id,pr])=>{ const d=ITEMS[id]; if(!d) return ''; const ok=(S.kp|0)>=pr, lv=d.reqLv>1?`<em class="${S.lvl<d.reqLv?'no':''}">Sv. ${d.reqLv}</em>`:'';
       const ex=d.slot==='cwpn'?M2W_CLS[d.lt]+' için':d.slot==='cbody'?'Tüm sınıflar':d.rap?apTxt(d.rap):'';
