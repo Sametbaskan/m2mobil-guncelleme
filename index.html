@@ -858,7 +858,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796569201;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796570066;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -2243,7 +2243,7 @@ function syncPots(){ for(const [k,id] of [['red','p27001'],['blue','p27004']]) i
 const potN=u=>S.inv.reduce((t,x)=>t+(x&&ITEMS[x.id]&&ITEMS[x.id].pot&&ITEMS[x.id].use===u?x.n:0),0);   // kısayoldaki iksir türünün toplamı
 function potPick(u,need){ let best=null; for(let i=0;i<S.inv.length;i++){ const x=S.inv[i], d=x&&ITEMS[x.id]; if(!d||!d.pot||d.use!==u) continue; const v=d.pot.hp||d.pot.sp;   // eksiği karşılayan en küçük iksir, yoksa en büyüğü
     if(!best||(v>=need?(best.v<need||v<best.v):(best.v<need&&v>best.v))) best={i,v,d}; } return best; }
-function addItem(id,n=1,u=0,a=null){ const d=ITEMS[id]; if(!d) return false; if(d.stack&&!d.cnt){ const i=S.inv.findIndex(x=>x&&x.id===id); if(i>=0){ S.inv[i].n+=n; INVV++; saveGame(); return true; } } const f=firstEmpty(-1,d.sz||1); if(f<0){ say('Envanter dolu.','c-bad'); return false; } S.inv[f]={id,n:d.stack?n:1}; if(u) S.inv[f].u=u; if(a&&a.length) S.inv[f].a=a; INVV++; saveGame(); return true; }
+function addItem(id,n=1,u=0,a=null){ const d=ITEMS[id]; if(!d) return false; if(d.stack&&!d.cnt){ const i=S.inv.findIndex(x=>x&&x.id===id); if(i>=0){ S.inv[i].n+=n; INVV++; saveGame(); return true; } } const f=firstEmpty(-1,d.sz||1); if(f<0){ say('Envanter dolu.','c-bad'); return false; } S.inv[f]={id,n:d.stack?n:1}; if(u) S.inv[f].u=u; if(a&&a.length) S.inv[f].a=a; if(isAddon(S.inv[f])&&!hasAddon(S.inv[f])){ const r=S.inv[f].a||[]; S.inv[f].a=[]; m2Addon(S.inv[f]); S.inv[f].a=S.inv[f].a.concat(r).slice(0,5); } INVV++; saveGame(); return true; }
 /* tut-bırak: from/to = {k:'inv',i} | {k:'eq',id} | {k:'page',p} */
 const beltGrade=()=>{ const it=S.eq&&S.eq.belt, v=it&&m2Vnum(it); const g=v&&BELT_GR[v-v%10]; return g?g[Math.min(9,it.u|0)]:0; };
 const beltOpen=i=>BELT_RULE[i]<=beltGrade();
@@ -2541,6 +2541,7 @@ function m2StatMigrate(){ if(S.m2st===1) return; const B=baseStat(), L=clamp(S.l
   Object.assign(S,B); S.qd=Math.min(3,Math.floor(fr*4)); S.pts=(Math.min(L,91)-1)*3+(L<91?S.qd:0); S.rhp=(L-1)*40; S.rsp=(L-1)*20; S.exp=Math.floor(fr*expNeed(L)); S.m2st=1;
   S.hp=maxHP(); S.sp=maxSP(); if(L>1) later(2,()=>say(`Metin2 statü sistemine geçildi: ${S.pts} statü puanın iade edildi. Dağıtmak için Karakter penceresi (V).`,'c-xp')); saveGame(); }
 function loadGame(){ try{ initInv(); }catch(e){} const d=safe(()=>JSON.parse(localStorage.getItem(SAVEKEY)||'null')); LOC_LIVE=false; LASTSAFE=null; LOCSAVED=(d&&d.loc&&typeof d.loc==='object')?d.loc:null; if(d&&typeof d==='object'){ for(const k of Object.keys(d)) if(k!=='sk'&&k!=='skm'&&k!=='skg'&&k!=='skp'&&k in S && typeof d[k]===typeof S[k]) S[k]=d[k]; if(isWar()&&(d.skv|0)<2){ sanitizeSkills({},{}); S.skv=2; setTimeout(()=>say('Savaşçı becerileri yenilendi: harcadığın beceri puanları iade edildi, yeniden dağıtabilirsin.','c-xp'),4000); } else sanitizeSkills(d.sk,d); S.skv=2; initInv(); for(const k in BASESTAT) S[k]=Math.max(BASESTAT[k],Math.min(STATCAP,Math.floor(S[k])||BASESTAT[k])); S.pts=Math.max(0,Math.floor(S.pts)||0); if(d.qd===undefined) S.qd=qOf(); S.qd=Math.max(0,Math.min(3,S.qd|0)); S.rp=(typeof d.rp==='number'&&isFinite(d.rp)&&d.rk===rankSum(d.rp))?Math.max(RANK_MIN,Math.min(RANK_MAX,Math.round(d.rp))):0; S.guild=typeof d.guild==='string'?d.guild.slice(0,16):''; fixWeapon(); return true; } fixWeapon(); return false; }
+{ const _lg=loadGame; loadGame=function(){ _lg(); try{ m2AddonFix(); }catch(e){ console.warn(e); } }; }   // Sv 30/75 silah sabit efsunları
 
 /* ============================== oyuncu karakteri (FBX) ============================== */
 const playerGroup = new THREE.Group(); scene.add(playerGroup);
@@ -4142,7 +4143,7 @@ function pickup(d){
     if(D.stack&&!D.cnt){ if(!addItem(o.id,o.n||1)) return; } else { const f=firstEmpty(-1,D.sz||1); if(f<0){ say('Envanter dolu.','c-bad'); return; } S.inv[f]=o; INVV++; saveGame(); }
     say(`${D.name}${o.u?' +'+o.u:''}${(o.n||1)>1?' x'+o.n:''} aldın.`,'c-xp'); }
   else if(d.kind==='it'){ const x=d.amount; let id=x.id; if(id==='bk'&&hasBr()) return; if(id==='bk'){ const ks=Object.keys(M2SKD); id='m2bk'+ks[ri(0,ks.length-1)]; }   // 50300 Beceri Kitabı: rastgele beceri
-    let at=null; if(ITEMS[id]&&atSet({id})>=0){ const t={id,u:x.u|0}, vn=m2Vnum(t); m2MagicRoll(t,vn+(x.u|0)); at=t.a||null; }
+    let at=null; if(ITEMS[id]&&atSet({id})>=0){ const t={id,u:x.u|0}, vn=m2Vnum(t); m2Addon(t); m2MagicRoll(t,vn+(x.u|0)); at=t.a||null; }
     if(!ITEMS[id]||!addItem(id,x.n||1,x.u|0,at)) return; const nm=ITEMS[id].name+(x.u?' +'+x.u:''); say(`${nm}${(x.n||1)>1?' x'+x.n:''} aldın.`,'c-xp'); popup(nm,P.pos.clone().setY(P.pos.y+2.2),'yang'); }
   else if(d.kind==='leg'){ const L=LEGEND_WEAPONS[d.amount]; if(!addItem(L.id,1)) return; say(`Efsanevi silah buldun: ${L.name}! (Sv.${L.reqLv}) Envanterden kuşan.`,'c-xp'); banner(L.name); popup(L.name,P.pos.clone().setY(P.pos.y+2.2),'yang'); }
   else if(d.kind==='skbook'&&hasBr()&&false){ const ks=Object.keys(M2SKD), id='m2bk'+ks[ri(0,ks.length-1)]; if(!addItem(id,d.amount)) return; say(`${ITEMS[id].name} buldun.`,'c-xp'); popup(ITEMS[id].name,P.pos.clone().setY(P.pos.y+2.2),'yang'); }   // Metin2: Metin taşı ve patronlardan rastgele beceri kitabı
@@ -4697,9 +4698,20 @@ function atPut(it,tbl){ const set=atSet(it); if(set<0) return false; it.a=it.a||
 function m2MagicRoll(it,vnum){ const set=atSet(it); if(set<0) return; const pc=M2MPCT[vnum]||0; if(!pc||ri(1,100)>pc) return;
   const [p2,p3]=set===0?[20,5]:set===1?[10,2]:[10,1];
   atPut(it,[30,40,20,8,2]); if(ri(1,100)<=p2) atPut(it,[50,40,10,0,0]); if(ri(1,100)<=p3) atPut(it,[50,40,10,0,0]); }
-function atChange(it){ const n=(it.a||[]).length; it.a=[]; for(let i=0;i<n;i++) atPut(it,[0,10,40,35,15]); }
+/* item_proto ATTU_ADDON -1 (Sv 30 ve 75 silahları): üretimde sabit Ortalama zarar + Beceri hasarı (item_addon.cpp ApplyAddonTo)
+   beceri = gauss(0,5) yuvarlanmış, ±30 sınırı · ortalama = -2·beceri + |r(-8,8)+r(-8,8)| + r(1,4) (|beceri|>20 ise -2·beceri + r(1,5))
+   Efsun Nesnesi bunları da yeniden atar (ChangeAttribute → ApplyAddon); efsun sayısına dahildir. */
+const M2ADDON=new Set([180,190,290,1130,1170,2150,2170,3160,3210,5110,5120,7160]);
+const isAddon=it=>{ const L=it&&LEGEND_WEAPONS[it.id]; return !!(L&&M2ADDON.has(L.vnum)); };
+function m2Addon(it){ if(!isAddon(it)) return; const g=()=>{ let u=0; while(!u) u=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*Math.random()); };
+  const sk=Math.max(-30,Math.min(30,Math.floor(g()*5+.5))); const nh=Math.abs(sk)<=20?-2*sk+Math.abs(ri(-8,8)+ri(-8,8))+ri(1,4):-2*sk+ri(1,5);
+  it.a=[['NORMAL_HIT_DAMAGE_BONUS',nh],['SKILL_DAMAGE_BONUS',sk],...(it.a||[]).filter(x=>x[0]!=='NORMAL_HIT_DAMAGE_BONUS'&&x[0]!=='SKILL_DAMAGE_BONUS')]; }
+const hasAddon=it=>!!(it.a&&it.a.some(x=>x[0]==='SKILL_DAMAGE_BONUS'));
+function m2AddonFix(){ const f=it=>{ if(it&&isAddon(it)&&!hasAddon(it)){ const rest=it.a||[]; it.a=[]; m2Addon(it); it.a=it.a.concat(rest).slice(0,5); } };   // eski kayıtlardaki silahlar
+  for(const it of S.inv||[]) f(it); for(const k in S.eq||{}) f(S.eq[k]); if(Array.isArray(S.depo)) for(const it of S.depo) f(it); }
+function atChange(it){ const n=(it.a||[]).length; it.a=[]; if(isAddon(it)) m2Addon(it); for(let i=it.a.length;i<n;i++) atPut(it,[0,10,40,35,15]); }
 function atAdd(it){ const n=(it.a||[]).length; if(n>=4) return null; const ok=ri(1,100)<=[100,80,60,50,30][n]; if(ok) atPut(it,[40,50,10,0,0]); return ok; }
-const atLine=([k,v])=>{ const d=M2ATN[k]||[k,'']; return d[1]===''&&(k==='IMMUNE_STUN'||k==='IMMUNE_SLOW')?d[0]:`${d[0]} +${v}${d[1]}`; };
+const atLine=([k,v])=>{ const d=M2ATN[k]||[k,'']; return d[1]===''&&(k==='IMMUNE_STUN'||k==='IMMUNE_SLOW')?d[0]:`${d[0]} ${v<0?'':'+'}${v}${d[1]}`; };
 let ATSUM=null, ATSIG='';
 function m2At(k){ const sig=INVV+'|'+JSON.stringify(S.eq?Object.values(S.eq).map(x=>x&&x.a):0); if(sig!==ATSIG){ ATSIG=sig; ATSUM={}; for(const id in (S.eq||{})){ const it=S.eq[id]; if(!it||!it.a) continue; if(ARMOR_ITEMS[it.id]&&!armorOk(ARMOR_ITEMS[it.id])) continue; for(const [kk,v] of it.a) ATSUM[kk]=(ATSUM[kk]||0)+v; } } return (ATSUM[k]||0)+rideAp(k)+POTAP(k); }   // + binek / evcil hayvan bonusu
 registerItem('m2i71084',{name:'Efsun Nesnesi',icon:'m2/icon/71084.webp',slot:null,stack:true,price:100000,desc:'Bir eşyanın efsunlarını yeniden dağıtır (sayısı aynı kalır). Eşyanın üzerine sürükle.'});
