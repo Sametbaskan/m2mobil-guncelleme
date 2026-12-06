@@ -172,17 +172,19 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 #loading{padding:0;background:#0a0405;overflow:hidden}
 #splImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;user-select:none;-webkit-user-drag:none}
 #loading::before,#enterLoad .elScrim{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
-#splBar{position:absolute;left:50%;transform:translateX(-50%);bottom:max(9%,calc(env(safe-area-inset-bottom) + 18px));width:min(520px,62vw);display:flex;align-items:center;gap:10px}
-#splTrack{flex:1;height:8px;overflow:hidden;border-radius:5px;background:rgba(0,0,0,.6);border:1px solid rgba(233,201,138,.5)}
-#splTrack i{display:block;height:100%;width:0;background:linear-gradient(#ff5a4a,#e00610 45%,#8a0008);box-shadow:0 0 10px #f22,inset 0 1px 0 rgba(255,200,180,.55);transition:width .25s ease-out}
-#splPct{font:700 13px var(--body,serif);color:#e9c98a;text-shadow:0 1px 3px #000;min-width:38px}
+#splBar{position:absolute;left:50%;transform:translateX(-50%);bottom:max(8%,calc(env(safe-area-inset-bottom) + 18px));width:min(460px,64vw);display:flex;flex-direction:column;align-items:center;gap:9px}
+.m2bar{width:100%;display:flex;align-items:center;gap:8px}
+.m2bar::before,.m2bar::after{content:'';flex:none;width:7px;height:7px;transform:rotate(45deg);border:1px solid #c9a25a;background:rgba(12,8,4,.7)}
+.m2bar>b{flex:1;height:4px;padding:1px 0;border-top:1px solid #6b5230;border-bottom:1px solid #6b5230;background:rgba(0,0,0,.45);overflow:hidden;position:relative;box-sizing:content-box}
+.m2bar>b>i{display:block;height:2px;width:0;background:linear-gradient(90deg,#9c6f2c,#f2cc7e);transition:width .25s ease-out}
+#splPct,#enterLoad .elTxt{font:600 13px var(--body,serif);color:#ecd6a2;text-shadow:0 1px 3px #000,0 0 8px #000;letter-spacing:.04em;text-align:center}
+#splSub{font:12px var(--body,serif);color:#a89068;text-shadow:0 1px 3px #000;min-height:0}
 /* karakter seçimi sonrası dünya yüklenirken (rastgele arka plan) */
 #enterLoad{display:none;position:fixed;inset:0;z-index:95;background:#0a0405 center/cover no-repeat;transition:opacity .3s}#enterLoad.off{opacity:0;pointer-events:none}
 #enterLoad .elBox{position:absolute;left:50%;transform:translateX(-50%);bottom:max(9%,calc(env(safe-area-inset-bottom) + 18px));width:min(520px,62vw);text-align:center}
-#enterLoad .elTxt{font:700 14px var(--body,serif);letter-spacing:.06em;color:#f0d9a0;text-shadow:0 1px 4px #000,0 0 10px #000;margin-bottom:8px}
-#enterLoad .elTrack{height:6px;border-radius:4px;overflow:hidden;background:rgba(0,0,0,.6);border:1px solid rgba(233,201,138,.5)}
-#enterLoad .elTrack i{display:block;height:100%;width:40%;background:linear-gradient(#ff5a4a,#e00610 45%,#8a0008);animation:elSlide 1.1s ease-in-out infinite alternate}
-@keyframes elSlide{from{transform:translateX(0)}to{transform:translateX(150%)}}
+#enterLoad .elTxt{margin-top:9px}
+#enterLoad .m2bar>b>i{width:30%;transition:none;animation:elSlide 1.2s ease-in-out infinite alternate}
+@keyframes elSlide{from{transform:translateX(0)}to{transform:translateX(233%)}}
 #loadTxt{position:absolute;left:0;right:0;top:94.4%;margin:0;text-align:center;font:13px var(--body,serif);color:transparent}
 #err{position:absolute;left:10%;right:10%;top:80%;text-align:center;color:#ff8a80;font:13px var(--body,sans-serif);text-shadow:0 1px 3px #000}
 #heroPick{display:none;position:fixed;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:60;font:700 12px var(--body);color:#e8d9b0;background:rgba(15,8,5,.7);border:1px solid rgba(180,140,70,.7);border-radius:14px;padding:6px 12px}#auth.sel~#heroPick{display:block}#heroPick:active{filter:brightness(1.3)}
@@ -559,14 +561,7 @@ img[data-ui=close],img[data-ui=plus],.mmring{image-rendering:pixelated}
 #tgt .hpbar i{background:url(m2/ui/g_hp.webp) 0 0/auto 100% repeat-x!important}
 #itemTip,#vtip{border:8px solid transparent!important;border-radius:0!important;border-image:var(--m2thin) 16 fill/8px stretch!important;background:none!important;box-shadow:none!important}
 #buffs span{border-radius:0!important;border-color:#5d4b37!important;background:#1a1714!important;color:#f2dfb0!important}
-/* açılış ve dünya yükleme göstergesi: Metin2 yükleme çubuğu (intro/loading gauge) */
-#splBar{--tw:min(420px,62vw)}#splTrack{flex:none!important;width:var(--tw);height:auto!important;aspect-ratio:336/30;border:0!important;border-radius:0!important;background:url(m2/ui/load_empty.webp) 0 0/100% 100% no-repeat!important;box-shadow:none!important}
-#splTrack i{background:url(m2/ui/load_full.webp) 0 0/var(--tw) 100% no-repeat!important;box-shadow:none!important}
-#splPct{color:#fff!important;font-family:var(--body)!important}
-#enterLoad .elBox{--tw:min(420px,62vw);width:var(--tw)!important}#enterLoad .elTxt{color:#fff!important;font-family:var(--body)!important;letter-spacing:0!important}
-#enterLoad .elTrack{height:auto!important;aspect-ratio:336/30;border:0!important;border-radius:0!important;background:url(m2/ui/load_empty.webp) 0 0/100% 100% no-repeat!important}
-#enterLoad .elTrack i{width:100%!important;background:url(m2/ui/load_full.webp) 0 0/var(--tw) 100% no-repeat!important;animation:elFill 2.4s ease-in-out infinite!important}
-@keyframes elFill{0%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
+/* açılış, güncelleme ve dünya yükleme göstergesi: ince, elmas uçlu Metin2 çizgisi (.m2bar) */
 /* ===== ui5: sade ana ekran — sol üst karakter plakası (Metin2 taskbar gauge), açılır sağ üst menü, taşınabilir kısayol yuvaları ===== */
 #bottom{display:none!important}
 #me{position:absolute;top:calc(4px + env(safe-area-inset-top,0px))!important;left:var(--sl)!important;width:clamp(200px,30vw,268px)!important;min-width:0!important;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;z-index:4}
@@ -846,7 +841,7 @@ body.qsedit #slots .slot{outline-offset:0}
 <div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d3ad62" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 19h2"/></svg>Telefonu yatay çevir</div></div>
 <div id="loading" class="screen">
   <img id="splImg" alt="DrakonM2" draggable="false">
-  <div id="splBar"><div id="splTrack"><i id="loadBar"></i></div><div id="splPct">0%</div></div>
+  <div id="splBar"><div class="m2bar" id="splTrack"><b><i id="loadBar"></i></b></div><div id="splPct">Yükleniyor · %0</div><div id="splSub"></div></div>
   <p id="loadTxt">Yükleniyor…</p><div id="err"></div>
 </div>
 <script>
@@ -858,45 +853,55 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796573362;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796574371;   // yayında bu dosyanın sürümüyle değiştirilir
+let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
+const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
-  if(!C||!C.isNativePlatform||!C.isNativePlatform()) return; const FS=C.Plugins&&C.Plugins.Filesystem; if(!FS) return;
+  if(!C||!C.isNativePlatform||!C.isNativePlatform()) return gate(); const FS=C.Plugins&&C.Plugins.Filesystem; if(!FS) return gate();
   const REPO='Sametbaskan/m2mobil-guncelleme', D='DATA', RAW=s=>'https://raw.githubusercontent.com/'+REPO+'/'+s+'/';
-  const ui=(()=>{ let el=null; return { show(t,pct){ if(!el){ el=document.createElement('div'); el.id='otaUI'; el.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(8,6,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#f0dfb0;font:600 15px system-ui,sans-serif';
-        el.innerHTML='<div id="otaT"></div><div style="width:min(420px,70vw);height:12px;border:1px solid #8a6d3a;background:#1a140c"><div id="otaB" style="height:100%;width:0;background:linear-gradient(#f2cf7a,#b8862e)"></div></div><div id="otaS" style="font-size:12px;color:#b9a77f"></div>'; document.body.appendChild(el); }
-      el.querySelector('#otaT').textContent=t; if(pct!=null) el.querySelector('#otaB').style.width=Math.round(pct*100)+'%'; },
-    sub(t){ if(el) el.querySelector('#otaS').textContent=t; }, hide(){ if(el){ el.remove(); el=null; } } }; })();
+  /* ilerleme açılış ekranının kendi çubuğunda (.m2bar) gösterilir; ayrı perde yalnız "yeni APK gerekli" uyarısı için */
+  const ui={ show(t,pct){ const b=document.getElementById('loadBar'), p=document.getElementById('splPct'); if(b&&pct!=null) b.style.width=Math.round(pct*100)+'%'; if(p) p.textContent=t+(pct!=null?' · %'+Math.round(pct*100):''); },
+    sub(t){ const e=document.getElementById('splSub'); if(e) e.textContent=t||''; }, hide(){ ui.sub(''); const b=document.getElementById('loadBar'); if(b) b.style.width='0'; } };
+  const block=(t,s2,href)=>{ const el=document.createElement('div'); el.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(8,6,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 16px system-ui,sans-serif;color:#ecd6a2;text-align:center;padding:20px';
+    el.innerHTML='<div></div><div style="font-size:13px;color:#a89068"></div>'; el.children[0].textContent=t; el.children[1].textContent=s2; el.onclick=()=>{ location.href=href; }; document.body.appendChild(el); };
   const rd=async p=>{ try{ const r=await FS.readFile({path:p,directory:D,encoding:'utf8'}); return JSON.parse(r.data); }catch(e){ return null; } };
   const rm=async p=>{ try{ await FS.rmdir({path:p,directory:D,recursive:true}); }catch(e){} };
   const tmo=(ms,pr)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('zaman aşımı')),ms))]);
+  const MB=n=>(n/1048576).toFixed(n<10485760?1:0);
   async function run(){
-    const base=await (await fetch('ota-base.json',{cache:'no-store'})).json().catch(()=>null); if(!base) return;
+    const base=await (await fetch('ota-base.json',{cache:'no-store'})).json().catch(()=>null); if(!base) return gate();
     let cur=await rd('ota/state.json');
     if(cur&&cur.build<base.build){ await rm('ota'); cur=null; }                      // yeni APK, eski güncellemelerden daha yeni
     if(cur&&(window.OTA_SELF|0)!==cur.build){ let n=0; try{ n=+sessionStorage.getItem('otaRe')||0; sessionStorage.setItem('otaRe',String(n+1)); }catch(e){ n=9; } if(n<2){ location.reload(); return; } }   // eski sayfa açılmışsa güncel olanla yeniden aç
-    const sha=(await (await tmo(7000,fetch('https://api.github.com/repos/'+REPO+'/commits/main',{cache:'no-store'}))).json()).sha; if(!sha) return;
+    ui.show('Güncelleme denetleniyor',null);
+    const sha=(await (await tmo(7000,fetch('https://api.github.com/repos/'+REPO+'/commits/main',{cache:'no-store'}))).json()).sha; if(!sha) return gate();
     const R=await (await tmo(15000,fetch(RAW(sha)+'manifest.json',{cache:'no-store'}))).json();
-    if((R.minApk|0)>(base.apk|0)){ ui.show('Yeni uygulama sürümü gerekli',1); ui.sub('Dokun: indirme sayfası açılır'); document.getElementById('otaUI').onclick=()=>{ location.href=R.apkUrl||('https://github.com/'+REPO+'/releases/latest'); }; return; }
-    if(R.build<=(cur?cur.build:base.build)) return;                                  // güncel
+    if((R.minApk|0)>(base.apk|0)){ block('Yeni uygulama sürümü gerekli','Dokun: indirme sayfası açılır',R.apkUrl||('https://github.com/'+REPO+'/releases/latest')); return gate(); }
+    if(R.build<=(cur?cur.build:base.build)) return gate();                           // güncel
+    clearTimeout(GT);                                                                // indirme başladı: oyun yüklemesi güncelleme bitene dek bekler
     const need=Object.entries(R.files).filter(([p,h])=>base.files[p]!==h);
-    const tot=need.reduce((a,[p])=>a+((R.size&&R.size[p])||1),0)||1; let done=0;
-    ui.show('Güncelleniyor…',0); await rm('ota_new');
+    const keep=need.filter(([p,h])=>cur&&cur.files&&cur.files[p]===h), get=need.filter(([p,h])=>!(cur&&cur.files&&cur.files[p]===h));
+    const sz=p=>(R.size&&R.size[p])||1, tot=get.reduce((a,[p])=>a+sz(p),0)||1; let done=0, nf=0;
+    const tick=()=>{ ui.show('Güncelleniyor',done/tot); ui.sub(nf+' / '+get.length+' dosya · '+MB(done)+' / '+MB(tot)+' MB'); }; tick();
+    await rm('ota_new');
     const made=new Set(); const mk=async dir=>{ if(made.has(dir)) return; made.add(dir); try{ await FS.mkdir({path:dir,directory:D,recursive:true}); }catch(e){} };   // klasör önce açılır (indirici kendisi açmıyor)
-    for(const [p,h] of need){ const to='ota_new/'+p; ui.sub(p.split('/').pop()); await mk(to.slice(0,to.lastIndexOf('/')));
-      if(cur&&cur.files&&cur.files[p]===h){ await FS.copy({from:'ota/'+p,to,directory:D,toDirectory:D}); }
-      else await FS.downloadFile({url:RAW(sha)+p.split('/').map(encodeURIComponent).join('/'),path:to,directory:D,recursive:true});
-      done+=(R.size&&R.size[p])||1; ui.show('Güncelleniyor…',done/tot); }
+    let qi=0; const worker=async()=>{ while(qi<get.length){ const [p]=get[qi++]; const to='ota_new/'+p; await mk(to.slice(0,to.lastIndexOf('/')));
+        let ok=false; for(let k=0;k<3&&!ok;k++){ try{ await FS.downloadFile({url:RAW(sha)+p.split('/').map(encodeURIComponent).join('/'),path:to,directory:D,recursive:true}); ok=true; }catch(e){ if(k===2) throw e; } }
+        done+=sz(p); nf++; tick(); } };
+    await Promise.all(Array.from({length:6},worker));                                // aynı anda 6 dosya
+    ui.show('Kuruluyor',1); ui.sub('');
+    for(const [p] of keep){ const to='ota_new/'+p; await mk(to.slice(0,to.lastIndexOf('/'))); try{ await FS.rename({from:'ota/'+p,to,directory:D,toDirectory:D}); }catch(e){ await FS.copy({from:'ota/'+p,to,directory:D,toDirectory:D}); } }   // önceki güncellemelerden kalanlar taşınır (kopyalanmaz)
     await FS.writeFile({path:'ota_new/state.json',directory:D,encoding:'utf8',recursive:true,data:JSON.stringify({build:R.build,files:Object.fromEntries(need)})});
     await rm('ota_old'); if(cur||await rd('ota/state.json')) await FS.rename({from:'ota',to:'ota_old',directory:D,toDirectory:D}).catch(()=>{});
     await FS.rename({from:'ota_new',to:'ota',directory:D,toDirectory:D}); await rm('ota_old');
     try{ localStorage.setItem('ota_done',String(R.build)); }catch(e){}
-    ui.show('Güncelleme tamam, oyun yeniden açılıyor…',1); setTimeout(()=>location.reload(),600); }
+    ui.show('Güncelleme tamam, yeniden başlatılıyor',1); setTimeout(()=>location.reload(),600); }
   try{ const d=localStorage.getItem('ota_done'); if(d){ localStorage.removeItem('ota_done'); const t=document.createElement('div'); t.textContent='✓ Oyun güncellendi ('+new Date(+d*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')';
     t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 16px;background:rgba(20,16,10,.92);border:1px solid #c9a25a;color:#ffe08a;font:600 14px system-ui,sans-serif;border-radius:4px;transition:opacity .6s';
     (document.body||document.documentElement).appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),700); },4000); } }catch(e){}
-  window.OTA_RUN=run().catch(e=>{ console.warn('[Güncelleme] yapılamadı, mevcut sürümle devam:',e); ui.hide();
+  window.OTA_RUN=run().catch(e=>{ console.warn('[Güncelleme] yapılamadı, mevcut sürümle devam:',e); ui.hide(); gate();
     const t=document.createElement('div'); t.textContent='Güncelleme yapılamadı: '+((e&&e.message)||e); t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 14px;background:rgba(40,10,10,.92);border:1px solid #c05050;color:#ffc0c0;font:600 13px system-ui,sans-serif;border-radius:4px'; (document.body||document.documentElement).appendChild(t); setTimeout(()=>t.remove(),7000); });
 })();
 </script>
@@ -7164,7 +7169,8 @@ function m2Zone(x,z){ if(m2Attr(x,z)&4) return M2ZSAFE; const k=Math.round(x/8)+
 function zoneAt(x,z){ return m2Zone(x,z); }
 const VEG=[]; let vegT=0; function updateVeg(){}
 async function boot(){
-  const L=new FBXLoader(); const bar=$('loadBar'); let pa=0,pb=0; let step=0,pc=0; const setP=v=>{ pc=Math.max(pc,Math.min(100,v)); bar.style.width=pc+'%'; const pe=$('splPct'); if(pe) pe.textContent=Math.round(pc)+'%'; }; const upd=()=>setP(Math.min(97,(pa+pb)*15+step*4.2));
+  try{ await window.OTA_GATE; }catch(e){}   // güncelleme varsa önce o iner (açılış çubuğunda), sonra oyun yüklenir
+  const L=new FBXLoader(); const bar=$('loadBar'); let pa=0,pb=0; let step=0,pc=0; const setP=v=>{ pc=Math.max(pc,Math.min(100,v)); bar.style.width=pc+'%'; const pe=$('splPct'); if(pe) pe.textContent='Yükleniyor · %'+Math.round(pc); }; const upd=()=>setP(Math.min(97,(pa+pb)*15+step*4.2));
   try{
     const prog=(set)=>e=>{ if(e.lengthComputable){ set(e.loaded/e.total); upd(); } };
     const get=async(u,set)=>{ const r=await fetch(u); if(!r.ok) throw new Error(u+' yüklenemedi ('+r.status+')'); const t=await r.text(); set(1); step++; upd(); await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0))); return t; };
@@ -7219,7 +7225,7 @@ async function restoreLoc(l){                                          // kayıt
 ['pagehide','beforeunload','offline'].forEach(ev=>addEventListener(ev,()=>{ if(started){ saveGame(); if(ev!=='offline') cloudPush(true); } }));   // uygulama kapanırken/bağlantı kesilirken son konumu yaz
 document.addEventListener('pause',()=>{ if(started) saveGame(); }); document.addEventListener('visibilitychange',()=>{ if(document.hidden&&started) saveGame(); });
 const ENTL={t0:0};
-function enterLoadShow(){ let el=$('enterLoad'); if(!el){ el=document.createElement('div'); el.id='enterLoad'; el.innerHTML='<div class="elScrim"></div><div class="elBox"><div class="elTxt">Oyuna giriliyor…</div><div class="elTrack"><i></i></div></div>'; document.body.appendChild(el); }
+function enterLoadShow(){ let el=$('enterLoad'); if(!el){ el=document.createElement('div'); el.id='enterLoad'; el.innerHTML='<div class="elScrim"></div><div class="elBox"><div class="m2bar"><b><i></i></b></div><div class="elTxt">Oyuna giriliyor…</div></div>'; document.body.appendChild(el); }
   el.style.backgroundImage='url("'+VBG.abs(VBG.b)+'")'; el.classList.remove('off'); el.style.display='block'; ENTL.t0=performance.now(); setTimeout(enterLoadHide,25000); }   // güvenlik: bir hata olsa bile perde sonsuza dek kalmaz
 async function enterLoadHide(){ const el=$('enterLoad'); if(!el||el.style.display==='none'||el.classList.contains('off')) return; const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const left=Math.max(0,600-(performance.now()-ENTL.t0)); if(left) await wait(left); el.classList.add('off'); await wait(350); el.style.display='none'; }
