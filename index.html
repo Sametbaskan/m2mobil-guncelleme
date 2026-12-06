@@ -854,7 +854,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796538067;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796538934;   // yayında bu dosyanın sürümüyle değiştirilir
 (function(){ const C=window.Capacitor;
   const ver=()=>{ const b=window.OTA_SELF|0; if(!b) return; const t=document.createElement('div'); t.id='otaVer'; t.textContent='sürüm '+new Date(b*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); t.style.cssText='position:fixed;left:4px;bottom:2px;z-index:5;font:600 9px system-ui,sans-serif;color:rgba(255,236,180,.55);pointer-events:none;text-shadow:0 1px 1px #000'; (document.body||document.documentElement).appendChild(t); };
   if(document.body) ver(); else addEventListener('DOMContentLoaded',ver);
@@ -4470,13 +4470,14 @@ $('dpBody').addEventListener('click',e=>{ const c=e.target.closest('[data-di]');
 const M2TRF={17200:[17500,'J'],17160:[17520,'J'],17180:[17560,'J'],17100:[17540,'J'],16140:[16500,'J'],16160:[16520,'J'],16180:[16540,'J'],16200:[16560,'J'],13000:[13140,'K'],13020:[13140,'K'],13040:[13140,'K'],13160:[13140,'K'],140:[270,'A'],150:[280,'A'],200:[470,'B'],240:[200,'A'],270:[460,'B'],280:[470,'B'],1100:[4040,'A'],2140:[2160,'A'],2160:[2370,'B'],3150:[3190,'B'],4040:[1340,'B'],5100:[5330,'A'],5330:[5340,'B'],7140:[7190,'A'],7190:[7370,'B'],11290:[12010,'C'],11490:[12020,'C'],11690:[12030,'C'],11890:[12040,'C'],12010:[20000,'D'],12020:[20250,'D'],12030:[20500,'D'],12040:[20750,'D'],15160:[15370,'C'],15180:[15390,'C'],15200:[15410,'C'],15220:[15430,'C']};
 const M2TRC={A:{m:[[25040,5],[70031,5],[70253,10],[70254,10]],cost:1000000},B:{m:[[25040,2],[70031,3],[51001,200]],cost:50000000},C:{m:[[71129,3],[71123,3]],cost:200000},D:{m:[[25040,2],[70031,3],[51001,100]],cost:5000000},J:{m:[[25040,2],[51001,50]],cost:2000000,u:9},K:{m:[[71129,2],[71123,2]],cost:500000}};   // J: takı → +9 (görseldeki değerler), K: kalkan → Titan
 for(const [v,n,ic,pr,ds] of [[25040,'Kutsama Kağıdı','kutsama_kagidi',150000,'Seon-Pyeong\'da +9 silahları bir üst silaha dönüştürmek için gerekir.'],[70031,'Eskrim Broşürü','eskrim_brosuru',250000,'Seon-Pyeong\'da +9 silah dönüşümünde kullanılır.'],
+  [70251,'Kırmızı Ot','kirmizi_ot',20000,'Seon-Pyeong\'daki dönüşümlerde kullanılan şifalı ot.'],[70252,'Mavi Ot','mavi_ot',20000,'Seon-Pyeong\'daki dönüşümlerde kullanılan şifalı ot.'],
   [70253,'Yeşil Ot','yesil_ot',20000,'Seon-Pyeong\'da 65. seviye +9 silahları dönüştürmek için gerekir.'],[70254,'Mor Ot','mor_ot',20000,'Seon-Pyeong\'da 65. seviye +9 silahları dönüştürmek için gerekir.'],
   [51001,'Enerji Parçası','enerji_parcasi',5000,'Yüksek seviye silah dönüşümünde kullanılan enerji kırığı.'],[71123,'Ejderha Pulu','ejderha_pulu',300000,'+9 zırh ve ayakkabıları bir üst eşyaya dönüştürmek için gerekir.'],[71129,'Ejderha Pençesi','ejderha_pencesi',300000,'+9 zırh ve ayakkabıları bir üst eşyaya dönüştürmek için gerekir.']])
   if(!ITEMS['m2i'+v]) registerItem('m2i'+v,{name:n,icon:`m2/icon/${v}.webp`,slot:null,stack:true,price:pr,desc:ds});   // Metin2 ikonu (icon/item)
 /* Büyülü Metal (25041) ve Işınlama Yüzüğü (70058): Metin2 item_proto/item_names_tr, simgeler istemciden (25041 → icon/item/30064) */
 registerItem('m2i25041',{name:'Büyülü Metal',icon:'m2/icon/25041.webp',slot:null,stack:true,price:500000,desc:'Demircide yükseltmede kullanılırsa eşya yok olmaz: başarısız olursa yalnızca + seviyesi bir düşer.'});
 registerItem('m2i70058',{name:'Işınlama Yüzüğü',icon:'m2/icon/70058.webp',slot:null,stack:false,price:1000000,desc:'Kullanınca harita listesi açılır; nerede olursan ol istediğin haritaya ışınlanırsın. Tükenmez.'});
-const M2TR_GOODS=['m2i25040','m2i70031','m2i70253','m2i70254','m2i51001','m2i71123','m2i71129','m2i25041','m2i70058'];
+const M2TR_GOODS=['m2i25040','m2i70031','m2i70251','m2i70252','m2i70253','m2i70254','m2i51001','m2i71123','m2i71129','m2i25041','m2i70058'];
 
 /* ===== Kor Alev Zindanı ilerlemesi (flame_dungeon.quest): Ateş Diyarı Bekçisi'nden giriş (Sv 100, Geçit Bileti), 60 dk süre,
    Am-heh rastgele bir odayı açar (kapı + iç kapı kalkar): A/C odadaki herkes ölünce · B mühür taşına Altın Dişli Çark (%1 düşer, 1/5 doğru)
