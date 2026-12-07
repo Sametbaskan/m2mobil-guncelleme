@@ -891,7 +891,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796601407;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796602041;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3705,22 +3705,25 @@ function avciOpen(){ closeWins(); AVT=AVT||'r'; avRender(); $('avw').classList.r
 const MALL=[
   ['y','Yükseltme',[['m2i25041',50],['m2i71084',15],['m2i71085',30]]],
   ['g','Güçlendirme',[['bs_hp',20],['bs_atk',20],['bs_int',20],['bs_def',20],['bs_crit',30],['bs_pen',30],['m2i27102',10],['m2i27105',10]]],
-  ['d','Yardımcı',[['m2i70005',25],['m2i70043',25],['m2i70012',20],['m2i70048',20],['m2i70038',10],['m2i70014',30],['m2i70037',40],['m2i70058',100]]],
+  ['d','Yardımcı',[['m2i70005',25],['m2i70043',25],['m2i70012',20],['m2i70048',20],['m2i70038',10],['m2i70014',30],['m2i70037',40],['m2i70058',100],['m2i72726',40],['m2i72730',40]]],
   ['e','EP Yükle',null]];
 const MALL_EP=[100,250,500,1000,2500];
 let MALLT='y';
 const isMall=()=>!!(VSH.npc&&VSH.npc.vend==='mall'), vCur=()=>isMall()?'EP':'Yang', vMoney=()=>isMall()?(S.ep|0):S.yang;
 function mallGoods(){ return []; } function mallPrice(id){ const r=MKI.find(x=>x.id===id); return r?mkPrice(r):0; }
 /* market eşyaları: kategori, EP, eski fiyat (teklif), popüler */
-const MKCAT=[['y','Yükseltme'],['g','Güçlendirme'],['d','Yardımcı']];
-const MKI=[]; for(const [c,,L] of MALL) if(L) for(const [id,ep] of L) MKI.push({id,c,ep});
+const MKCAT=[['z','Zırhlar'],['s','Silahlar'],['t','Takılar'],['y','Yükseltme'],['g','Güçlendirme'],['d','Yardımcı']];
+/* son seviye dönüşüm eşyaları (M2TRF zincirinin sonu), +9 satılır */
+const MK9=[['z',['m2e20000','m2e20250','m2e20500','m2e20750'],1500],['z',['m2e13140'],800],['z',['m2e15370','m2e15390','m2e15410','m2e15430'],600],
+  ['s',['m2w470','m2w460','m2w2370','m2w3190','m2w1340','m2w5340','m2w7370'],1500],['t',['m2e17500','m2e17520','m2e17540','m2e17560','m2e16500','m2e16520','m2e16540','m2e16560'],800]];
+const MKI=[]; for(const [c,L,ep] of MK9) for(const id of L) MKI.push({id,c,ep,u:9}); for(const [c,,L] of MALL) if(L) for(const [id,ep] of L) MKI.push({id,c,ep});
 for(const [id,off] of [['m2i71085',20],['bs_crit',15],['m2i70005',20],['m2i25041',10]]){ const r=MKI.find(x=>x.id===id); if(r){ r.old=r.ep; r.ep=Math.round(r.ep*(100-off)/100); r.off=off; } }
 for(const id of ['m2i71084','m2i71085','m2i25041','bs_atk','bs_crit','m2i70005','m2i70043','m2i70058']){ const r=MKI.find(x=>x.id===id); if(r) r.pop=1; }
 const mkPrice=r=>r.ep;
 const MK={v:'home',c:null,q:{},qs:''};
 function mallOpen(){ const w=$('mkw'); if(!w.classList.contains('hidden')){ w.classList.add('hidden'); return; } closeWins(); w.classList.remove('hidden'); mkRender(); }
-function mkCard(r){ const d=ITEMS[r.id]; if(!d) return ''; const q=MK.q[r.id]||1, st=!!(d.stack||d.cnt), tot=r.ep*q, ok=(S.ep|0)>=tot;
-  return `<div class="mkc">${r.pop?'<div class="mrb">Popüler</div>':''}<img class="ic" src="${vIco(r.id)}" alt=""><div class="nm">${d.name}</div>`+
+function mkCard(r){ const d=ITEMS[r.id]; if(!d) return ''; const st=!!(d.stack||d.cnt), q=st?(MK.q[r.id]||1):1, tot=r.ep*q, ok=(S.ep|0)>=tot;
+  return `<div class="mkc">${r.pop?'<div class="mrb">Popüler</div>':''}<img class="ic" src="${vIco(r.id)}" alt="">${d.reqLv>1?`<div class="tl">Sv. ${d.reqLv}</div>`:''}<div class="nm">${d.name}${r.u?' +'+r.u:''}</div>`+
     (r.old?`<div class="old">[Eski Fiyat: ${r.old} Ep] (${r.off}%)</div><div class="new">[İndirimli Fiyatı: ${r.ep} EP]</div>`:`<div class="pr">${r.ep} EP</div>`)+
     (st?`<div class="st"><span data-mq="${r.id}" data-d="-1">«</span><em>${q}</em><span data-mq="${r.id}" data-d="1">»</span></div>`:'')+
     `<button class="by${ok?'':' off'}" data-mb="${r.id}">Satın Al</button></div>`; }
@@ -3737,11 +3740,11 @@ function mkRender(){ $('mkEp').textContent=(S.ep|0).toLocaleString('tr-TR');
   else if(MK.v==='log'){ const G=(S.mlog||[]).slice().reverse(); h='<div class="mkh">Satın Almalar</div>'+(G.length?G.map(g=>`<div class="mkl"><span><b>${ITEMS[g.id]?ITEMS[g.id].name:g.id}</b> ×${g.n}</span><span>${g.ep} EP · <i>${new Date(g.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</i></span></div>`).join(''):'<div class="mkn">Henüz bir şey satın almadın.</div>'); }
   if(L) h+=L.length?`<div class="mkg">${L.map(mkCard).join('')}</div>`:'<div class="mkn">Eşya bulunamadı.</div>';
   $('mkMain').innerHTML=h; }
-function mkBuy(id){ const r=MKI.find(x=>x.id===id), d=ITEMS[id]; if(!r||!d) return; const q=MK.q[id]||1, tot=r.ep*q;
+function mkBuy(id){ const r=MKI.find(x=>x.id===id), d=ITEMS[id]; if(!r||!d) return; const q=(d.stack||d.cnt)?(MK.q[id]||1):1, tot=r.ep*q;
   if((S.ep|0)<tot){ say(`Yeterli Ejderha Paran yok (${tot} EP gerekli).`,'c-bad'); return; }
-  if(!addItem(id,q)){ say('Envanterde yer yok.','c-bad'); return; }
+  if(!addItem(id,q,r.u||0)){ say('Envanterde yer yok.','c-bad'); return; }
   S.ep=(S.ep|0)-tot; (S.mlog=S.mlog||[]).push({id,n:q,ep:tot,t:Date.now()}); if(S.mlog.length>50) S.mlog.splice(0,S.mlog.length-50);
-  say(`${d.name} ×${q} aldın (−${tot} EP).`,'c-yang'); SFX.buy&&SFX.buy(); INVV++; saveGame(); mkRender(); renderMenu&&renderMenu(true); }
+  say(`${d.name}${r.u?' +'+r.u:''} ×${q} aldın (−${tot} EP).`,'c-yang'); SFX.buy&&SFX.buy(); INVV++; saveGame(); mkRender(); renderMenu&&renderMenu(true); }
 const avCos=()=>[...Object.keys(KW).map(id=>[id,25000]),['kw_tuy',1000],...COS_BODY.map(r=>[r[0],r[4]]),...BOOSTS.map(r=>[r[0],4000])];
 function avRender(){ $('avKp').textContent=(S.kp|0).toLocaleString('tr-TR'); for(const b of document.querySelectorAll('#avw [data-avt]')) b.classList.toggle('on',b.dataset.avt===AVT);
   if(AVT==='c'){ $('avList').innerHTML=avCos().map(([id,pr])=>{ const d=ITEMS[id]; if(!d) return ''; const ok=(S.kp|0)>=pr, lv=d.reqLv>1?`<em class="${S.lvl<d.reqLv?'no':''}">Sv. ${d.reqLv}</em>`:'';
@@ -5517,7 +5520,7 @@ const VGOODS=['p27001','p27002','p27003','p27004','p27005','p27006',...VALKOR_GO
 const M2SHOP={w:[20,40,60,80,1040,2010,2030,2050,2070,3010,3030,3050,3070,4000,4010,4020,5010,5030,7010,7030,7050].map(v=>'m2w'+v).concat(['m2w8000']),
   a:[11200,11220,11230,11400,11420,11430,11600,11620,11630,11800,11820,11830,12200,12340,12480,12620,13000].map(v=>'m2e'+v),
   han:[...[14000,15000,16000,17000].map(v=>'m2e'+v),'p27001','p27002','p27003','p27004','p27005','p27006']};
-const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2e18000','m2e18010','m2i27102','m2i27105','m2i72723','m2i72724','m2i72725','m2i72726','m2i72727','m2i72728','m2i72729','m2i72730',...VALKOR_GOODS,'m2i71084','m2i71085','pk71084','pk71085',...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
+const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2e18000','m2e18010','m2i27102','m2i27105','m2i72723','m2i72724','m2i72725','m2i72727','m2i72728','m2i72729',...VALKOR_GOODS,'m2i71084','m2i71085','pk71084','pk71085',...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
   w:{title:'Silah Satıcısı',goods:M2SHOP.w},a:{title:'Zırh Satıcısı',goods:M2SHOP.a}};
 const VSH={npc:null,v:null,mode:'buy',sel:-1,q:1,list:[]};
 /* Genel Mağaza · Yükseltme sekmesi: demircide + basarken (refine_proto) ve +9 dönüşümünde istenen bütün malzemeler, Yang ile.
