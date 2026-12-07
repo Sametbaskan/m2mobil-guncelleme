@@ -891,7 +891,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796602223;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796602456;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3712,9 +3712,9 @@ let MALLT='y';
 const isMall=()=>!!(VSH.npc&&VSH.npc.vend==='mall'), vCur=()=>isMall()?'EP':'Yang', vMoney=()=>isMall()?(S.ep|0):S.yang;
 function mallGoods(){ return []; } function mallPrice(id){ const r=MKI.find(x=>x.id===id); return r?mkPrice(r):0; }
 /* market eşyaları: kategori, EP, eski fiyat (teklif), popüler */
-const MKCAT=[['z','Zırhlar'],['s','Silahlar'],['t','Takılar'],['y','Yükseltme'],['g','Güçlendirme'],['d','Yardımcı']];
+const MKCAT=[['z','Zırhlar'],['k','Kasklar'],['s','Silahlar'],['t','Takılar'],['y','Yükseltme'],['g','Güçlendirme'],['d','Yardımcı']];
 /* son seviye dönüşüm eşyaları (M2TRF zincirinin sonu), +9 satılır */
-const MK9=[['z',['m2e20000','m2e20250','m2e20500','m2e20750'],1500],
+const MK9=[['z',['m2e20000','m2e20250','m2e20500','m2e20750'],1500],['k',['m2e12280','m2e12400','m2e12540','m2e12680'],1000],
   ['s',['m2w470','m2w460','m2w2370','m2w3190','m2w1340','m2w5340','m2w7370'],1500],['t',['m2e17500','m2e17520','m2e17540','m2e17560','m2e16500','m2e16520','m2e16540','m2e16560'],800],['t',['m2e13140'],800],['t',['m2e15370','m2e15390','m2e15410','m2e15430'],600]];   // iç eşyalar (küpe, kolye, kalkan, ayakkabı) Takılar'da
 const MKI=[]; for(const [c,L,ep] of MK9) for(const id of L) MKI.push({id,c,ep,u:9}); for(const [c,,L] of MALL) if(L) for(const [id,ep] of L) MKI.push({id,c,ep});
 for(const [id,off] of [['m2i71085',20],['bs_crit',15],['m2i70005',20],['m2i25041',10]]){ const r=MKI.find(x=>x.id===id); if(r){ r.old=r.ep; r.ep=Math.round(r.ep*(100-off)/100); r.off=off; } }
@@ -4640,7 +4640,7 @@ $('dpBody').addEventListener('click',e=>{ const c=e.target.closest('[data-di]');
   else if(k==='save'){ const v=($('dpNew').value||'').trim(); if(!/^\d{6}$/.test(v)){ say('Şifre 6 rakam olmalı.','c-bad'); return; } S.depoPw=v; saveGame(); say('Depo şifresi değişti.','c-sys'); depoRender(); } });
 /* ===================== METİN2 +9 DÖNÜŞÜMÜ (item_proto REFINE · refine_proto 501/610/530; char_item.cpp RefineItem: efsunlar yeni eşyaya geçer, sonuç +0)
    M2TRF: +0 taban vnum → [hedef taban vnum, bedel] · bedel A/B/C: malzemeler + Yang, başarı %100 */
-const M2TRF={17200:[17500,'J'],17160:[17520,'J'],17180:[17560,'J'],17100:[17540,'J'],16140:[16500,'J'],16160:[16520,'J'],16180:[16540,'J'],16200:[16560,'J'],13000:[13140,'K'],13020:[13140,'K'],13040:[13140,'K'],13160:[13140,'K'],140:[270,'A'],150:[280,'A'],200:[470,'B'],240:[200,'A'],270:[460,'B'],280:[470,'B'],1100:[4040,'A'],2140:[2160,'A'],2160:[2370,'B'],3150:[3190,'B'],4040:[1340,'B'],5100:[5330,'A'],5330:[5340,'B'],7140:[7190,'A'],7190:[7370,'B'],11290:[12010,'C'],11490:[12020,'C'],11690:[12030,'C'],11890:[12040,'C'],12010:[20000,'D'],12020:[20250,'D'],12030:[20500,'D'],12040:[20750,'D'],15160:[15370,'C'],15180:[15390,'C'],15200:[15410,'C'],15220:[15430,'C']};
+const M2TRF={12260:[12280,'C'],12390:[12400,'C'],12530:[12540,'C'],12670:[12680,'C'],17200:[17500,'J'],17160:[17520,'J'],17180:[17560,'J'],17100:[17540,'J'],16140:[16500,'J'],16160:[16520,'J'],16180:[16540,'J'],16200:[16560,'J'],13000:[13140,'K'],13020:[13140,'K'],13040:[13140,'K'],13160:[13140,'K'],140:[270,'A'],150:[280,'A'],200:[470,'B'],240:[200,'A'],270:[460,'B'],280:[470,'B'],1100:[4040,'A'],2140:[2160,'A'],2160:[2370,'B'],3150:[3190,'B'],4040:[1340,'B'],5100:[5330,'A'],5330:[5340,'B'],7140:[7190,'A'],7190:[7370,'B'],11290:[12010,'C'],11490:[12020,'C'],11690:[12030,'C'],11890:[12040,'C'],12010:[20000,'D'],12020:[20250,'D'],12030:[20500,'D'],12040:[20750,'D'],15160:[15370,'C'],15180:[15390,'C'],15200:[15410,'C'],15220:[15430,'C']};
 const M2TRC={A:{m:[[70031,5],[70253,10],[70254,10]],cost:1000000},B:{m:[[70031,3],[51001,200]],cost:50000000},C:{m:[[71129,3],[71123,3]],cost:200000},D:{m:[[70031,3],[51001,100]],cost:5000000},J:{m:[[51001,50]],cost:2000000,u:9},K:{m:[[71129,2],[71123,2]],cost:500000}};   // J: takı → +9 (görseldeki değerler), K: kalkan → Titan
 for(const [v,n,ic,pr,ds] of [[25040,'Kutsama Kağıdı','kutsama_kagidi',150000,'Envanterde yükseltilecek eşyanın üstüne bırak: yükseltme penceresi açılır. Başarısız olursa eşya yok olmaz, yalnızca + seviyesi bir düşer. Patronlardan, Metin taşlarından ve 50. seviye üstü canavarlardan düşer.'],[70031,'Eskrim Broşürü','eskrim_brosuru',250000,'Seon-Pyeong\'da +9 silah dönüşümünde kullanılır.'],
   [70251,'Kırmızı Ot','kirmizi_ot',20000,'Seon-Pyeong\'daki dönüşümlerde kullanılan şifalı ot.'],[70252,'Mavi Ot','mavi_ot',20000,'Seon-Pyeong\'daki dönüşümlerde kullanılan şifalı ot.'],
@@ -4784,7 +4784,7 @@ const m2ItemId=v=>LEGEND_WEAPONS['m2w'+v]?'m2w'+v:ARMOR_ITEMS['m2e'+v]?'m2e'+v:n
 function m2TrOf(it){ const v=m2Vnum(it), T=v&&M2TRF[v]; if(!T) return null; return {to:T[0],id:m2ItemId(T[0]),c:M2TRC[T[1]]}; }
 let m2TrNPC=null;
 function openM2Trans(ref){ if(UPGW.busy) return; const it=ref&&slotAt(ref), d=it&&ITEMS[it.id];
-  if(!it){ say('Seon-Pyeong: Bana +9 bir silah, zırh, kalkan, küpe ya da kolye getir; onu bir üst eşyaya dönüştüreyim.','c-sys'); return; }
+  if(!it){ say('Seon-Pyeong: Bana +9 bir silah, zırh, kask, kalkan, küpe ya da kolye getir; onu bir üst eşyaya dönüştüreyim.','c-sys'); return; }
   const T=m2TrOf(it); if(!T){ say(`Seon-Pyeong: ${d.name} dönüştürülemez.`,'c-bad'); return; }
   if((it.u|0)<9){ say(`Seon-Pyeong: ${d.name} önce +9 olmalı.`,'c-bad'); return; }
   if(!T.id){ say(`Seon-Pyeong: Bu eşyanın dönüşeceği eşya henüz oyunda yok.`,'c-bad'); return; }
