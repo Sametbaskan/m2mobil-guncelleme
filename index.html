@@ -891,7 +891,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796616116;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796652190;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3063,7 +3063,7 @@ function syncArmor(){ if(!model) return; if(model.userData.m2){ syncM2Armor(); r
    Elde gösterilecek model sağ el slotundan (w1) belirlenir: efsanevi silah → kendi GLB'si, Güneş Mızrağı → WMODELS görünümü, boş → el boş.
    Model değişince eskisi elden çıkarılır ve klonlanmış malzemeleri serbest bırakılır (geometri/dokular önbellekte paylaşılır). */
 let SWKEY='base'; const LGLB={}, LPEND={}, LFAIL={}; let WENV=null;
-const handWant=()=>{ const L=legEq(); return L?(LFAIL[L.id]?'base':(cosLook()||L.id)):swEq()?'base':null; };   // kostüm silahı yalnız görünüm
+const handWant=()=>{ const L=legEq(); return L?(LFAIL[L.id]?'base':(cosLook()||L.id)):swEq()?'base':cosLook(); };   // kostüm silahı yalnız görünüm
 function weaponEnv(){ if(!WENV){ const pm=new THREE.PMREMGenerator(renderer); WENV=pm.fromScene(new RoomEnvironment(),.04).texture; pm.dispose(); } return WENV; }
 function loadLegend(id){ if(LGLB[id]||LPEND[id]||LFAIL[id]) return LPEND[id]; const L=LWX(id), t0=performance.now();
   if(L.m2){ const ld=u=>new Promise((ok,no)=>new GLTFLoader().load(u,ok,undefined,no));   // Metin2 silahı: ikili GLB (+ sol el alt modeli)
@@ -3648,7 +3648,10 @@ function kwGlow(dt,K,u,k){ const o=KV.obj; if(!o) return;
   for(const p of KG.parts){ if(!p.on) continue; p.age+=dt; if(p.age>=p.life){ p.on=false; p.s.visible=false; continue; } const f=p.age/p.life; p.s.position.addScaledVector(p.v,dt); p.s.material.opacity=Math.sin(f*Math.PI)*.9; const z=p.sz*(1-.4*f); p.s.scale.set(z,z,1); } }
 function cosAp(k){ let t=bstAp(k); for(const s of ['wing','boost']){ const it=S.eq&&S.eq[s], d=it&&ITEMS[it.id]; if(d&&d.kw){ for(const [kk,v] of kwApOf(it)) if(kk===k) t+=v; continue; } if(d&&d.rap) for(const [kk,v] of d.rap) if(kk===k) t+=v; } return t; }
 /* kostüm silahı: türü kuşanılan silahla aynıysa görünüm */
-function cosLook(){ const it=S.eq&&S.eq.cwpn, d=it&&ITEMS[it.id], L=legEq(); if(!d||!L||!L.m2) return null; const C=LWX(d.look); return C&&C.t===L.t&&!LFAIL[d.look]?d.look:null; }
+const COS_TCLS={s:['war','nin','sura'],t:['war'],d:['nin'],b:['nin'],c:['sam'],f:['sam']};
+function cosLook(){ const it=S.eq&&S.eq.cwpn, d=it&&ITEMS[it.id], L=legEq(); if(!d) return null; const C=LWX(d.look); if(!C||LFAIL[d.look]) return null;
+  if(!L) return !swEq()&&(COS_TCLS[C.t]||[]).includes(heroCls())?d.look:null;   // elde silah yoksa da kostüm silahı görünür (yalnız görünüm, sınıfına uygun türse)
+  return L.m2&&C.t===L.t?d.look:null; }
 /* ---- kanat: Spine2'ye bağlı, bekleme/koşu klipleri ve çırpma ---- */
 const WV={p:null,src:null,clips:null,obj:null,mat:null,mixer:null,acts:null,cur:'',key:'',tex:{},vis:0,fl:null};
 function wvLoad(){ if(!WV.p) WV.p=Promise.all([
@@ -6124,9 +6127,9 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
       if(g.dataset.gup){ if(upgradeGear(rf)){ const it=slotAt(rf); if(it&&itemOf(it)){ const ln=gearInfo(it); tip.innerHTML='<b>'+ln[0]+'</b>'+ln.slice(1).map(l=>'<div>'+l+'</div>').join('')+`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center"><button class="btn" data-geq="${rf.k==='eq'?'off':'on'}" style="padding:3px 12px">${rf.k==='eq'?'Çıkar':'Kuşan'}</button>${(it.u|0)<GEAR_MAX?'<button class="btn" data-gup="1" style="padding:3px 12px">Yükselt</button>':''}</div>`; } } return; }
       hideTip(); const it=slotAt(rf), d=itemOf(it); if(!d) return;
       if(g.dataset.geq==='on'){ const sl=EQS.filter(x=>x.type===d.slot), to=sl.find(x=>!S.eq[x.id])||sl[0]; if(to) moveItem(rf,{k:'eq',id:to.id}); }
-      else { const f=firstEmpty(); if(f<0) say('Envanter dolu.','c-bad'); else moveItem(rf,{k:'inv',i:f}); } return; }
+      else { const f=firstEmpty(-1,iSz(slotAt(rf))); if(f<0) say('Envanterde yer yok.','c-bad'); else moveItem(rf,{k:'inv',i:f}); } return; }
     const b=e.target.closest('[data-weq]'); if(!b) return; const rf=JSON.parse(tip.dataset.ref||'null'); hideTip(); if(!rf) return;
-    if(b.dataset.weq==='on') moveItem(rf,{k:'eq',id:'w1'}); else { const f=firstEmpty(); if(f<0) say('Envanter dolu.','c-bad'); else moveItem(rf,{k:'inv',i:f}); } });
+    if(b.dataset.weq==='on') moveItem(rf,{k:'eq',id:'w1'}); else { const f=firstEmpty(-1,iSz(slotAt(rf))); if(f<0) say('Envanterde yer yok.','c-bad'); else moveItem(rf,{k:'inv',i:f}); } });
   document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#itemTip,.m2c.has,.m2s.has')) hideTip(); },true);
 })();
 let zoneTxt='';
