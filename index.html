@@ -891,7 +891,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1796608639;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1796610769;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -1459,6 +1459,17 @@ quakeFx=m2mute(quakeFx);
 /* Metin2 +7/+8/+9 parlaması (InstanceBase::__GetRefinedEffect, playersettingmodule): silah sword_N · hançer ve çan _s (hançerde iki el) · yelpaze _f · yay _b (PART_WEAPON);
    gövde zırhı armor_N (Bip01); 12010-12049 zırhlarında her zaman armor-4-2-1 ve -2. Efektler M2FX 'com' paketinde, döngülü; ekipman değişince yenilenir. */
 const REFX={key:'',L:[]};
+/* kostüm silahı alevi: silahın yerel sınır kutusu içinde rastgele noktalardan yükselen toplamalı alev parçacıkları */
+const WFL={objs:[],box:new Map(),P:[],tex:null};
+function wflTick(dt){ const L=WFL.P, vis=playerGroup&&playerGroup.visible&&!PFXOFF;
+  if(WFL.objs.length&&vis){ if(!WFL.tex){ WFL.tex=new THREE.TextureLoader().load('m2/pet/fx/smoke_flame.webp'); WFL.tex.colorSpace=THREE.SRGBColorSpace; }
+    for(const o of WFL.objs){ if(!o.parent) continue; let B=WFL.box.get(o); if(!B){ B=new THREE.Box3(); o.updateMatrixWorld(true); const inv=o.matrixWorld.clone().invert(); o.traverse(m=>{ if(m.isMesh){ m.geometry.computeBoundingBox(); B.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld))); } }); WFL.box.set(o,B); }
+      o.userData.flAcc=(o.userData.flAcc||0)+dt*70*FXN;
+      while(o.userData.flAcc>=1&&L.length<160){ o.userData.flAcc--; const v=new THREE.Vector3(B.min.x+(B.max.x-B.min.x)*Math.random(),B.min.y+(B.max.y-B.min.y)*Math.random(),B.min.z+(B.max.z-B.min.z)*Math.random()).applyMatrix4(o.matrixWorld);
+        const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:WFL.tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,rotation:Math.random()*6.283})); sp.position.copy(v); scene.add(sp); L.push({sp,t:0,life:.35+Math.random()*.3,s:.2+Math.random()*.2}); }
+      if(o.userData.flAcc>=1) o.userData.flAcc=0; } }
+  for(let i=L.length-1;i>=0;i--){ const q=L[i]; q.t+=dt/q.life; if(q.t>=1){ scene.remove(q.sp); q.sp.material.dispose(); L.splice(i,1); continue; }
+    q.sp.position.y+=dt*.55; const a=q.t<.15?q.t/.15:1-(q.t-.15)/.85, k=2.3*a; q.sp.material.color.setRGB(1*k,(.55-.3*q.t)*k,.12*k); const z=q.s*(1-.35*q.t); q.sp.scale.set(z,z*1.3,1); } }
 const SHN_W=new Set(['m2w470','m2w460','m2w2370','m2w3190','m2w1340','m2w5340','m2w7370']);   // son seviye (dönüşüm) silah parlaması: shn paketi
 function refineFx(){ const w=S.eq&&S.eq.w1, a=S.eq&&(S.eq.armor1||S.eq.armor), L=w&&LEGEND_WEAPONS[w.id], A=a&&ARMOR_ITEMS[a.id], wu=w?Math.min(9,w.u|0):0, au=a?eU(a.u):0;
   const key=(w?w.id:'')+'|'+wu+'|'+(sword?sword.uuid:'')+'|'+(sword2?sword2.uuid:'')+'|'+(a?a.id:'')+'|'+au+'|'+(bones.Hips?bones.Hips.uuid:'')+'|'+(PFXOFF?1:0);
@@ -1467,7 +1478,8 @@ function refineFx(){ const w=S.eq&&S.eq.w1, a=S.eq&&(S.eq.armor1||S.eq.armor), L
   const play=(n,o)=>{ const I=m2fxPlay('com',n,Object.assign({follow:true,dur:1e9},o)); if(I) REFX.L.push(I); };
   if(L&&wu>=7&&sword){ const t=L.t, sf=(t==='d'||t==='c')?'_s':t==='f'?'_f':t==='b'?'_b':''; play('sword_'+wu+sf,{obj:sword,full:true}); if(t==='d'&&sword2) play('sword_'+wu+'_s',{obj:sword2,full:true}); }
   const ps=(n,o)=>{ const I=m2fxPlay('shn',n,Object.assign({follow:true,dur:1e9},o)); if(I) REFX.L.push(I); };
-  if(w&&SHN_W.has(w.id)&&sword){ ps('s2',{obj:sword,full:true}); if(sword2) ps('s2',{obj:sword2,full:true}); }
+  const cl=cosLook(), CL=cl&&COS_LOOK[cl]; WFL.objs=CL&&CL.fire?[sword,sword2].filter(Boolean):[]; WFL.box=new Map();   // Cehennem Çekirdeği kostümü: silah boyunca alev
+  if(!CL&&w&&SHN_W.has(w.id)&&sword){ ps('s2',{obj:sword,full:true}); if(sword2) ps('s2',{obj:sword2,full:true}); }
   if(A&&A.slot==='armor'&&armorOk(A)){ const hb=bones.Hips||playerGroup; if(A.vnum>=12010&&A.vnum<=12049){ play('armor-4-2-1',{obj:hb}); play('armor-4-2-2',{obj:hb}); } if(au>=7) play('armor_'+au,{obj:hb}); } }
 function updateM2FX(dt,man){ if(!M2FX.live.length||(window.__m2fxManual&&!man)) return; let total=0;
   for(let n=M2FX.live.length-1;n>=0;n--){ const I=M2FX.live[n]; I.t+=dt; if(I.o.follow) m2fxRoot(I); if(I.o.home) m2Home(I,dt); if(I.o.fly){ I.root.position.x+=Math.sin(I.o.yaw)*I.o.fly*MSCALE*dt; I.root.position.z+=Math.cos(I.o.yaw)*I.o.fly*MSCALE*dt; I.root.updateMatrixWorld(true); } let alive=false;
@@ -2367,6 +2379,10 @@ const LEGEND_WEAPONS={}, SW_TRANS=[], SW_TRANS_OF={}, SW_TRANS_MINU=9;   // Meti
 for(const [v,name,t,lv,cm,sp,m0,m1,a0,a1,up,buy,aps] of M2W_DATA){ const f=String(v).padStart(5,'0');
   LEGEND_WEAPONS['m2w'+v]={m2:true,vnum:v,name,reqLv:lv,cm,t,kind:M2W_KIND[t],cls:M2W_CLS[t],aR:[a0,a1],mR:[m0,m1],up,atk:Math.round((a0+a1)/2),mag:Math.round((m0+m1)/2),aspd:sp,crit:0,aps:aps||[],
     rarity:'Metin2',price:buy,shop:buy>0&&lv<=SW_SHOP_LV,desc:'',model:`m2/wpn/${f}.glb`,sub:M2W_SUB[v]?`m2/wpn/${f}_1.glb`:null,icon:`m2/icon/${f}.webp`}; }
+const COS_LOOK={};   // yalnız kostüm görünümü olan silah modelleri (gerçek silah değil; dükkân/düşme listelerine girmez)
+for(const [k,name,t] of [['ic_sword','Cehennem Çekirdeği Kılıcı','s'],['ic_sura_sword','Cehennem Çekirdeği Pala','s'],['ic_2hand','Cehennem Çekirdeği Çift El Kılıcı','t'],['ic_dagger','Cehennem Çekirdeği Hançeri','d'],['ic_bow','Cehennem Çekirdeği Yayı','b'],['ic_bell','Cehennem Çekirdeği Çanı','c'],['ic_fan','Cehennem Çekirdeği Yelpazesi','f']])
+  COS_LOOK[k]={m2:true,id:k,vnum:0,name,t,kind:M2W_KIND[t],cls:M2W_CLS[t],model:`m2/wpn/cos/${k}.glb`,sub:null,icon:`m2/wpn/cos/${k}.webp`,fire:1};
+const LWX=id=>LEGEND_WEAPONS[id]||COS_LOOK[id];
 const M2SZ_OF=v=>{ for(const k in M2SZ) if(M2SZ[k].includes(v)) return +k; return 1; };
 const wUp=(L,u)=>L&&L.up?L.up[Math.max(0,Math.min(9,u|0))]:0;
 const wUpMul=(id,u)=>{ const L=LEGEND_WEAPONS[id]; return L?wUp(L,u)/Math.max(1,L.atk):0; };
@@ -3033,7 +3049,7 @@ function syncArmor(){ if(!model) return; if(model.userData.m2){ syncM2Armor(); r
 let SWKEY='base'; const LGLB={}, LPEND={}, LFAIL={}; let WENV=null;
 const handWant=()=>{ const L=legEq(); return L?(LFAIL[L.id]?'base':(cosLook()||L.id)):swEq()?'base':null; };   // kostüm silahı yalnız görünüm
 function weaponEnv(){ if(!WENV){ const pm=new THREE.PMREMGenerator(renderer); WENV=pm.fromScene(new RoomEnvironment(),.04).texture; pm.dispose(); } return WENV; }
-function loadLegend(id){ if(LGLB[id]||LPEND[id]||LFAIL[id]) return LPEND[id]; const L=LEGEND_WEAPONS[id], t0=performance.now();
+function loadLegend(id){ if(LGLB[id]||LPEND[id]||LFAIL[id]) return LPEND[id]; const L=LWX(id), t0=performance.now();
   if(L.m2){ const ld=u=>new Promise((ok,no)=>new GLTFLoader().load(u,ok,undefined,no));   // Metin2 silahı: ikili GLB (+ sol el alt modeli)
     LPEND[id]=Promise.all([ld(L.model),L.sub?ld(L.sub):null]).then(([g,gs])=>{ g.sub=gs; LGLB[id]=g; console.info(`[Silah] ${L.name} yüklendi (${(performance.now()-t0).toFixed(0)} ms)`); })
       .catch(e=>{ LFAIL[id]=true; console.error(`[Silah] ${L.name} modeli yüklenemedi:`,e); }).finally(()=>{ delete LPEND[id]; });
@@ -3049,13 +3065,13 @@ function dropHandWeapon(){ for(const w of [sword,sword2]){ if(!w) continue; if(w
 function swapHandWeapon(want){ if(!SWHAND) return;
   if(want&&want!=='base'&&!LGLB[want]){ loadLegend(want); return; }   // model gelene kadar eldeki silah kalır (el boş görünmez); yüklenince otomatik değişir
   dropHandWeapon(); SWKEY=want; setWSet(null); if(!want) return;
-  const LM=want!=='base'&&LEGEND_WEAPONS[want];
+  const LM=want!=='base'&&LWX(want);
   if(LM&&LM.m2){   // Metin2: silah equip kemiğine birim dönüşümle (yay sol el equip_left; hançer iki elde; diğerleri sağ el)
     const R=bones.equip_right_hand||bones.equip_right||SWHAND, Lb=bones.equip_left||SWHAND_L||SWHAND;
     sword=makeLegendSword(want); (LM.kind==='yay'?Lb:R).add(sword);
     if(LM.kind==='hançer'){ sword2=makeLegendSword(want,true); Lb.add(sword2); }
     placeSword(); setBowMode(false); setDagMode(false); setWSet(null); setDagMode(LM.kind==='hançer'); setBowMode(LM.kind==='yay'); setWSet((WSET_OF[HERO_PICK]||{})[LM.t]||null); return; }
-  sword=want==='base'?makeSword():makeLegendSword(want); sword.scale.setScalar(1/MSCALE); const LW=want!=='base'&&LEGEND_WEAPONS[want], SA=LW&&SW_ATT[LW.kind]; ((SA&&SA.hand==='L'&&SWHAND_L)||SWHAND).add(sword);
+  sword=want==='base'?makeSword():makeLegendSword(want); sword.scale.setScalar(1/MSCALE); const LW=want!=='base'&&LWX(want), SA=LW&&SW_ATT[LW.kind]; ((SA&&SA.hand==='L'&&SWHAND_L)||SWHAND).add(sword);
   if(SA&&SA.dual&&SWHAND_L){ sword2=makeLegendSword(want); sword2.scale.setScalar(1/MSCALE); const H=SA.left&&SA.left[HERO_PICK]; if(H) sword2.userData.att={q:H.q.slice(),pos:H.pos.slice()}; SWHAND_L.add(sword2); sword2.traverse(o=>{ if(o.isMesh) ugMesh(o,legU,true,null); }); }   // çift el: sol elde ikinci hançer (Metin2 equip_left)
   placeSword(); setBowMode(false); setDagMode(!!(SA&&SA.dual)); setBowMode(!!(SA&&SA.hand==='L')); if(want!=='base') sword.traverse(o=>{ if(o.isMesh) ugMesh(o,legU,true,LW&&LW.up?bowGlowFn(LW):null); }); if(want==='base') swFxLv=-1; }
 /* Metin2 tutuşunda (SW_ATT.byHero) kabza model orijinindedir; SW_GRIP yalnız eski Mixamo tutuşu için */
@@ -3064,7 +3080,7 @@ function makeM2Weapon(id,left){ const G=LGLB[id], src=(left&&G.sub)?G.sub:G, g=n
   m.quaternion.copy(M2W_Q).invert(); g.add(m); g.userData.m2=true;
   m.traverse(o=>{ if(!o.isMesh) return; o.castShadow=true; o.frustumCulled=false; o.material=o.material.clone(); const mt=o.material; mt.side=THREE.DoubleSide; mt.metalness=0; mt.roughness=.7; if(mt.map) mt.map.anisotropy=4; });
   return g; }
-function makeLegendSword(id,left){ const L=LEGEND_WEAPONS[id]; if(L.m2) return makeM2Weapon(id,left); const F=L.fx, g=new THREE.Group(), m=LGLB[id].scene.clone(true);
+function makeLegendSword(id,left){ const L=LWX(id); if(L.m2) return makeM2Weapon(id,left); const F=L.fx, g=new THREE.Group(), m=LGLB[id].scene.clone(true);
   const m2h=SW_ATT[L.kind]&&SW_ATT[L.kind].byHero&&SW_ATT[L.kind].byHero[HERO_PICK]; m.scale.setScalar(L.scale); m.position.y=-(m2h&&L.kind!=='yay'?0:L.grip)*L.scale; m.rotation.y=SW_ATT[L.kind]?0:(L.rotY||0)*Math.PI/180; g.add(m); g.name='weapon:'+id;   // tutuş ekseni SW_ATT ile kurulur (rotY yalnız eski soket için)
   g.userData.att=attFor(L);
   const env=weaponEnv(), em=[], pts=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
@@ -3499,6 +3515,8 @@ registerItem('cb_rphoenix',{name:'Kraliyet Ankası Kostümü',icon:'m2/icon/rp_c
 for(const [id,name,cos,ic,pr,desc] of COS_BODY) registerItem(id,{name,icon:`m2/icon/${ic}.webp`,slot:'cbody',kind:'kostüm',sz:2,price:Math.round(pr*10),cos,desc});
 const COS_WPN={s:['m2w460','m2w280'],t:['m2w3190','m2w3160'],d:['m2w1340','m2w4040'],b:['m2w2370','m2w2160'],c:['m2w5340','m2w5330'],f:['m2w7040','m2w7030']};
 const COSW_L=[];
+for(const k in COS_LOOK){ const C=COS_LOOK[k], id='cw_'+k; COSW_L.push(id);
+  registerItem(id,{name:'Kostüm: '+C.name,icon:C.icon,slot:'cwpn',kind:'kostüm silahı',sz:C.t==='d'?2:3,price:10,look:k,lt:C.t,desc:`${M2W_CLS[C.t]} kuşandığında silahın lav ışıltılı ${C.name} gibi görünür; alev parıltısı saçar. Saldırı gücü kuşandığın silahtan gelir.`}); }
 for(const t in COS_WPN) for(const w of COS_WPN[t]){ const L=LEGEND_WEAPONS[w]; if(!L) continue; const id='cw_'+w; COSW_L.push(id);
   registerItem(id,{name:'Kostüm: '+L.name,icon:L.icon,slot:'cwpn',kind:'kostüm silahı',sz:ITEMS[w]?ITEMS[w].sz:3,price:60000,look:w,lt:t,desc:`${M2W_CLS[t]} kuşandığında silahın ${L.name} gibi görünür. Saldırı gücü kuşandığın silahtan gelir.`}); }
 const WINGS={k_cirak:{name:'Çırak Kanadı',tex:'cirak',reqLv:1,hp:120,atk:6,def:4,glow:0xe6eeff,pr:3000,desc:'Beyaz tüylü, gümüş çerçeveli ilk kanat.'},
@@ -3591,7 +3609,7 @@ function kwGlow(dt,K,u,k){ const o=KV.obj; if(!o) return;
   for(const p of KG.parts){ if(!p.on) continue; p.age+=dt; if(p.age>=p.life){ p.on=false; p.s.visible=false; continue; } const f=p.age/p.life; p.s.position.addScaledVector(p.v,dt); p.s.material.opacity=Math.sin(f*Math.PI)*.9; const z=p.sz*(1-.4*f); p.s.scale.set(z,z,1); } }
 function cosAp(k){ let t=bstAp(k); for(const s of ['wing','boost']){ const it=S.eq&&S.eq[s], d=it&&ITEMS[it.id]; if(d&&d.kw){ for(const [kk,v] of kwApOf(it)) if(kk===k) t+=v; continue; } if(d&&d.rap) for(const [kk,v] of d.rap) if(kk===k) t+=v; } return t; }
 /* kostüm silahı: türü kuşanılan silahla aynıysa görünüm */
-function cosLook(){ const it=S.eq&&S.eq.cwpn, d=it&&ITEMS[it.id], L=legEq(); if(!d||!L||!L.m2) return null; const C=LEGEND_WEAPONS[d.look]; return C&&C.t===L.t&&!LFAIL[d.look]?d.look:null; }
+function cosLook(){ const it=S.eq&&S.eq.cwpn, d=it&&ITEMS[it.id], L=legEq(); if(!d||!L||!L.m2) return null; const C=LWX(d.look); return C&&C.t===L.t&&!LFAIL[d.look]?d.look:null; }
 /* ---- kanat: Spine2'ye bağlı, bekleme/koşu klipleri ve çırpma ---- */
 const WV={p:null,src:null,clips:null,obj:null,mat:null,mixer:null,acts:null,cur:'',key:'',tex:{},vis:0,fl:null};
 function wvLoad(){ if(!WV.p) WV.p=Promise.all([
@@ -3737,7 +3755,7 @@ const MKCAT=[['z','Zırhlar'],['k','Kasklar'],['s','Silahlar'],['t','Takılar'],
 /* son seviye dönüşüm eşyaları (M2TRF zincirinin sonu), +9 satılır */
 const MK9=[['z',['m2e20000','m2e20250','m2e20500','m2e20750'],1500],['k',['m2e12280','m2e12400','m2e12540','m2e12680'],1000],
   ['s',['m2w470','m2w460','m2w2370','m2w3190','m2w1340','m2w5340','m2w7370'],1500],['t',['m2e17500','m2e17520','m2e17540','m2e17560','m2e16500','m2e16520','m2e16540','m2e16560'],800],['t',['m2e13140'],800],['t',['m2e15370','m2e15390','m2e15410','m2e15430'],600]];   // iç eşyalar (küpe, kolye, kalkan, ayakkabı) Takılar'da
-const MKI=[{id:'cb_rphoenix',c:'c',ep:0,pop:1},{id:'pt_ice_guardian',c:'p',ep:0,pop:1}]; for(const [c,L,ep] of MK9) for(const id of L) MKI.push({id,c,ep,u:9}); for(const [c,,L] of MALL) if(L) for(const [id,ep] of L) MKI.push({id,c,ep});
+const MKI=[{id:'cb_rphoenix',c:'c',ep:0,pop:1},...['ic_sword','ic_sura_sword','ic_2hand','ic_dagger','ic_bow','ic_bell','ic_fan'].map(k=>({id:'cw_'+k,c:'c',ep:0})),{id:'pt_ice_guardian',c:'p',ep:0,pop:1}]; for(const [c,L,ep] of MK9) for(const id of L) MKI.push({id,c,ep,u:9}); for(const [c,,L] of MALL) if(L) for(const [id,ep] of L) MKI.push({id,c,ep});
 for(const [id,off] of [['m2i71085',20],['bs_crit',15],['m2i70005',20],['m2i25041',10]]){ const r=MKI.find(x=>x.id===id); if(r){ r.old=r.ep; r.ep=Math.round(r.ep*(100-off)/100); r.off=off; } }
 for(const id of ['m2i71084','m2i71085','m2i25041','bs_atk','bs_crit','m2i70005','m2i70043','m2i70058']){ const r=MKI.find(x=>x.id===id); if(r) r.pop=1; }
 const mkPrice=r=>r.ep;
@@ -5419,7 +5437,7 @@ function updateSkills(dt){
       m.curseTick-=dt; if(m.curseTick<=0){ m.curseTick=1; playerHit(m,m.curseDot||.4,false,true); _tv.set(m.group.position.x,m.group.position.y+m.b.h*m.T.scale*.6,m.group.position.z); for(let i=0;i<Math.round(6*FXN)+1;i++) emit('glow',_tv,(R()-.5)*2.5,rr(.5,2.5),(R()-.5)*2.5,{color:0xb25cff,size:.22,size1:.04,life:.5,grav:3}); } }
     else if(m.curseMark) curseUnmark(m);
   }
-  updateFx2(dt); if(playerGroup&&playerGroup.userData.ready) refineFx(); updateM2FX(dt); m2sStep(); updateMuyeong(dt); updatePt2(dt); updateSparks(dt); updateIronWill(dt); updateAuras(dt); SHAKE.v*=Math.exp(-9*dt);
+  updateFx2(dt); if(playerGroup&&playerGroup.userData.ready) refineFx(); updateM2FX(dt); wflTick(dt); m2sStep(); updateMuyeong(dt); updatePt2(dt); updateSparks(dt); updateIronWill(dt); updateAuras(dt); SHAKE.v*=Math.exp(-9*dt);
 }
 
 /* ============================== NPC ============================== */
