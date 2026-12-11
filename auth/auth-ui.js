@@ -30,7 +30,7 @@ const IC = {
 };
 function fld(id, icon, ph, { type = 'text', ac = 'off', max = 80, mode = '', cap = 'off' } = {}) {
   const pwd = type === 'password';
-  return `<div class="fld"><div class="fi fi-${icon}">${IC[icon]}<input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" autocomplete="${ac}" maxlength="${max}" autocapitalize="${cap}" spellcheck="false"${mode ? ` inputmode="${mode}"` : ''}>${pwd ? `<button type="button" class="eye" data-eye="${id}" aria-label="Şifreyi göster/gizle">${EYE}</button>` : ''}</div></div>`;
+  return `<div class="fld"><label class="flb" for="${id}">${ph}</label><div class="fi fi-${icon}">${IC[icon]}<input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" autocomplete="${ac}" maxlength="${max}" autocapitalize="${cap}" spellcheck="false"${mode ? ` inputmode="${mode}"` : ''}>${pwd ? `<button type="button" class="eye" data-eye="${id}" aria-label="Şifreyi göster/gizle">${EYE}</button>` : ''}</div></div>`;
 }
 const B = h => `<div class="abody">${h}</div>`;
 const VIEWS = {
@@ -73,34 +73,44 @@ const VIEWS = {
 
 
 export async function mountAuth({ root, onEnter, preview = () => {}, info = () => ({ lvl: 1, guild: '' }), purge = () => {} }) {
+  try { document.documentElement.lang = 'tr'; } catch (_) {}   // büyük harf dönüşümü Türkçe (Giriş → GİRİŞ)
   let state = { user: null, name: '', chars: [], ci: 0 }, view = 'login', busy = false, booted = false, registering = false;
   root.innerHTML = `<div class="abg"><i class="aimg"></i><i class="avig"></i></div>
-  <div class="ascroll"><div class="awrap"><div class="abanner"><div class="alogo"><div class="alogo-c"><h1>DRAKON M2</h1><p>Efsane seni bekliyor</p></div></div><form class="acard" id="a_card" novalidate></form><div class="afoot" id="a_foot"></div></div></div></div>
+  <div class="rgtop" id="rg_top"><span>Drakon M2'ye hoş geldin</span></div>
+  <div class="ascroll"><div class="awrap"><div class="abanner"><img class="rgbd" src="m2/rg/login/bg-board.webp" alt=""><div class="alogo"><img src="m2/rg/login/logotype.webp" alt="Reigns"></div><form class="acard" id="a_card" novalidate></form></div><div class="afoot" id="a_foot"></div></div></div>
   <div class="csel" id="c_sel">
-    <div class="cname" id="c_np"></div>
-    <div class="cnav"><button class="carr" id="c_l" type="button" aria-label="Önceki karakter"><svg viewBox="0 0 10 16"><path d="M9 1 2 8l7 7" /></svg></button><div class="cdots" id="c_dots"></div><button class="carr" id="c_r" type="button" aria-label="Sonraki karakter"><svg viewBox="0 0 10 16"><path d="M1 1l7 7-7 7" /></svg></button></div>
-    <div class="cpanel"><div class="ckr"><div class="cflag" id="c_flag"></div><div class="cstk"><div class="cbox" id="c_king"></div><div class="cbox" id="c_guild"></div></div></div>
-      <div class="crow"><label>İsim</label><div class="cbox" id="c_name"></div></div><div class="crow"><label>Seviye</label><div class="cbox" id="c_lvl"></div></div><div class="crow"><label>Oyun Süresi (dak.)</label><div class="cbox" id="c_pt"></div></div>
-      <div class="cstat"><label>HP</label><div class="ctr"><i class="hp" id="c_hp_b"></i></div><div class="cbox" id="c_hp"></div></div><div class="cstat"><label>SP</label><div class="ctr"><i class="sp" id="c_sp_b"></i></div><div class="cbox" id="c_sp"></div></div><div class="cstat"><label>STR</label><div class="ctr"><i class="st" id="c_st_b"></i></div><div class="cbox" id="c_st"></div></div><div class="cstat"><label>DEX</label><div class="ctr"><i class="dx" id="c_dx_b"></i></div><div class="cbox" id="c_dx"></div></div>
-      <button type="button" class="cbtn wide" id="c_ok">Başla</button><div class="cbtns2"><button type="button" class="cbtn" id="c_del">Sil</button><button type="button" class="cbtn" id="c_x">Çıkış</button></div></div>
+    <div class="cname" id="c_np" hidden></div>
+    <div class="cnav"><button class="carr" id="c_l" type="button" aria-label="Önceki karakter" hidden></button><div class="cdots" id="c_dots"></div><button class="carr" id="c_r" type="button" aria-label="Sonraki karakter" hidden></button></div>
+    <div class="rgRc"><img class="rglg" src="m2/rg/sel/logotype.webp" alt="Reigns"><div class="cpanel rgSB">
+      <div class="rgST"><b>Karakter Bilgisi</b><i></i><button type="button" class="rgXb" id="c_x" aria-label="Çıkış yap" title="Çıkış yap"></button></div>
+      <div class="cflag" id="c_flag" hidden></div>
+      <div class="rgRow"><label>Ad:</label><span id="c_name"></span></div><div class="rgRow"><label>Lonca:</label><span id="c_guild"></span></div><div class="rgRow"><label>Oyun süresi:</label><span><b id="c_pt"></b> dk</span></div>
+      <div class="rgRow"><label>Seviye:</label><span id="c_lvl"></span></div><div class="rgRow"><label>Krallık:</label><span id="c_king"></span></div><div class="rgRow"><label>Sınıf:</label><span id="c_cls"></span></div>
+      <div class="rgGs">${['hp:vit', 'sp:int', 'st:str', 'dx:dex'].map(s => { const [k, g] = s.split(':'); return `<div class="rgG"><i class="rgGi" style="background-image:url(m2/rg/gui/common/gauge/indicator-${g}.webp)"></i><div class="rgGt"><i id="c_${k}_b"></i></div><b id="c_${k}"></b></div>`; }).join('')}</div>
+      <button type="button" class="rgSm red" id="c_del">Sil</button></div></div>
+    <button type="button" class="rgBig sel" id="c_ok">Başla</button>
     <div class="amsg" id="c_msg" role="alert"></div>
     <div class="cfoot"><span id="c_acct"></span><a href="#" id="c_pw">Şifre Değiştir</a></div>
-    <div class="cmodal" id="c_modal"><div class="cm"><h4>Karakteri Sil</h4><p id="c_mt"></p><input id="c_mi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter adı"><div class="amsg" id="c_mm"></div><div class="cmb"><button type="button" class="cbtn" id="c_mc">Vazgeç</button><button type="button" class="cbtn danger" id="c_md">Sil</button></div></div></div></div>
+    <div class="cmodal" id="c_modal"><div class="cm"><h4>Karakteri Sil</h4><p id="c_mt"></p><input id="c_mi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter adı"><div class="amsg" id="c_mm"></div><div class="cmb"><button type="button" class="rgSm" id="c_mc">Vazgeç</button><button type="button" class="rgSm red" id="c_md">Sil</button></div></div></div></div>
   <div class="cnew" id="c_new">
-    <div class="cname" id="n_np"></div>
-    <div class="cnav"><button class="carr" id="n_l" type="button" aria-label="Önceki sınıf"></button><button class="carr" id="n_r" type="button" aria-label="Sonraki sınıf"></button></div>
-    <div class="cpanel npanel"><div class="ndesc" id="n_desc"></div>
-      <div class="cstat"><label>HP</label><div class="ctr"><i class="hp" id="n_hp_b"></i></div><div class="cbox" id="n_hp"></div></div><div class="cstat"><label>SP</label><div class="ctr"><i class="sp" id="n_sp_b"></i></div><div class="cbox" id="n_sp"></div></div><div class="cstat"><label>STR</label><div class="ctr"><i class="st" id="n_st_b"></i></div><div class="cbox" id="n_st"></div></div><div class="cstat"><label>DEX</label><div class="ctr"><i class="dx" id="n_dx_b"></i></div><div class="cbox" id="n_dx"></div></div>
-      <div class="crow"><label>İsim</label><form id="n_form" action="#" autocomplete="off"><input id="n_name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></form></div>
-      <div class="crow"><label>Cinsiyet</label><div class="nseg"><button type="button" id="n_m" class="on">Erkek</button><button type="button" id="n_f">Kadın</button></div></div>
-      <div class="crow"><label>Krallık</label><div class="nseg nking" id="n_king"></div></div>
-      <div class="cbtns2"><button type="button" class="cbtn" id="n_ok">Oluştur</button><button type="button" class="cbtn" id="n_back">İptal</button></div></div>
-    <div class="amsg" id="n_msg" role="alert"></div></div>`;
+    <div class="cnav"><button class="carr" id="n_l" type="button" aria-label="Önceki sınıf" hidden></button><button class="carr" id="n_r" type="button" aria-label="Sonraki sınıf" hidden></button></div>
+    <div class="rgCL">${[0, 1, 3, 2].map((c, i) => `<button type="button" class="rgCc" data-nc="${c}" aria-label="${CLS4[c].n}" style="top:calc(var(--k)*${[-6, 94, 194, 294][i]})"></button>`).join('')}
+      <button type="button" class="rgCg" id="n_f" aria-label="Kadın" style="top:calc(var(--k)*63)"></button><button type="button" class="rgCg" id="n_m" aria-label="Erkek" style="top:calc(var(--k)*163)"></button>
+      <button type="button" class="rgCg" disabled aria-label="Görünüm I" title="Görünüm seçimi yok" style="top:calc(var(--k)*263)"></button><button type="button" class="rgCg" disabled aria-label="Görünüm II" title="Görünüm seçimi yok" style="top:calc(var(--k)*363)"></button></div>
+    <div class="rgRc"><img class="rglg" src="m2/rg/create/logotype.webp" alt="Reigns"><div class="cpanel npanel rgSB rgNB">
+      <div class="rgST"><b>Karakter Açıklaması</b><i></i><button type="button" class="rgXb" id="n_back" aria-label="Geri"></button></div>
+      <div class="rgCn" id="n_np"></div><div class="ndesc" id="n_desc"></div>
+      <div class="rgGs">${['hp:vit', 'sp:int', 'st:str', 'dx:dex'].map(s => { const [k, g] = s.split(':'); return `<div class="rgG"><i class="rgGi" style="background-image:url(m2/rg/gui/common/gauge/indicator-${g}.webp)"></i><div class="rgGt"><i id="n_${k}_b"></i></div><b id="n_${k}"></b></div>`; }).join('')}</div></div></div>
+    <div class="rgNm"><form id="n_form" action="#" autocomplete="off"><input id="n_name" type="text" maxlength="14" placeholder="Karakter adı" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></form></div>
+    <button type="button" class="rgBig crt" id="n_ok">Oluştur</button>
+    <div class="amsg" id="n_msg" role="alert"></div>
+    <div class="rgEmp"><div class="rgEw nking" id="n_king"></div><button type="button" class="rgBig sel" id="n_eok">Seç</button><button type="button" class="rgSm" id="n_eback">Geri</button></div></div>`;
   const card = root.querySelector('#a_card'), foot = root.querySelector('#a_foot');
   const $ = s => card.querySelector(s);
   const msg = (t, ok) => { const m = $('#a_msg'); if (m) { m.textContent = t || ''; m.className = 'amsg' + (ok ? ' ok' : ''); } };
   const setBusy = b => { busy = b; const g = $('#a_go'); if (g) { g.disabled = b; g.classList.toggle('busy', b); } };
-  const show = v => { setSel(false); view = v; root.classList.toggle('vlogin', ['login', 'register', 'forgot', 'pass'].includes(v)); card.className = 'acard v-' + v; card.innerHTML = VIEWS[v](); wire(); const f = card.querySelector('input:not([type=checkbox]):not([type=radio])'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); };
+  const top = t => { const e = root.querySelector('#rg_top span'); if (e) e.textContent = t; };
+  const show = v => { setSel(false); view = v; top({ login: "Drakon M2'ye hoş geldin", register: 'Hesap oluştur', forgot: 'Şifremi unuttum', pass: 'Şifre değiştir' }[v] || "Drakon M2'ye hoş geldin"); root.classList.toggle('vlogin', ['login', 'register', 'forgot', 'pass'].includes(v)); card.className = 'acard v-' + v; card.innerHTML = VIEWS[v](); wire(); const f = card.querySelector('input:not([type=checkbox]):not([type=radio])'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); };
 
   function wire() {
     card.querySelectorAll('[data-v]').forEach(a => a.onclick = e => { e.preventDefault(); if (busy) return; if (a.dataset.v === 'chars') showChars(); else show(a.dataset.v); });
@@ -136,7 +146,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
     root.classList.add('gone'); onEnter({ uid: state.user.uid, username: state.name, character: c }); }
 
   const sel = root.querySelector('#c_sel'), S$ = id => sel.querySelector('#' + id);
-  function setSel(on) { root.classList.toggle('sel', on); root.classList.remove('mk'); if (!on) preview(false, false); }
+  function setSel(on) { if (on) top('Karakterini seç'); root.classList.toggle('sel', on); root.classList.remove('mk'); if (!on) preview(false, false); }
   const MAX = A.MAX_CHARS || 4;
   const slots = () => state.chars.slice(0, MAX).concat(state.chars.length < MAX ? [null] : []);   // hesap başına en fazla 4 karakter + (yer varsa) “yeni karakter” yuvası
   const curCh = () => slots()[state.ci] || null;
@@ -147,12 +157,12 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
     const h = HM(), mid = c => c ? (h ? (h.of(c.id) || h.cur()) : 'sav') : null;
     { const st = window.__charStage; if (st) st.ring([0, 1, 2, 3].map(i => mid(state.chars[i])), state.ci); }
     S$('c_np').innerHTML = ch ? NAMEP(Math.max(0, clsOf(mid(ch)))) : '';
-    S$('c_flag').innerHTML = ch ? FLAG(ch.king | 0) : ''; S$('c_king').textContent = ch ? K[0] + ' Krallığı' : '—'; S$('c_guild').textContent = ch ? (inf.guild || 'Lonca yok') : '—';
+    S$('c_flag').innerHTML = ch ? FLAG(ch.king | 0) : ''; S$('c_king').textContent = ch ? K[0] : '—'; S$('c_king').style.color = ch ? K[1] : ''; S$('c_cls').textContent = ch ? CLS4[Math.max(0, clsOf(mid(ch)))].n : '—'; S$('c_guild').textContent = ch ? (inf.guild || 'Lonca yok') : '—';
     S$('c_name').textContent = ch ? ch.name : '—'; S$('c_lvl').textContent = inf ? inf.lvl : '—'; S$('c_pt').textContent = inf ? inf.min : '—';
     const bp = ch ? M2C[Math.max(0, clsOf(mid(ch)))].p : null;
     [['hp', 'vit'], ['sp', 'int'], ['st', 'st'], ['dx', 'dex']].forEach(([id, k], j) => { const v = inf ? (inf[k] || bp[j]) : 0; S$('c_' + id).textContent = inf ? v : '—'; S$('c_' + id + '_b').style.width = inf ? Math.max(4, Math.min(100, v / inf.cap * 100)) + '%' : '0'; });
     const ok = S$('c_ok'), del = S$('c_del'); ok.textContent = ch ? 'Başla' : 'Oluştur'; ok.disabled = false; del.disabled = !ch;
-    S$('c_dots').innerHTML = Array.from({ length: MAX }, (_, i) => { const c = state.chars[i], inf2 = c ? info(c, state.user.uid) : null; return `<button type="button" class="cslot${i === state.ci ? ' on' : ''}${c ? '' : (i === state.chars.length ? ' add' : ' lk')}" data-i="${i}" ${c || i === state.chars.length ? '' : 'disabled'}><b>${c ? esc(c.name) : (i === state.chars.length ? '+ Yeni' : 'Boş')}</b><u>${c ? 'Sv. ' + inf2.lvl : (i + 1)}</u></button>`; }).join('');
+    S$('c_dots').innerHTML = Array.from({ length: MAX }, (_, i) => { const c = state.chars[i], inf2 = c ? info(c, state.user.uid) : null; const pic = c ? ({ sav: 'warrior_m', kad: 'warrior_w', nin: 'ninja_m', nink: 'ninja_w', sura: 'sura_m', surak: 'sura_w', sam: 'shamane_m', samk: 'shamane_w' })[mid(c)] : null; return `<button type="button" class="cslot${i === state.ci ? ' on' : ''}${c ? '' : (i === state.chars.length ? ' add' : ' lk')}" data-i="${i}" ${c || i === state.chars.length ? '' : 'disabled'}>${pic ? `<img class="cpic" src="m2/rg/sel/chars/icon-${pic.replace('_', '-')}.webp" alt="">` : ''}<b><small>Ad:</small> ${c ? esc(c.name) : (i === state.chars.length ? 'Yeni karakter' : 'Boş')}</b><u><small>Seviye:</small> ${c ? inf2.lvl : 0}</u></button>`; }).join('');
     S$('c_dots').querySelectorAll('.cslot').forEach(b => b.onclick = () => { if (b.disabled) return; state.ci = +b.dataset.i; renderSel(); });
     S$('c_acct').textContent = 'Hesap: ' + state.name; S$('c_msg').textContent = ''; S$('c_msg').className = 'amsg';
     if (state.notice) { const m = S$('c_msg'); m.textContent = state.notice; m.className = 'amsg ok'; state.notice = ''; }
@@ -162,22 +172,31 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   S$('c_ok').onclick = () => { const ch = curCh(); if (ch) enter(ch); else showCreate(false); };
   /* ---- karakter oluşturma (3D vitrin: 4 sınıf yan yana, cinsiyet seçimi) ---- */
   const nw = root.querySelector('#c_new'), N$ = id => nw.querySelector('#' + id); let nc = 0, ng = 0, nfirst = false, nking = 0;
-  N$('n_king').innerHTML = KINGS.map((k, i) => `<button type="button" data-k="${i}" title="${k[0]}"><img src="m2/ui/flag_${'abc'[i]}.webp" alt="${k[0]}"></button>`).join('');
+  const EMP = [['Kırmızı Krallık', 'Shinsoo', 'a', 'red', 'Shinsoo krallığı kıtanın güneyindedir. Halkı ticaretle geçinir. İmparatorluğun çöküşünden sonra Yoon Yoing tarafından kurulan krallık, doğuyla kurduğu ticaret bağlarıyla hızla zenginleşti.'],
+    ['Sarı Krallık', 'Chunjo', 'b', 'yellow', 'Chunjo krallığı kıtanın batısındadır. Ruhani liderlerin yönettiği bir din devletidir. Eski imparatorun kuzeni Yoon Young tarafından kuruldu; büyü gücü yüksek eşi Metin taşlarının tehdidini ilk sezenlerdendir.'],
+    ['Mavi Krallık', 'Jinno', 'c', 'blue', 'Jinno krallığı kıtanın doğusunu kaplar. Askeri güce dayanır, halkı savaşçı ruhludur. Son imparatorun oğlu Ee-Ryoong yönetimindeki krallık, eski imparatorluğu kılıcının gücüyle yeniden kurmayı amaçlar.']];
+  N$('n_king').innerHTML = EMP.map((e, i) => `<div class="rgEb" data-k="${i}" style="background-image:url(m2/rg/empire/board-${e[2]}-tr.webp)"><b>${e[0]}</b><i></i><small>${e[1]}</small><p>${e[4]}</p><button type="button" class="rgSm ${e[3]}" data-ek="${i}">Seç</button></div>`).join('');
   function renderNew() { const c = CLS4[nc], p = M2C[nc].p;
-    N$('n_np').innerHTML = NAMEP(nc); N$('n_desc').textContent = c.d + (c.ready ? '' : ' (Bu sınıfın kendine özgü becerileri yakında eklenecek.)');
+    N$('n_np').textContent = c.n; nw.querySelectorAll('[data-nc]').forEach(b => b.classList.toggle('on', +b.dataset.nc === nc)); N$('n_desc').textContent = c.d + (c.ready ? '' : ' (Bu sınıfın kendine özgü becerileri yakında eklenecek.)');
     ['hp', 'sp', 'st', 'dx'].forEach((k, i) => { N$('n_' + k).textContent = p[i]; N$('n_' + k + '_b').style.width = (p[i] / 15 * 100) + '%'; });
     nw.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === nking));
     N$('n_m').classList.toggle('on', !ng); N$('n_f').classList.toggle('on', !!ng);
     const st = window.__charStage; if (st) st.ring(CLS4.map(x => x.m[ng]), nc); }
   N$('n_l').onclick = () => { nc = (nc + 3) % 4; renderNew(); }; N$('n_r').onclick = () => { nc = (nc + 1) % 4; renderNew(); };
   nw.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { nking = +b.dataset.k; renderNew(); });
+  nw.querySelectorAll('[data-ek]').forEach(b => b.onclick = e => { e.stopPropagation(); nking = +b.dataset.ek; renderNew(); empDone(); });
+  nw.querySelectorAll('[data-nc]').forEach(b => b.onclick = () => { nc = +b.dataset.nc; renderNew(); });
+  /* Reigns akışı: Oluştur → krallık seçimi (3 pano) → karakter yaratılır */
+  const empShow = on => { nw.classList.toggle('emp', on); top(on ? 'Krallığını seç' : 'Karakterini oluştur'); };
+  const empDone = () => { empShow(false); doCreate(); };
+  N$('n_eok').onclick = () => empDone(); N$('n_eback').onclick = () => empShow(false);
   N$('n_m').onclick = () => { ng = 0; renderNew(); }; N$('n_f').onclick = () => { ng = 1; renderNew(); };
   N$('n_back').onclick = () => { if (nfirst) out(); else showChars(); };
-  function showCreate(first) { nfirst = first; view = 'create'; root.classList.add('sel', 'mk'); preview(true, false); N$('n_back').textContent = first ? 'Çıkış' : 'İptal';
+  function showCreate(first) { nfirst = first; view = 'create'; empShow(false); root.classList.add('sel', 'mk'); preview(true, false); N$('n_back').title = first ? 'Çıkış' : 'Geri';
     const m = N$('n_msg'); m.textContent = state.notice || ''; m.className = 'amsg' + (state.notice ? ' ok' : ''); state.notice = ''; N$('n_name').value = '';
     const h = HM(), ci = h ? clsOf(h.cur()) : -1; if (ci >= 0) { nc = ci; ng = CLS4[ci].m.indexOf(h.cur()); }
     const st = window.__charStage; if (st) st.preload(CLS4.flatMap(c => c.m)); renderNew(); }
-  N$('n_ok').onclick = async () => { if (busy) return; const m = N$('n_msg'), ok = N$('n_ok'); m.textContent = ''; m.className = 'amsg'; busy = true; ok.disabled = true; m.textContent = 'Karakter oluşturuluyor…'; m.className = 'amsg ok';
+  const doCreate = async () => { if (busy) return; const m = N$('n_msg'), ok = N$('n_ok'); m.textContent = ''; m.className = 'amsg'; busy = true; ok.disabled = true; m.textContent = 'Karakter oluşturuluyor…'; m.className = 'amsg ok';
     try { const c = await Promise.race([A.createCharacter(state.user.uid, { name: N$('n_name').value, king: nking }), new Promise((_, no) => setTimeout(() => no({ code: 'unavailable' }), 20000))]);   // bağlantı yoksa düğme sonsuza dek kilitli kalmasın
       m.textContent = '';
       state.chars.push(c); state.keep = state.chars.length - 1; state.notice = 'Karakter oluşturuldu. “Başla” ile oyuna girebilirsin.';
@@ -185,6 +204,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
       if (h) { h.set(c.id, pick); if (pick !== h.cur()) { h.apply(pick); h.flag('keepch', c.id); location.reload(); return; } }
       busy = false; ok.disabled = false; await showChars(); }
     catch (err) { m.textContent = A.explain(err); busy = false; ok.disabled = false; } };
+  N$('n_ok').onclick = () => { if (busy) return; const m = N$('n_msg'); if (!N$('n_name').value.trim()) { m.textContent = 'Önce karakter adını yaz.'; m.className = 'amsg'; N$('n_name').focus(); return; } m.textContent = ''; empShow(true); };
   /* telefon klavyesi: Tamam/Git tuşu formu gönderir (sanal klavyede keydown 'Enter' gelmeyebilir) */
   N$('n_form').addEventListener('submit', e => { e.preventDefault(); N$('n_name').blur(); N$('n_ok').click(); });
   N$('n_name').addEventListener('keydown', e => { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); N$('n_ok').click(); } });
