@@ -991,8 +991,8 @@ body.qsedit #slots .slot{outline-offset:0}
     <p class="gfxnote">Beceriyi taşımak için yuvadaki ya da beceri penceresindeki simgeye basılı tut, sonra istediğin yuvaya bırak.</p>
     <div class="gfxsec">Grafik</div>
     <div class="gfxopts" id="gfxOpts">
-      <button data-g="auto"><b>Otomatik</b><small>Cihaza göre (önerilen)</small></button>
-      <button data-g="high"><b>Yüksek</b><small>Gölgeler açık, tam yoğunluk, en net görüntü</small></button>
+      <button data-g="auto"><b>Otomatik</b><small>Cihaza göre (önerilen): fps rahatsa çözünürlük kendiliğinden yükselir</small></button>
+      <button data-g="high"><b>Yüksek</b><small>En net görüntü: tam çözünürlük, kenar yumuşatma, 16x doku keskinliği, tam yoğunluk</small></button>
       <button data-g="mid"><b>Orta</b><small>Gölgeler açık, ağaç ve kaya biraz az</small></button>
       <button data-g="low"><b>Düşük (akıcı)</b><small>Gölge kapalı, ağaç ve kaya yarı yarıya az, çözünürlük sınırlı</small></button>
     </div>
@@ -1034,7 +1034,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797025337;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797028184;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -1123,7 +1123,7 @@ function dressFace(root,sk,hi,g,idx,headTris,FACE,tmp,dom){
     for(let i=0;i<idx.length;i+=3){ const a=idx[i],b=idx[i+1],c=idx[i+2]; if(dom(g,a)==='Head'||dom(g,b)==='Head'||dom(g,c)==='Head'||hw(a)>.4||hw(b)>.4||hw(c)>.4) continue; keep.push(a,b,c); } }   // başa dokunan tüm üçgenler gizlenir (sınırda ince şerit kalmasın)
   g.setIndex(keep);
   root.traverse(o=>{ if(!o.isSkinnedMesh) return; const gg=o.geometry, ix=gg.index.array, pp=gg.attributes.position, out=[]; for(let i=0;i<ix.length;i+=3){ if((pp.getY(ix[i])+pp.getY(ix[i+1])+pp.getY(ix[i+2]))/3>161.8) continue; out.push(ix[i],ix[i+1],ix[i+2]); } gg.setIndex(out); });   // boyun/çene altı gövde üçgenleri (y>160) gizlenir
-  const tl=new THREE.TextureLoader(), tex={}; for(const k in FACE.tex){ const t=tl.load(FACE.tex[k]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; tex[k]=t; }
+  const tl=new THREE.TextureLoader(), tex={}; for(const k in FACE.tex){ const t=tl.load(FACE.tex[k]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); tex[k]=t; }
   const mk=(pt,P,Nn,U,I,mat)=>{ const gg=new THREE.BufferGeometry(); const n=P.length/3; gg.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); gg.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3)); if(U) gg.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
     const si=new Uint16Array(n*4), sw=new Float32Array(n*4); for(let v=0;v<n;v++){ si[v*4]=hi; sw[v*4]=1; } gg.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); gg.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4)); gg.setIndex(I);
     const m=new THREE.SkinnedMesh(gg,mat); m.frustumCulled=false; m.castShadow=true; root.add(m); m.bind(sk,new THREE.Matrix4()); return m; };
@@ -1168,7 +1168,7 @@ function dressHero(root,FACE){
   const place=(obj,x,y,off,tiltX,rotZ)=>{ const h=hit(x,y); if(!h) return null; const nrm=h.n.clone(); if(nrm.z<0) nrm.negate(); const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),nrm.normalize());
     const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,h.z).addScaledVector(nrm,off),q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(tiltX||0,0,rotZ||0))),new THREE.Vector3(1,1,1));
     obj.matrixAutoUpdate=false; obj.matrix.copy(headInv).multiply(m); headBone.add(obj); return h; };
-  const cv=(w,h,fn)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); fn(x,w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; };
+  const cv=(w,h,fn)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); fn(x,w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); return t; };
   const pm=(tex,r)=>new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.35,roughness:r||.5,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   const eyeT=cv(128,64,(x,w,h)=>{ x.fillStyle='#e9e4dc'; x.beginPath(); x.moveTo(6,34); x.quadraticCurveTo(w/2,-6,w-6,34); x.quadraticCurveTo(w/2,70,6,34); x.fill();
     x.fillStyle='#4a2f1c'; x.beginPath(); x.arc(w/2,33,17,0,7); x.fill(); x.fillStyle='#0b0806'; x.beginPath(); x.arc(w/2,33,8,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.85)'; x.beginPath(); x.arc(w/2+7,26,3.5,0,7); x.fill();
@@ -1267,17 +1267,21 @@ const canvas = $('view');
 const coarse = matchMedia('(pointer:coarse)').matches;
 // düşük kademe cihazlar için doku çözünürlüğünü yarıya indirir (yalnız QT===0; normal/AO/metal haritaları korunur)
 function texHalf(t){ if(!t||!t.image) return t; const w=t.image.width||t.image.naturalWidth||1024, c=document.createElement('canvas'); c.width=c.height=Math.min(1024,w); if(c.width>=w) return t; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(t.image,0,0,c.width,c.height);
-  const n=new THREE.CanvasTexture(c); n.flipY=t.flipY; n.colorSpace=t.colorSpace; n.wrapS=t.wrapS; n.wrapT=t.wrapT; n.anisotropy=2; return n; }
+  const n=new THREE.CanvasTexture(c); n.flipY=t.flipY; n.colorSpace=t.colorSpace; n.wrapS=t.wrapS; n.wrapT=t.wrapT; n.anisotropy=ANI(); return n; }
 // cihaz kalite kademesi: 2 yüksek (masaüstü / güçlü telefon), 1 orta, 0 düşük — doku çözünürlüğü ve model detayı buna göre seçilir
 const QT=(()=>{ try{ if(!coarse) return 2; const mem=navigator.deviceMemory||4, cores=navigator.hardwareConcurrency||4; return (mem>=6&&cores>=8)?2:(mem>=3&&cores>=6)?1:0; }catch(e){ return 1; } })();
 /* ---- grafik ayarı (Menü › Grafik): auto = cihaza göre mevcut davranış; yüksek/orta/düşük elle seçilir ----
    sh: güneş gölgesi · dn: ağaç/kaya/kaktüs yoğunluğu (harita kurulurken uygulanır) · pr: çözünürlük üst sınırı */
+/* doku keskinliği (anizotropik süzme): eğik bakılan zemin/duvar dokuları uzakta bulanıklaşmasın. Yüksek 16x, Otomatik/Orta 8x, Düşük 4x (cihaz sınırına kadar) */
+function ANI(){ let g='auto'; try{ g=GFX; }catch(e){} return Math.max(1,Math.min(window.__ANIMAX||4,g==='low'?4:g==='high'?16:8)); }
 const GFXP={high:{sh:1,dn:1,pr:9},mid:{sh:1,dn:.72,pr:1.25},low:{sh:0,dn:.5,pr:1}};
 let GFX='auto'; try{ const g=localStorage.getItem('valkor_gfx'); if(g==='high'||g==='mid'||g==='low') GFX=g; }catch(e){}
 const gfxP=()=>GFXP[GFX]||null, gfxDn=n=>{ const p=gfxP(); return p?Math.max(1,Math.round(n*p.dn)):n; };
-const renderer = new THREE.WebGLRenderer({canvas, antialias:!coarse, powerPreference:'high-performance'});
+const AA_ON=!coarse||GFX==='high';   // telefonda kenar yumuşatma (MSAA) yalnız Yüksek ayarda; bağlam açılırken seçilir, değişince yeniden açılışta etkinleşir
+const renderer = new THREE.WebGLRenderer({canvas, antialias:AA_ON, powerPreference:'high-performance'});
+window.__ANIMAX=renderer.capabilities.getMaxAnisotropy()||4;
 /* dinamik çözünürlük: telefon düşük fps verirse çözünürlük otomatik düşer, rahatlayınca yükselir */
-const PRBASE=coarse?Math.min(1.5,devicePixelRatio||1):Math.min(devicePixelRatio||1,2), PRMIN=coarse?1:.8; let PRMAX=gfxP()?Math.max(PRMIN,Math.min(PRBASE,gfxP().pr)):PRBASE; let PR=PRMAX;   // net görüntü: çözünürlük 1.0'ın altına inmez
+const PRBASE=Math.min(devicePixelRatio||1,2), PRMIN=coarse?1:.8; let PRMAX=gfxP()?Math.max(PRMIN,Math.min(PRBASE,gfxP().pr)):PRBASE; let PR=(coarse&&GFX==='auto')?Math.min(PRMAX,1.5):PRMAX;   // telefon: Yüksek 2.0'dan, Otomatik 1.5'tan başlar ve fps rahatsa 2.0'a kadar çıkar   // net görüntü: çözünürlük 1.0'ın altına inmez
 renderer.setPixelRatio(PR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = coarse?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
@@ -2143,7 +2147,7 @@ function crackTex(seed){ const N=512, c=document.createElement('canvas'); c.widt
       else { x.strokeStyle=`rgba(8,5,3,${.9*fade})`; x.lineWidth=Math.max(.8,w*.4); x.stroke(); } } }   // derin karanlık
   // küçük kopmuş toprak lekeleri
   for(let i=0;i<70;i++){ const a=rnd()*6.283, d=N*(.04+rnd()*.22), r=1+rnd()*3; x.fillStyle=`rgba(${rnd()<.5?'60,46,32':'140,118,90'},${.25+rnd()*.35})`; x.beginPath(); x.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,r,0,6.283); x.fill(); }
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); return t; }
 BV.cracks=null;
 function groundCrack(x,z,r,tier,f){ if(!BV.cracks) BV.cracks=[1,2,3].map(crackTex); const gy=hAt(x,z);
   const m=new THREE.MeshLambertMaterial({map:BV.cracks[(R()*3)|0],transparent:true,depthWrite:false,opacity:0}); m.polygonOffset=true; m.polygonOffsetFactor=-4; m.polygonOffsetUnits=-4;
@@ -2881,7 +2885,7 @@ function paintMesh(mesh){
 function styleMesh(mesh){
   const list=Array.isArray(mesh.material)?mesh.material:[mesh.material];
   const out=list.map(mt=>{ const n=new THREE.MeshStandardMaterial({map:mt.map||null,normalMap:mt.normalMap||null,color:mt.map?0xffffff:(mt.color||0xcccccc),roughness:.62,metalness:.12,side:THREE.DoubleSide,alphaTest:mt.map?.35:0,envMapIntensity:.8,vertexColors:!!mt.vertexColors});
-    if(n.map){ n.map.colorSpace=THREE.SRGBColorSpace; n.map.anisotropy=4; } return n; });
+    if(n.map){ n.map.colorSpace=THREE.SRGBColorSpace; n.map.anisotropy=ANI(); } return n; });
   mesh.material=Array.isArray(mesh.material)?out:out[0]; mesh.castShadow=true; mesh.frustumCulled=false;
 }
 function parseClipU(j){ const c=THREE.AnimationClip.parse(j); if(!c.uuid) c.uuid=THREE.MathUtils.generateUUID(); return c; }   // uuid'siz klipler (KinemIQ) mixer önbelleğinde birbirinin eylemini ezmesin
@@ -2950,11 +2954,11 @@ function loadArmor(k){ if(ARMOR.pend[k]||ARMOR.glb[k]||ARMOR.fail[k]) return; co
     .then(g=>{ ARMOR.glb[k]=g; }).catch(e=>{ ARMOR.fail[k]=true; console.error('[Zırh] parça yüklenemedi: '+k,e); }).finally(()=>{ delete ARMOR.pend[k]; }); }
 function armorMat(mt,set){ const key=set+'|'+mt.name; let m=ARMOR.mats[key]; if(m) return m;   // set başına tek malzeme: dokular bir kez yüklenir
   const T=ARMOR_SETS[set]&&ARMOR_SETS[set].tex;
-  if(T&&mt.name===set){ const tl=new THREE.TextureLoader(), ld=(u,srgb)=>{ const t=tl.load(u); t.flipY=false; if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; };
+  if(T&&mt.name===set){ const tl=new THREE.TextureLoader(), ld=(u,srgb)=>{ const t=tl.load(u); t.flipY=false; if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); return t; };
     const mr=ld(T.mr,false); m=new THREE.MeshStandardMaterial({map:ld(T.base,true),normalMap:ld(T.normal,false),roughnessMap:mr,metalnessMap:mr,metalness:1,roughness:1,envMap:weaponEnv(),envMapIntensity:.7}); m.name=key;
     if(ARMOR_SETS[set].fx) armorFxPatch(m,ARMOR_SETS[set].fx);
   }
-  else if(ARMOR_SETS[set]&&ARMOR_SETS[set].texm&&ARMOR_SETS[set].texm[mt.name]){ const Tm=ARMOR_SETS[set].texm[mt.name], tl=new THREE.TextureLoader(), ld=(u,srgb)=>{ const t=tl.load(u); t.flipY=false; if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; };
+  else if(ARMOR_SETS[set]&&ARMOR_SETS[set].texm&&ARMOR_SETS[set].texm[mt.name]){ const Tm=ARMOR_SETS[set].texm[mt.name], tl=new THREE.TextureLoader(), ld=(u,srgb)=>{ const t=tl.load(u); t.flipY=false; if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); return t; };
     const mr=ld(Tm.mr,false); m=new THREE.MeshStandardMaterial({map:ld(Tm.base,true),normalMap:ld(Tm.normal,false),roughnessMap:mr,metalnessMap:mr,metalness:1,roughness:1,envMap:weaponEnv(),envMapIntensity:(ARMOR_SETS[set].env||{})[mt.name]||1,side:THREE.DoubleSide}); m.name=key; }
   else { m=mt; m.envMap=weaponEnv(); m.envMapIntensity=.55; m.side=THREE.DoubleSide; m.needsUpdate=true; }
   ARMOR.mats[key]=m; return m; }
@@ -3172,7 +3176,7 @@ function attachArmor(k){ let hs=null; model.traverse(o=>{ if(!hs&&isHeroSkin(o))
    Metin2'de gövde zırhı karakterin gövde modelinin yerine geçer (saç kalır): zırhın şekli (VALUE3) → sınıfın msm ShapeData'sı → model + doku değişimi.
    Model parçaları aynı kemiklere, kendi bağlama matrisleriyle yeni bir Skeleton olarak bağlanır; animasyon, kanat, silah bağları değişmez. */
 const M2ARM={key:null,mesh:[],json:{},pend:{},fail:{},tex:{}};
-function m2ArmTex(cls,k){ const u=M2ARM_TEX[cls]&&M2ARM_TEX[cls][k]; if(!u) return null; if(!M2ARM.tex[u]){ const t=new THREE.TextureLoader().load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; M2ARM.tex[u]=t; } return M2ARM.tex[u]; }
+function m2ArmTex(cls,k){ const u=M2ARM_TEX[cls]&&M2ARM_TEX[cls][k]; if(!u) return null; if(!M2ARM.tex[u]){ const t=new THREE.TextureLoader().load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); M2ARM.tex[u]=t; } return M2ARM.tex[u]; }
 function syncM2Armor(){ if(!model||!model.userData.m2) return; const it=S.eq&&S.eq.armor1, A=it&&ARMOR_ITEMS[it.id], cls=HERO_PICK;
   const cb=S.eq&&S.eq.cbody, CB=cb&&ITEMS[cb.id]&&ITEMS[cb.id].cos;   // kostüm zırhı zırhın görünümünü örter
   const sh=A&&A.m2&&A.slot==='armor'&&armorOk(A)?A.shape:0, D=CB?[CB,{}]:sh&&M2ARM_SHAPE[cls]&&M2ARM_SHAPE[cls][sh], key=CB?cls+':'+CB:D?cls+':'+sh:null;
@@ -3194,7 +3198,7 @@ function syncM2Armor(){ if(!model||!model.userData.m2) return; const it=S.eq&&S.
     const mat=pt.blend?new THREE.MeshStandardMaterial({map,transparent:true,depthWrite:false,side:THREE.DoubleSide,roughness:.7,metalness:0}):new THREE.MeshStandardMaterial({map,roughness:.7,metalness:.05});
     const sm=new THREE.SkinnedMesh(g,mat); sm.name='m2arm:'+pt.n; sm.userData.m2arm=true; sm.userData.tex=pt.tex||''; sm.frustumCulled=false; ref.parent.add(sm); sm.bind(sk,ref.bindMatrix);
     if(!pt.blend){ const m0=sm.material; styleMesh(sm); m0.dispose(); const mu=M2ARM_TEX[cls]&&M2ARM_TEX[cls][pt.tex+'_mr'];   // Metin2 dokusunun alfa kanalı = parlaklık: metal kısımlar ortamı yansıtır
-      if(mu){ if(!M2ARM.tex[mu]){ const t=new THREE.TextureLoader().load(mu); t.anisotropy=4; M2ARM.tex[mu]=t; } const q=sm.material; q.roughnessMap=q.metalnessMap=M2ARM.tex[mu]; q.roughness=1; q.metalness=.85; q.envMap=weaponEnv(); q.envMapIntensity=1.1; q.needsUpdate=true; }
+      if(mu){ if(!M2ARM.tex[mu]){ const t=new THREE.TextureLoader().load(mu); t.anisotropy=ANI(); M2ARM.tex[mu]=t; } const q=sm.material; q.roughnessMap=q.metalnessMap=M2ARM.tex[mu]; q.roughness=1; q.metalness=.85; q.envMap=weaponEnv(); q.envMapIntensity=1.1; q.needsUpdate=true; }
       const me=M2ARM_TEX[cls]&&M2ARM_TEX[cls][pt.tex+'_em'];   // ışıyan kısımlar (Crimson: kızıl cila nefes alır gibi parlar)
       if(me){ if(!M2ARM.tex[me]){ const t=new THREE.TextureLoader().load(me); t.colorSpace=THREE.SRGBColorSpace; M2ARM.tex[me]=t; } const q=sm.material; q.emissiveMap=M2ARM.tex[me]; q.emissive=new THREE.Color(0xffffff); q.emissiveIntensity=.5; q.envMapIntensity=1.5; q.needsUpdate=true; (M2ARM.em||(M2ARM.em=[])).push(q); } } sm.castShadow=ref.castShadow; sm.receiveShadow=ref.receiveShadow; M2ARM.mesh.push(sm); } }
 function syncArmor(){ if(!model) return; if(model.userData.m2){ syncM2Armor(); return; } const want=armorWant();
@@ -3237,7 +3241,7 @@ function swapHandWeapon(want){ if(!SWHAND) return;
 const M2W_Q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);   // dış grubun +Y'si = Metin2 namlu ekseni (+Z): kılıç izi / uç hesabı Y ekseninde çalışır
 function makeM2Weapon(id,left){ const G=LGLB[id], src=(left&&G.sub)?G.sub:G, g=new THREE.Group(), m=src.scene.clone(true); g.name='weapon:'+id;
   m.quaternion.copy(M2W_Q).invert(); g.add(m); g.userData.m2=true;
-  m.traverse(o=>{ if(!o.isMesh) return; o.castShadow=true; o.frustumCulled=false; o.material=o.material.clone(); const mt=o.material; mt.side=THREE.DoubleSide; mt.metalness=0; mt.roughness=.7; if(mt.map) mt.map.anisotropy=4; });
+  m.traverse(o=>{ if(!o.isMesh) return; o.castShadow=true; o.frustumCulled=false; o.material=o.material.clone(); const mt=o.material; mt.side=THREE.DoubleSide; mt.metalness=0; mt.roughness=.7; if(mt.map) mt.map.anisotropy=ANI(); });
   return g; }
 function makeLegendSword(id,left){ const L=LWX(id); if(L.m2) return makeM2Weapon(id,left); const F=L.fx, g=new THREE.Group(), m=LGLB[id].scene.clone(true);
   const m2h=SW_ATT[L.kind]&&SW_ATT[L.kind].byHero&&SW_ATT[L.kind].byHero[HERO_PICK]; m.scale.setScalar(L.scale); m.position.y=-(m2h&&L.kind!=='yay'?0:L.grip)*L.scale; m.rotation.y=SW_ATT[L.kind]?0:(L.rotY||0)*Math.PI/180; g.add(m); g.name='weapon:'+id;   // tutuş ekseni SW_ATT ile kurulur (rotY yalnız eski soket için)
@@ -3815,7 +3819,7 @@ function wvLoad(){ if(!WV.p) WV.p=Promise.all([
   .then(([g,cj])=>{ WV.src=g.scene; WV.clips=cj?Object.fromEntries(Object.entries(cj).map(([k,v])=>[k,THREE.AnimationClip.parse(v)])):{}; return true; })
   .catch(e=>{ console.warn('[Kanat] model yüklenemedi:',e); return false; });
   return WV.p; }
-function wvTex(t){ if(!WV.tex[t]){ const x=new THREE.TextureLoader().load(`models/wing/${t}.webp`); x.colorSpace=THREE.SRGBColorSpace; x.anisotropy=4; WV.tex[t]=x; } return WV.tex[t]; }
+function wvTex(t){ if(!WV.tex[t]){ const x=new THREE.TextureLoader().load(`models/wing/${t}.webp`); x.colorSpace=THREE.SRGBColorSpace; x.anisotropy=ANI(); WV.tex[t]=x; } return WV.tex[t]; }
 const WING_T={pos:[0,1,-15],scale:2.9,rot:[0,Math.PI,0]}; const _wv1=new THREE.Vector3(), _wv2=new THREE.Vector3(), _wv3=new THREE.Vector3();
 function wvBuild(){ const o=WV.src; if(!WV.mat) WV.mat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,alphaTest:.35,roughness:.45,metalness:.35});
   o.traverse(q=>{ q.userData.wing=true; if(q.isMesh){ q.material=WV.mat; q.castShadow=false; q.frustumCulled=false; } });
@@ -4004,7 +4008,7 @@ function avBuy(m){ if(AVT==='c'){ const r=avCos().find(x=>x[0]===m); if(!r) retu
 
 function mkMount(glb,kind){ const cfg=MOUNT_CFG[kind];
   const o=cloneSkinned(glb.scene); const g=new THREE.Group(); g.add(o); if(cfg.scale) o.scale.multiplyScalar(cfg.scale);
-  const bn={}; o.traverse(n=>{ if(n.isBone) bn[n.name]=n; if(n.isMesh){ n.castShadow=true; n.frustumCulled=false; const mt=n.material; if(mt&&mt.map) mt.map.anisotropy=4; } });
+  const bn={}; o.traverse(n=>{ if(n.isBone) bn[n.name]=n; if(n.isMesh){ n.castShadow=true; n.frustumCulled=false; const mt=n.material; if(mt&&mt.map) mt.map.anisotropy=ANI(); } });
   if(cfg.auto){ cfg.head=cfg.head||Object.keys(bn).find(n=>/Head$/.test(n)); cfg.pelvis=cfg.pelvis||Object.keys(bn).find(n=>/Pelvis$/.test(n)); }   // Metin2 binekleri: Bip01 baş/leğen, eyer kemiği 'saddle'
   for(const need of [cfg.sock,cfg.head,cfg.pelvis]) if(!bn[need]) throw new Error('Binek iskeletinde kemik yok: '+need+' ('+kind+')');
   const mixer=new THREE.AnimationMixer(o), acts={};
@@ -4198,7 +4202,7 @@ function prepPlants(root){
   root.updateMatrixWorld(true);
   const T={}, matCache=new Map(), tex=new Set(); const q=new THREE.Quaternion(), v0=new THREE.Vector3(), sc=new THREE.Vector3(), M4=new THREE.Matrix4();
   const getMat=m=>{ if(matCache.has(m.name)) return matCache.get(m.name); const trunk=/trunk/.test(m.name);
-    if(m.map){ m.map.colorSpace=THREE.SRGBColorSpace; m.map.anisotropy=2; tex.add(m.map.uuid); } else console.warn('[Bitki] dokusu eksik materyal:',m.name);
+    if(m.map){ m.map.colorSpace=THREE.SRGBColorSpace; m.map.anisotropy=ANI(); tex.add(m.map.uuid); } else console.warn('[Bitki] dokusu eksik materyal:',m.name);
     const mat=new THREE.MeshLambertMaterial({map:m.map||null,color:0xffffff,alphaTest:trunk?0:.42,side:trunk?THREE.FrontSide:THREE.DoubleSide}); if(m.map){ mat.emissive=new THREE.Color(0xffffff); mat.emissiveMap=m.map; mat.emissiveIntensity=trunk?.12:.38; }   // yaprak/gövde gölgede çok kararmasın
     mat.name=m.name; matCache.set(m.name,mat); return mat; };
   root.traverse(o=>{ if(!o.isMesh) return;
@@ -5700,7 +5704,8 @@ addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 /* ---- grafik ayarı penceresi ---- */
 function gfxApply(){ const p=gfxP();
   if(sun) sun.castShadow=!p||!!p.sh;
-  PRMAX=p?Math.max(PRMIN,Math.min(PRBASE,p.pr)):PRBASE; if(PR>PRMAX){ PR=PRMAX; renderer.setPixelRatio(PR); resize(); } }
+  PRMAX=p?Math.max(PRMIN,Math.min(PRBASE,p.pr)):PRBASE; if(PR>PRMAX||(GFX==='high'&&PR<PRMAX)){ PR=PRMAX; renderer.setPixelRatio(PR); resize(); }
+  { const a=ANI(); scene.traverse(o=>{ if(!o.isMesh&&!o.isSprite) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])) for(const k of ['map','normalMap','emissiveMap']){ const t=m&&m[k]; if(t&&t.anisotropy!==a&&t.image){ t.anisotropy=a; t.needsUpdate=true; } } }); } }
 function gfxMark(){ document.querySelectorAll('#gfxOpts button').forEach(b=>b.classList.toggle('on',b.dataset.g===GFX)); }
 $('gfxBtn').addEventListener('click',e=>{ e.stopPropagation(); const w=$('gfxw'); if(w.classList.contains('hidden')){ closeWins(); gfxMark(); w.classList.remove('hidden'); } else w.classList.add('hidden'); });
 $('gfxBtn').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -5708,7 +5713,7 @@ $('gfxBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 { const mk=()=>{ $('sfxBtn').querySelector('b').textContent='Efekt sesleri: '+(M2S.on?'Açık':'Kapalı'); $('bgmBtn').querySelector('b').textContent='Müzik: '+(M2S.mus?'Açık':'Kapalı'); };
   $('sfxBtn').addEventListener('click',()=>{ M2S.on=!M2S.on; if(masterGain) masterGain.gain.value=M2S.on?.5:0; try{ localStorage.setItem('m2.sfx',M2S.on?'1':'0'); }catch(_){} mk(); });
   $('bgmBtn').addEventListener('click',()=>{ M2S.mus=!M2S.mus; try{ localStorage.setItem('m2.bgm',M2S.mus?'1':'0'); }catch(_){} bgmTick(); mk(); }); mk(); }
-$('gfxOpts').addEventListener('click',e=>{ const b=e.target.closest('button[data-g]'); if(!b) return; GFX=b.dataset.g; try{ localStorage.setItem('valkor_gfx',GFX); }catch(_){} gfxApply(); gfxMark(); say('Grafik: '+b.querySelector('b').textContent+(MAP.id!=='village'&&GFX!=='auto'?' — ağaç/kaya sayısı haritaya yeniden girince değişir.':'.'),'c-sys'); });
+$('gfxOpts').addEventListener('click',e=>{ const b=e.target.closest('button[data-g]'); if(!b) return; GFX=b.dataset.g; try{ localStorage.setItem('valkor_gfx',GFX); }catch(_){} gfxApply(); gfxMark(); say('Grafik: '+b.querySelector('b').textContent+(MAP.id!=='village'&&GFX!=='auto'?' — ağaç/kaya sayısı haritaya yeniden girince değişir.':'.')+(coarse&&(GFX==='high')!==AA_ON?(GFX==='high'?' Kenar yumuşatma oyunu yeniden açınca devreye girer.':' Kenar yumuşatma oyunu yeniden açınca kapanır.'):''),'c-sys'); });
 $('gfxw').addEventListener('pointerdown',e=>e.stopPropagation());
 { const pb=$('perfBtn'), mark=()=>{ pb.querySelector('b').textContent='Performans paneli: '+(PERF.on?'Açık':'Kapalı'); }; pb.addEventListener('click',()=>{ perfSet(!PERF.on); mark(); }); setTimeout(mark,0); }
 $('mountBtn').addEventListener('click',e=>{ e.stopPropagation(); if(started) toggleMount(); });
@@ -6476,7 +6481,7 @@ async function loadM2(id){
   const TS=512, NT=M.tex.length, arr=new Uint8Array(TS*TS*4*NT), cv=document.createElement('canvas'); cv.width=cv.height=TS; const cx=cv.getContext('2d',{willReadFrequently:true});
   const texB=await Promise.all(M.tex.map(t=>bmp(B+t.f)));
   texB.forEach((im,i)=>{ cx.clearRect(0,0,TS,TS); cx.drawImage(im,0,0,TS,TS); arr.set(cx.getImageData(0,0,TS,TS).data,i*TS*TS*4); im.close&&im.close(); });
-  const TA=new THREE.DataArrayTexture(arr,TS,TS,NT); TA.format=THREE.RGBAFormat; TA.wrapS=TA.wrapT=THREE.RepeatWrapping; TA.generateMipmaps=true; TA.minFilter=THREE.LinearMipmapLinearFilter; TA.magFilter=THREE.LinearFilter; TA.colorSpace=THREE.SRGBColorSpace; TA.anisotropy=4; TA.needsUpdate=true;
+  const TA=new THREE.DataArrayTexture(arr,TS,TS,NT); TA.format=THREE.RGBAFormat; TA.wrapS=TA.wrapT=THREE.RepeatWrapping; TA.generateMipmaps=true; TA.minFilter=THREE.LinearMipmapLinearFilter; TA.magFilter=THREE.LinearFilter; TA.colorSpace=THREE.SRGBColorSpace; TA.anisotropy=ANI(); TA.needsUpdate=true;
   const GW=M.w*256, GH=M.h*256, tile=new Uint8Array(GW*GH), shd=new Uint8Array(GW*GH).fill(255), attr=new Uint8Array(GW*GH), hgt=new Float32Array((M.w*128+1)*(M.h*128+1));
   const HW=M.w*128+1, shC=document.createElement('canvas'); shC.width=shC.height=256; const sx=shC.getContext('2d',{willReadFrequently:true});
   const shB=await Promise.all(M.areas.map(a=>bmp(B+'shadow/'+a.x+'_'+a.y+'.webp').catch(()=>null)));
@@ -6489,7 +6494,7 @@ async function loadM2(id){
   const tsc=new Float32Array(32); M.tex.forEach(t=>tsc[t.id]=t.u);
   // modeller: GLB → Lambert (Metin2 tek dokulu, ışık modeli diffuse), MASK saydamlık → alphaTest
   const names=[...new Set(M.objs.map(o=>o[0]))], models={}, GL=new GLTFLoader(), matC=new Map();
-  const conv=m=>{ if(matC.has(m)) return matC.get(m); if(m.map){ m.map.colorSpace=THREE.SRGBColorSpace; m.map.anisotropy=2; }
+  const conv=m=>{ if(matC.has(m)) return matC.get(m); if(m.map){ m.map.colorSpace=THREE.SRGBColorSpace; m.map.anisotropy=ANI(); }
     const q=new THREE.MeshLambertMaterial({map:m.map||null,color:m.map?0xffffff:(m.color||0xffffff),alphaTest:m.alphaTest>0?.5:0,transparent:false,side:THREE.DoubleSide}); q.name=m.name; matC.set(m,q); return q; };
   await Promise.all(names.map(async nm=>{ try{ const ab=await fetch(B+'models/'+nm+'.glb').then(ok).then(r=>r.arrayBuffer()); const g=await GL.parseAsync(ab,'');
     g.scene.updateMatrixWorld(true); const parts=[]; g.scene.traverse(o=>{ if(o.isMesh){ o.geometry.computeBoundingSphere(); parts.push({geo:o.geometry,mat:Array.isArray(o.material)?o.material.map(conv):conv(o.material),mw:o.matrixWorld.clone()}); } }); models[nm]=parts;
