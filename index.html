@@ -1034,7 +1034,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797033894;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797035980;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -5280,7 +5280,8 @@ const skEarned=()=>Math.max(0,S.lvl-SKUNLOCK+1), skSpent=()=>Object.keys(SKD).re
 let SK_REFUND=0;
 /* Metin2 sınıfları: dal seçilince bütün beceriler Grand Master 1 (G1) olur; G1→G10→Perfect yalnız Ruh Taşı ile (training_grandmaster_skill) */
 function skG1(){ if(!hasBr()||!S.br) return; S.sk=S.sk||{}; S.skm=S.skm||{}; S.skg=S.skg||{}; S.skp=S.skp||{};
-  for(const k of skSet()){ if(skP(k)||skG(k)>=1) continue; S.sk[k]=SKMAX; S.skm[k]=MMAX; S.skg[k]=1; } }
+  for(const k of skSet()){ if(skP(k)||skG(k)>=1) continue; S.sk[k]=SKMAX; S.skm[k]=MMAX; S.skg[k]=1; }
+  if(heroCls()==='war') for(const k of skSet()){ S.sk[k]=SKMAX; S.skm[k]=MMAX; S.skg[k]=GMAX; S.skp[k]=1; } }   // DENEME: savaşçı becerileri Perfect Master (Prometheus 2018 efekt paketi denemesi)
 function sanitizeSkills(src,d){ d=d||{}; const ci=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v||0)));
   if(typeof S.br!=='string'||(S.br&&!BRS()[S.br])) S.br='';
   const allow=new Set(skSet()), o={}, m={}, g={}, p={}; let lost=0;
