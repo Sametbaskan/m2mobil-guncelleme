@@ -1034,7 +1034,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797099971;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797100479;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2387,7 +2387,7 @@ function mobP(type,lvl){ const T=TYPES[type]; if(T&&T._p&&T._p.lv===lvl) return 
   else { const L=M2SD.lt[clamp(lvl|0,1,120)-1], hm=T?T.hp||1:1, am=T?T.atk||1:1, em=T?T.exp||1:1, boss=!!(T&&T.boss);
     p={rk:boss?4:0,lv:lvl|0,st:L[0],dx:L[1],ht:L[2],iq:L[3],dmin:Math.round(L[4]*am),dmax:Math.round(L[5]*am),hp:Math.round(L[6]*hm),gmin:L[7],gmax:L[8],exp:Math.round(L[9]*em),df:L[10],mul:1}; }
   p.att=p.lv*2+p.st*2; p.def=p.lv+p.ht+p.df; if(T&&!r) T._p=null; else if(T) T._p=p; return p; }
-const S = { rs1:0, rs2:0, mx1:0, dt9:0, bst:{}, ep:0, mlog:[], skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
+const S = { rs1:0, rs2:0, mx1:0, dt9:0, bst:{}, bosT:{}, ep:0, mlog:[], skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
 
 /* ============================== DERECE SİSTEMİ ==============================
    Puan yalnızca canavar öldürerek kazanılır (grantRank). PvP, ölüm, zaman ve bölge puanı değiştirmez.
@@ -2779,7 +2779,7 @@ function locSnapshot(){
   }catch(e){ return LOCSAVED; }
 }
 function pickStartLoc(){ const l=LOCSAVED; if(l&&l.map==='m2fdung') return {map:'m2flame',x:FDC.out.x,z:FDC.out.z,yaw:FDC.out.yaw};   /* flame_dungeon.quest login: zindan dışına */ if(locValid(l)) return l; if(l&&locValid(l.safe)&&!kingBlocked(l.safe.map)) return l.safe; const h=kingHome(), sp=MAPS[h].spawn; return {map:h,x:sp.x,z:sp.z,yaw:sp.yaw}; }   // yeni karakter krallığının 1. köyünde başlar   // kayıtlı konum → son güvenli konum → köy
-function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({rs1:S.rs1|0,rs2:S.rs2|0,mx1:S.mx1|0,bst:S.bst||{},ep:S.ep|0,mlog:S.mlog||[],dt9:S.dt9|0,t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
+function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({rs1:S.rs1|0,rs2:S.rs2|0,mx1:S.mx1|0,bst:S.bst||{},bosT:S.bosT||{},ep:S.ep|0,mlog:S.mlog||[],dt9:S.dt9|0,t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
 /* eski (Valkor) statüleri → Metin2: sınıf başlangıç değerleri, seviyeye göre statü puanı iadesi, seviye HP/SP ortalaması, tecrübe çubuğu oranı korunur (bir kez) */
 function m2StatMigrate(){ if(S.m2st===1) return; const B=baseStat(), L=clamp(S.lvl|0,1,MAXLV), old=Math.floor(70*Math.pow(L,1.9)), fr=clamp((S.exp||0)/old,0,.999);
   Object.assign(S,B); S.qd=Math.min(3,Math.floor(fr*4)); S.pts=(Math.min(L,91)-1)*3+(L<91?S.qd:0); S.rhp=(L-1)*40; S.rsp=(L-1)*20; S.exp=Math.floor(fr*expNeed(L)); S.m2st=1;
@@ -4545,6 +4545,7 @@ function bossSpecUpdate(m,dt){ const c=m.spec, sp=c.sp, b=m.b; c.t+=dt; m.yaw=c.
 function mobDmg(m){ const p=mobP(m.type,m.lvl); return m2Atk({lv:p.lv,att:p.att,dx:p.dx,wmin:p.dmin,wmax:p.dmax,mul:p.mul},pDX())*(m.curseT>0?(m.curseMul||.7):1); }
 function mobExp(m){ const p=mobP(m.type,m.lvl); return Math.min(Math.trunc(expNeed(S.lvl)/10),Math.trunc(p.exp*lvDelta(S.lvl,p.lv,false)/100)); }   // GiveExp: seviye farkı yüzdesi, tek seferde en çok bir sonraki seviyenin %10'u
 function killMob(m){
+  if(m.m2p&&BOSS_RT[MAP.id+':'+m.m2p.v]){ S.bosT=S.bosT||{}; S.bosT[MAP.id+':'+m.m2p.v]=Date.now()+BOSS_RT[MAP.id+':'+m.m2p.v]*1000; saveGame(); }   // patron yeniden doğma süresi (sunucu boss.txt)
   m.dead=true; m.state='dead'; m.st=0; m.respT=m.T.boss?60:isStoneM(m)?45:rr(14,22);
   const kr=CORE.killRewards(m.type,m.lvl,!!m.T.boss,m.T.exp,R,rr), xp=Math.floor(mobExp(m)*(m2Ap('EXP_DOUBLE_BONUS')&&ri(1,100)<=m2Ap('EXP_DOUBLE_BONUS')?2:1)*(uqOn(39002)||uqOn(70005)?1.5:1)*(100+m2At('MALL_EXPBONUS'))/100); gainExp(xp); kpAdd(m); bioDrop(m); { const rk=(mobP(m.type,m.lvl)||{}).rk|0; if((isStoneM(m)&&ri(1,4)===1)||(rk>=4&&ri(1,2)===1)) kr.drops.push({kind:'it',amount:{id:'kw_tuy',u:0,n:isStoneM(m)?1:ri(2,4)}}); }   // Kanat Tüyü
   { const p=mobP(m.type,m.lvl); kr.drops=kr.drops.filter(d=>d.kind!=='yang'); const pc=Math.trunc(M2GOLD[p.rk||0]*lvDelta(S.lvl,p.lv,p.rk>=4)/100);   // Reward: yang şansı = rütbe yüzdesi × seviye farkı, miktar YANG_MIN…MAX
@@ -6901,7 +6902,7 @@ function m2RegenTick(dt){ if(!M2REG) return; M2REG.t-=dt; if(M2REG.t>0) return; 
     if(p.st){ if(!FD||FD.cur!==p.st||p.done){ if(p.m&&!p.m.dead){ removeMob(p.m); } if(!p.m||p.m.gone) p.m=null; continue; } }   // Kor Alev Zindanı: yalnız etkin aşamanın noktaları
     const d=Math.hypot(p.x-px,p.z-pz); p.d=d; if(p.m&&!p.m.dead) p.m.group.visible=p.m.state==='chase'||p.m.state==='attack'||Math.hypot(p.m.group.position.x-px,p.m.group.position.z-pz)<vis;   // uzak canavar çizilmez (sis zaten örter)
     if(p.m){ if(d>(coarse?150:190)&&p.m.state!=='chase'&&p.m.state!=='attack'){ removeMob(p.m); p.m=null; } else live++; }
-    else if(d<(coarse?115:150)) cand.push(p); }
+    else if(d<(coarse?115:150)&&!(BOSS_RT[MAP.id+':'+p.v]&&bossLeft(MAP.id,p.v)>0)) cand.push(p); }
   cand.sort((a,b)=>a.d-b.d); { const must=cand.filter(p=>p.d<70&&M2MOB[p.v]&&M2MOB[p.v].st); M2REG.q=[...must,...cand.filter(p=>!must.includes(p)).slice(0,Math.max(0,cap-live-must.length))]; }   // yakındaki Metin taşı sınıra takılmaz (zindan görevleri taşa bağlı)
   if(!M2REG.warm){ M2REG.warm=1; while(M2REG.q.length) m2SpawnOne(); } }   // ilk tarama (harita girişi): hepsi hemen
 /* doğum kuyruğu: canavar kopyalamak (iskelet + malzeme + mixer) telefonda tanesi 5-20 ms; bir grup aynı karede doğunca takılıyordu. Kare başına ~2 ms bütçe (en az 1 canavar), en yakın önce; sayı ve mesafe aynı */
@@ -6963,7 +6964,10 @@ function initMapUI(){
 #tpWin .tpb.cur:hover{background:rgba(255,255,255,.09);border-color:transparent}
 #tpWin .tpX{align-self:center;padding:8px 10px;min-width:58px}
 #tpWin .tpH{grid-column:1/-1;width:100%;margin:8px 2px 3px;font-size:12px;letter-spacing:.06em;color:#7fe8f0;border-bottom:1px solid rgba(127,232,240,.25);padding-bottom:2px}
-#tpWin .tpb.tpHi span{color:#ff9a8a}`;
+#tpWin .tpb.tpHi span{color:#ff9a8a}
+#tpWin .tpSt{display:block;font-style:normal;font-size:11px;color:#7cf08a;margin-top:1px}
+#tpWin .tpb.tpWait{opacity:.55}
+#tpWin .tpb.tpWait .tpSt{color:#ffb070}`;
   document.head.appendChild(st);
   mapFadeEl=document.createElement('div'); mapFadeEl.id='mapFade'; mapFadeTxt=document.createElement('b'); mapFadeSub=document.createElement('span'); mapFadeEl.append(mapFadeTxt,mapFadeSub); document.body.appendChild(mapFadeEl);
   mapPromptEl=document.createElement('button'); mapPromptEl.id='mapPrompt'; document.body.appendChild(mapPromptEl);
@@ -6986,15 +6990,22 @@ function tpVillages(L){ for(const [f,col,k1,k2] of TP_VIL) for(const [i,id] of [
     b.innerHTML=`<img src="m2/ui/flag_${f}.webp" alt=""><span>${col} ${i}. Köy <em>(${MAPS[id].name.replace(' Köyü','')})</em></span>`;
     if(id!==MAP.id) b.addEventListener('click',()=>{ closeTP(); travelTo(id,{menu:true}); }); L.appendChild(b); } }
 /* ---- Patron Yüzüğü: haritaların regen.txt patron noktaları (sunucu regen; [harita, vnum, x, z] yerel metre) → seçilen patronun yanına ışınlanma ---- */
-const BOSS_TP=[['m2a1',393,-418,-564],['m2a1',394,-391,282],['m2a1',191,383,263],['m2a1',192,-152,252],['m2a1',193,-197,-318],['m2a1',194,-226,460],['m2a1',151,-94,44],['m2a1',152,-55,336],['m2a1',153,-49,248],['m2a1',154,148,-541],['m2a1',155,-331,-98],['m2b1',393,-185,-523],['m2b1',394,-211,495],['m2b1',191,399,451],['m2b1',192,-157,378],['m2b1',193,403,-163],['m2b1',194,-254,38],['m2b1',151,-84,353],['m2b1',152,-225,-124],['m2b1',153,-76,391],['m2b1',154,-243,-275],['m2b1',155,148,478],['m2c1',393,59,-525],['m2c1',191,-437,294],['m2c1',394,-138,471],['m2c1',192,-348,431],['m2c1',193,-180,-496],['m2c1',194,-410,-314],['m2c1',151,-322,249],['m2c1',152,228,127],['m2c1',153,-364,-257],['m2c1',154,207,371],['m2c1',155,211,240],['m2a3',591,-162,-360],['m2a3',434,-409,60],['m2a3',435,285,-305],['m2a3',436,329,-211],['m2a3',533,-283,49],['m2a3',534,-190,170],['m2b3',591,380,221],['m2b3',434,-161,-243],['m2b3',435,-213,33],['m2b3',436,-239,191],['m2b3',533,-213,33],['m2b3',534,-239,191],['m2c3',591,367,300],['m2c3',434,-338,-340],['m2c3',435,-345,-278],['m2c3',436,-344,-76],['m2c3',533,-293,144],['m2c3',534,-92,193],['m2a2',691,2,-11],['m2a2',533,-60,616],['m2a2',534,298,283],['m2desert',2191,101,-110],['m2snow',1901,-19,-139],['m2flame',2291,569,-608],['m2flame',2206,-624,10],['m2sd1',2091,1,3],['m2sd2',2093,-125,355],['m2trent2',2307,188,-452],['m2cd',3090,113,-154],['m2cd',3091,-334,-394],['m2cd',3290,338,-449],['m2cd',3291,71,-388],['m2cd',3590,618,557],['m2sk1',1192,636,436],['m2bs',3490,-146,96],['m2bs',3491,-238,127],['m2bs',3690,-96,-311],['m2bs',3691,-175,-409],['m2bs',3590,242,342],['m2bs',3591,275,-344],['m2mt',3595,-136,326],['m2mt',3596,-166,73],['m2mt',3790,-399,-659],['m2mt',3791,99,371],['m2mt',3190,21,33],['m2mt',3191,398,-680],['m2dw',3910,-298,-209],['m2dw',3906,-86,-231],['m2dw',3905,-710,-313],['m2dw',3911,3,-369],['m2dw',3912,-229,349],['m2dw',3913,127,333],['m2dw',3890,515,-155],['m2dw',3891,602,-286],['m2dw',3390,127,180],['m2dw',3391,-120,-161]];
+const BOSS_TP=[['m2a2',691,2,-11,7200],['m2desert',2191,101,-110,7200],['m2snow',1901,-19,-139,7200],['m2flame',2206,-624,10,3600],['m2flame',2291,569,-608,21700],['m2sd1',2091,1,3,15400],['m2trent2',2307,188,-452,9000],['m2sk1',1192,636,436,28800],['m2sd2',2093,-125,355,3600],['m2cd',3090,113,-154,3600],['m2cd',3290,338,-449,3600],['m2cd',3590,618,557,3600],['m2cd',3091,-334,-394,3600],['m2cd',3291,71,-388,3600],['m2bs',3490,-146,96,3600],['m2bs',3690,-96,-311,3600],['m2bs',3590,242,342,3600],['m2bs',3491,-238,127,3600],['m2bs',3691,-175,-409,3600],['m2bs',3591,275,-344,3600],['m2dw',3390,127,180,3600],['m2dw',3391,-120,-161,3600],['m2dw',3911,3,-369,3600],['m2dw',3912,-229,349,3600],['m2dw',3913,127,333,3600],['m2dw',3890,515,-155,3600],['m2dw',3891,602,-286,3600],['m2mt',3190,21,33,3600],['m2mt',3595,-136,326,3600],['m2mt',3790,-399,-659,3600],['m2mt',3191,398,-680,3600],['m2mt',3596,-166,73,3600],['m2mt',3791,99,371,3600]];   // [harita, vnum, x, z, yeniden doğma sn] — sunucu boss.txt/regen.txt (ör. Ork Reisi 7200s, Kırmızı Ejderha 21700s, Buz Cadısı 28800s); Sv.45 altı köy patronları yok
+const BOSS_RT={}; for(const b of BOSS_TP) BOSS_RT[b[0]+':'+b[1]]=b[4];
+const bossLeft=(mid,v)=>Math.max(0,((S.bosT||{})[mid+':'+v]||0)-Date.now());
+const fmtLeft=ms=>{ const t=Math.ceil(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sc=t%60; return h?`${h}sa ${m}dk`:m?`${m}dk ${sc}sn`:`${sc}sn`; };
 function openBossTP(){ if(!tpEl||TRAVEL.busy||S.dead) return; TPRING=true; const L=tpEl.querySelector('.tpL'); L.textContent=''; tpEl.querySelector('.tpT').textContent='Patron Yüzüğü'; tpEl.querySelector('.tpTabs').style.display='none';
   const by={}; for(const b of BOSS_TP){ const d=M2MOB[b[1]]; if(!d||!MAPS[b[0]]||kingBlocked(b[0])) continue; (by[b[0]]=by[b[0]]||[]).push(b); }
   const order=Object.keys(by).sort((a,c)=>Math.min(...by[a].map(b=>M2MOB[b[1]].lv))-Math.min(...by[c].map(b=>M2MOB[b[1]].lv)));
   for(const mid of order){ const h=document.createElement('div'); h.className='tpH'; h.textContent=MAPS[mid].name; L.appendChild(h);
     for(const b of by[mid].sort((x,y)=>M2MOB[x[1]].lv-M2MOB[y[1]].lv)){ const d=M2MOB[b[1]], hi=d.lv>S.lvl+15; const e=document.createElement('button'); e.type='button'; e.className='tpb'+(hi?' tpHi':'');
-      e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l3-5 4 4 4-4 3 5-2 9H7z"/><path d="M9 13h.01M15 13h.01"/></svg><span>'+d.n+' <em>(Sv. '+d.lv+')</em></span>';
-      e.addEventListener('click',()=>{ closeTP(); bossGo(b); }); L.appendChild(e); } }
-  tpEl.style.display='block'; if(mapPromptEl) mapPromptEl.style.display='none'; }
+      e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l3-5 4 4 4-4 3 5-2 9H7z"/><path d="M9 13h.01M15 13h.01"/></svg><span>'+d.n+' <em>(Sv. '+d.lv+')</em><i class="tpSt"></i></span>'; e.dataset.bk=b[0]+':'+b[1];
+      e.addEventListener('click',()=>{ if(bossLeft(b[0],b[1])>0){ say(`${d.n} yeniden doğmadı: ${fmtLeft(bossLeft(b[0],b[1]))} kaldı.`,'c-bad'); return; } closeTP(); bossGo(b); }); L.appendChild(e); } }
+  tpEl.style.display='block'; if(mapPromptEl) mapPromptEl.style.display='none'; bossTpRefresh(); }
+/* durum: canlı / doğmasına kalan süre (sunucu süresiyle birebir, gerçek saat; öldürünce başlar) */
+function bossTpRefresh(){ if(!tpEl||tpEl.style.display!=='block'||tpEl.querySelector('.tpT').textContent!=='Patron Yüzüğü') return;
+  for(const e of tpEl.querySelectorAll('[data-bk]')){ const [mid,v]=e.dataset.bk.split(':'), l=bossLeft(mid,+v), st=e.querySelector('.tpSt'); e.classList.toggle('tpWait',l>0); st.textContent=l>0?'Doğmasına '+fmtLeft(l):'Canlı'; }
+  setTimeout(bossTpRefresh,1000); }
 async function bossGo(b){ if(TRAVEL.busy||S.dead) return; const [mid,v,x,z]=b, a=Math.random()*6.2832, at={x:x+Math.sin(a)*7,z:z+Math.cos(a)*7,yaw:a+Math.PI};   // patronun ~7 m yanı, ona dönük
   say(`Patron Yüzüğü: ${M2MOB[v].n} (${MAPS[mid].name}). Patron yeniden doğma süresindeyse orada olmayabilir.`,'c-sys');
   if(mid!==MAP.id){ travelTo(mid,{menu:true,at}); return; }
