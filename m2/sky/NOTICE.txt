@@ -1,0 +1,2 @@
+KhafKef gökyüzü paketi (MedetSeval_khafkef skybox + .msenv), kullanıcının verdiği gökyüzü.zip; kaynak/lisans DOĞRULANMADI.
+Yüzler: px=Right nx=Left py=Top ny=Bottom pz=Front nz=Back (dds → webp q86).
