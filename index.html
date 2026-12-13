@@ -1045,7 +1045,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797128417;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797195153;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -1657,7 +1657,7 @@ function updateM2FX(dt,man){ if(!M2FX.live.length||(window.__m2fxManual&&!man)) 
       if(on){ const cyc=Math.max(.01,em.cyc); if(em.loop){ const k=Math.floor(tau/cyc); if((em.lc>0&&k>=em.lc)||I.t>I.max) on=false; ct=tau-k*cyc; } else if(tau>cyc) on=false; }
       if(on&&!I.stop){ alive=true; S0.acc+=m2c(c.cnt,ct,0)*dt; let em1=Math.floor(S0.acc); S0.acc-=em1;
         while(em1-->0&&S0.parts.length<S0.N&&total<M2FX_CAP){ const life=m2c(c.life,ct,.5); if(life<=0) continue; const pos=m2Spawn(S0,em,ct,new THREE.Vector3());
-          const ep=p.pos.length?[m2c(p.pos.map(r=>[r[0],r[1]]),tau,0),m2c(p.pos.map(r=>[r[0],r[2]]),tau,0),m2c(p.pos.map(r=>[r[0],r[3]]),tau,0)]:[0,0,0]; pos.x+=ep[0]; pos.y+=ep[1]; pos.z+=ep[2];
+          const ep=p.pos.length?[m2c(p.pos.map(r=>[r[0],r[1]]),ct,0),m2c(p.pos.map(r=>[r[0],r[2]]),ct,0),m2c(p.pos.map(r=>[r[0],r[3]]),ct,0)]:[0,0,0];   // döngülü öğede konum yolu her turda baştan (CParticleSystemInstance yerel zamanı) pos.x+=ep[0]; pos.y+=ep[1]; pos.z+=ep[2];
           /* hız birebir CParticleSystemInstance::CreateParticles: (dış/iç tür ±100) + yön eğrisi + EmittingDirection·1000 rastgelesi, hepsi × hız (normalleştirilmez) */
           const ox=pos.x-ep[0], oy=pos.y-ep[1], oz=pos.z-ep[2], oL=Math.hypot(ox,oy,oz); let dx=0,dy=0,dz=0;
           if(em.adv===2){ if(oL>1e-4){ dx=-ox/oL*100; dy=-oy/oL*100; dz=-oz/oL*100; } }
@@ -3420,7 +3420,7 @@ function groundFix(){ if(!GOFF||!HOLDER) return;
   let st=0,tot=0,stv=0; for(const k in actions){ const a=actions[k]; if(!a||!a.isRunning()) continue; const e=a.getEffectiveWeight(); tot+=e; if(k==='death'||k==='jog'){ st+=e; stv+=e*GOFF[k]; } }
   const wd=tot>.001?st/tot:0; let dyn=HBASE;
   if(wd<.999){ let mb=1e9; for(const n of ['LeftFoot','RightFoot','LeftToeBase','RightToeBase']){ const b=bones[n]; if(!b) continue; b.getWorldPosition(_gfv); mb=Math.min(mb,_gfv.y); }
-    if(mb<1e8){ const rel=mb-playerGroup.position.y-HOLDER.position.y; dyn=FOOTD-rel; } }
+    if(mb<1e8){ const rel=mb-playerGroup.position.y-HOLDER.position.y; dyn=FOOTD-rel; if(GOFF&&GOFF.idle!=null) dyn=Math.max(dyn,GOFF.idle-.12); } }   // ayaklar havaya kalkınca (takla/zıplama) gövde yere çekilmez
   HBASE=wd>.001?dyn*(1-wd)+(stv/st)*wd:dyn; HOLDER.position.y=HBASE; }
 let MSCALE=SCALE; const OLD_HIPS=104.27; const SWROT=[0,0,0], SWPOS=[0,0,0], SWDIR=[0,.55,.83];
 function setupPlayer(fbxA, cj){ M2ARM.key=null; M2ARM.mesh=[];   // yeni gövde: Metin2 zırhı yeniden kurulur
@@ -6636,6 +6636,13 @@ async function loadM2(id){
   console.info('[M2] '+M.map+' verisi: '+M.areas.length+' alan, '+names.length+' model, '+M.objs.length+' nesne, '+M.trees.length+' ağaç noktası ('+Math.round(performance.now()-t0)+' ms)');
   return D;
 }
+let BRG=null;
+/* köprü üstü: (x,z) noktasında, karakterin şu anki yüksekliğinin en fazla 0.7 m üstündeki en yüksek köprü yüzeyi (yoksa -Infinity) */
+function bridgeY(x,z,y0){ if(!BRG) return -Infinity; const L=BRG.G.get(Math.floor(x/4)+','+Math.floor(z/4)); if(!L) return -Infinity; let best=-Infinity;
+  for(const ti of L){ const t=BRG.T[ti], ax=t[0],az=t[2], v0x=t[3]-ax,v0z=t[5]-az, v1x=t[6]-ax,v1z=t[8]-az, v2x=x-ax,v2z=z-az, d=v0x*v1z-v1x*v0z; if(Math.abs(d)<1e-9) continue;
+    const u=(v2x*v1z-v1x*v2z)/d, v=(v0x*v2z-v2x*v0z)/d; if(u<-.001||v<-.001||u+v>1.002) continue; const h=t[1]+u*(t[4]-t[1])+v*(t[7]-t[1]); if(h<=y0+.7&&h>best) best=h; }
+  return best; }
+function groundY(x,z,y0){ const t=hAt(x,z); if(!BRG||y0==null) return t; const b=bridgeY(x,z,y0); return b>t?b:t; }
 function hM2(x,z){ const D=M2CUR; if(!D) return 0; const gx=(x+D.c.ox)/2, gz=(z+D.c.oz)/2, mx=D.HW-1, mz=D.hgt.length/D.HW-1;
   const X=Math.min(Math.max(gx,0),mx-1e-4), Z=Math.min(Math.max(gz,0),mz-1e-4), i=X|0, j=Z|0, fx=X-i, fz=Z-j, H=D.hgt, W=D.HW;
   return (H[j*W+i]*(1-fx)+H[j*W+i+1]*fx)*(1-fz)+(H[(j+1)*W+i]*(1-fx)+H[(j+1)*W+i+1]*fx)*fz; }
@@ -6687,6 +6694,14 @@ function buildM2Map(id){
     _e.set(0,THREE.MathUtils.degToRad(rz),0); _m.compose(_v.set(wx,y,wz),_q.setFromEuler(_e),_s); if(!bk.has(key)) bk.set(key,{nm,l:[]}); bk.get(key).l.push(_m.clone()); nObj++; }
   for(const {nm,l} of bk.values()) for(const pt of D.models[nm]){ const im=new THREE.InstancedMesh(pt.geo,pt.mat,l.length); l.forEach((mw,i)=>{ _m.multiplyMatrices(mw,pt.mw); im.setMatrixAt(i,_m); });
     im.instanceMatrix.needsUpdate=true; im.computeBoundingSphere(); im.castShadow=false; im.receiveShadow=true; im.matrixAutoUpdate=false; scene.add(im); M2OBJ.push({im,c:im.boundingSphere.center.clone(),r:im.boundingSphere.radius}); }
+  // köprüler: üstü yürünebilir yüzey (Metin2 nesne yüksekliği) — yukarı bakan üçgenler 4 m'lik ızgarada
+  BRG=null; { const T=[], G=new Map(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), mm=new THREE.Matrix4();
+    for(const [k,{nm,l}] of bk) if(/bridge/i.test(nm)) for(const mw of l) for(const pt of D.models[nm]){ mm.multiplyMatrices(mw,pt.mw); const P0=pt.geo.attributes.position, I=pt.geo.index, n=I?I.count:P0.count;
+      for(let q=0;q<n;q+=3){ const i0=I?I.getX(q):q, i1=I?I.getX(q+1):q+1, i2=I?I.getX(q+2):q+2; A.fromBufferAttribute(P0,i0).applyMatrix4(mm); B.fromBufferAttribute(P0,i1).applyMatrix4(mm); C.fromBufferAttribute(P0,i2).applyMatrix4(mm);
+        const ux=B.x-A.x,uy=B.y-A.y,uz=B.z-A.z,vx=C.x-A.x,vy=C.y-A.y,vz=C.z-A.z, nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, nl=Math.hypot(nx,ny,nz)||1; if(Math.abs(ny)/nl<.55) continue;
+        const ti=T.length; T.push([A.x,A.y,A.z,B.x,B.y,B.z,C.x,C.y,C.z]);
+        for(let cx=Math.floor(Math.min(A.x,B.x,C.x)/4);cx<=Math.floor(Math.max(A.x,B.x,C.x)/4);cx++) for(let cz=Math.floor(Math.min(A.z,B.z,C.z)/4);cz<=Math.floor(Math.max(A.z,B.z,C.z)/4);cz++){ const kk=cx+','+cz; if(!G.has(kk)) G.set(kk,[]); G.get(kk).push(ti); } } }
+    if(T.length){ BRG={T,G}; console.info('[Harita] köprü yüzeyi: '+T.length+' üçgen'); } }
   // ağaçlar: Metin2 SpeedTree (.spt) okunamıyor → aynı noktalara bitki paketindeki ağaçlar
   PLANT_SETS=[]; MAPS[id].sets=PLANT_SETS; PFIX=true; let nTree=0;
   if(PLANTS&&!c.noTrees){ const T=[]; for(const sp of [1,2,3]) for(const v of (coarse?[1,2,3]:[1,2,3,4])) if(PLANTS.T[`Tree-0${sp}-${v}`]) T.push(`Tree-0${sp}-${v}`);
@@ -7468,7 +7483,7 @@ function updatePlayer(dt){
   else if(P.spin){ P.spin.t+=dt; const k=clamp(P.spin.t/P.spin.dur,0,1); P.yaw=P.spin.base+k*Math.PI*2; if(P.spin.t>=P.spin.dur){ P.spin=null; } }
   if(P.flinch>0) P.flinch-=dt;
   // çarpışma + yükseklik
-  collide(P.pos,P.mounted?.7:.4); P.pos.y=hAt(P.pos.x,P.pos.z);
+  collide(P.pos,P.mounted?.7:.4); P.pos.y=groundY(P.pos.x,P.pos.z,P.pos.y);
   playerGroup.rotation.y=P.yaw;
   // ölü: yatır
   const tilt = (dead&&!actions.death)?Math.min(1,(P.deadT=(P.deadT||0)+dt)/.6):(P.deadT=0);
