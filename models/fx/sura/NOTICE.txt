@@ -1,3 +1,4 @@
 Metin2 sura beceri efektleri: d1str4ught/m2dev-client PC/ymir work/pc/*/effect, fxconv.py. Lisans DOĞRULANMADI.
 
 2026-12-13: efektler "Skills 2018 - Prometheus" paketinin pc/sura/effect dosyalarıyla değiştirildi (kullanıcının verdiği rar); Karanlık Küre M/G/P, Ateş Hayaleti uçan ruh ve sura etki döngüleri (M/G/P) eklendi. Eksik item_buff1.dds yerine paketteki main-ring1_1.dds parlaklığından yapılan yumuşak maske, muyeong_dds.mde yerine muyeong_tga.mde kullanıldı. Kaynak/lisans DOĞRULANMADI.
+tusok_4_throw.mse eklendi (paketteki P mermisi tusok_4_making gösteriyordu); monround_1.dds pakette yok.
