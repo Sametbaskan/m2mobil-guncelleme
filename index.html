@@ -1045,7 +1045,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797203944;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797204940;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3536,7 +3536,10 @@ function attFor(L){ const A=SW_ATT[L.kind]; if(!A) return null; const H=A.byHero
   const k=_av().fromArray(o.k); k.addScaledVector(b,-k.dot(b)).normalize(); if(o.roll) k.applyAxisAngle(b,o.roll*Math.PI/180);
   const z=_av().crossVectors(k,b).normalize(), M=new THREE.Matrix4().makeBasis(k,b,z), q=new THREE.Quaternion().setFromRotationMatrix(M);
   return {q:q.toArray(),pos:o.pos.slice()}; }
-function placeSword(){ if(!sword) return; if(sword.userData.m2){ for(const w of [sword,sword2]) if(w){ w.quaternion.copy(M2W_Q); w.position.set(0,0,0); } return; } const a=sword.userData.att; sword.quaternion.fromArray(a?a.q:SWCFG.q).normalize(); sword.position.fromArray(a?a.pos:SWCFG.pos);
+const _NINR=new THREE.Quaternion(0,0,1,0);
+function placeSword(){ if(!sword) return; if(sword.userData.m2){ for(const w of [sword,sword2]) if(w){ w.quaternion.copy(M2W_Q); w.position.set(0,0,0); }
+    if(sword2&&HERO_PICK==='nin'&&sword.parent&&sword.parent===bones.equip_right) sword.quaternion.premultiply(_NINR);   // erkek ninja modelinde equip_right kemiği Z'de 180° ters (kadın modelde ve sol elde düz) → iki hançer aynı yöne
+    return; } const a=sword.userData.att; sword.quaternion.fromArray(a?a.q:SWCFG.q).normalize(); sword.position.fromArray(a?a.pos:SWCFG.pos);
   if(sword2){ const b=sword2.userData.att; if(b){ sword2.quaternion.fromArray(b.q).normalize(); sword2.position.fromArray(b.pos); } } }
 /* koşu tutuşu (kök neden ve düzeltme) — iskelet ölçümü, karakter uzayında (dışa, yukarı, ileri):
    bekleme pozunda yumruk ekseni ≈ (0.02, 0.62, 0.77) → namlu ileri-yukarı, doğru;
