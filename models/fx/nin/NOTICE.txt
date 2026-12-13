@@ -1,1 +1,3 @@
 Ninja beceri efektleri (fx.json + tex/*.webp, 2026-11-23): Metin2 istemci varlıklarından (d1str4ught/m2dev-client, pc/assassin/effect .mse/.mde/.dds/.msf) fxconv.py ile dönüştürüldü. Lisans DOĞRULANMADI.
+
+2026-12-14: efektler "Skills 2018 - Prometheus" paketinin pc/assassin/effect dosyalarıyla değiştirildi (kullanıcının verdiği rar); Hafif Adım M/G/P döngüleri eklendi. Pakette olmayan silentblack.dds ve stone.dds atlandı. Kaynak/lisans DOĞRULANMADI.
