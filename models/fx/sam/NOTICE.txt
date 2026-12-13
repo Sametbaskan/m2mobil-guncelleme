@@ -1,1 +1,3 @@
 Metin2 sam beceri efektleri: d1str4ught/m2dev-client PC/ymir work/pc/*/effect, fxconv.py. Lisans DOĞRULANMADI.
+
+2026-12-14: efektler "Skills 2018 - Prometheus" paketinin pc/shaman/effect dosyalarıyla değiştirildi (kullanıcının verdiği rar); Kutsama/Yansıtma/Ejderha Yardımı/Yüksek Saldırı P etki döngüleri eklendi. Pakette olmayan buff_item1.mde ve crystal.mde ağları atlandı. Kaynak/lisans DOĞRULANMADI.
