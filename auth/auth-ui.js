@@ -173,7 +173,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
     const ch = curCh(), cls = CLASSES[0], inf = ch ? info(ch, state.user.uid) : null, K = ch ? KINGS[ch.king | 0] : null;
     preview(true, cls.ready, ch, state.user.uid);
     const h = HM(), mid = c => c ? (h ? (h.of(c.id) || h.cur()) : 'sav') : null;
-    { const st = window.__charStage; if (st) st.ring([0, 1, 2, 3].map(i => mid(state.chars[i])), state.ci); }
+    { const st = window.__charStage; if (st) st.ring([0, 1, 2, 3].map(i => mid(state.chars[i])), state.ci, { solo: true, eq: [0, 1, 2, 3].map(i => state.chars[i] ? (info(state.chars[i], state.user.uid) || {}).eq || null : null) }); }
     S$('c_np').innerHTML = ch ? NAMEP(Math.max(0, clsOf(mid(ch)))) : '';
     S$('c_flag').innerHTML = ch ? FLAG(ch.king | 0) : ''; S$('c_king').textContent = ch ? K[0] : '—'; S$('c_king').style.color = ch ? K[1] : ''; S$('c_cls').textContent = ch ? CLS4[Math.max(0, clsOf(mid(ch)))].n : '—'; S$('c_guild').textContent = ch ? (inf.guild || 'Lonca yok') : '—';
     S$('c_name').textContent = ch ? ch.name : '—'; S$('c_lvl').textContent = inf ? inf.lvl : '—'; S$('c_pt').textContent = inf ? inf.min : '—';
