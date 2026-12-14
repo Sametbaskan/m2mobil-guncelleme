@@ -705,25 +705,20 @@ body.cvon #hud>*:not(#mw){visibility:hidden!important}
 #mkw .mkc .tl{position:absolute;right:8px;top:4px;font-size:10px;color:#e8d8b8}
 #mkw .mkn{padding:14px;font-size:12px;color:#c9c0ac;background:rgba(0,0,0,.3);border:1px solid #3a2e24}
 #mkw .mkl{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-bottom:1px solid #2a221c;font-size:11.5px}#mkw .mkl b{color:#f0a03c;font-weight:400}#mkw .mkl i{font-style:normal;color:#9a8d77}
-#dsw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;display:flex;flex-direction:column;z-index:30}
-#dsw .avtabs{display:flex;gap:6px;margin-bottom:6px}#dsw .avtabs .btn{flex:1}
-#dsBody{overflow-y:auto;-webkit-overflow-scrolling:touch;font:12px var(--body);color:#e8e0cc;padding-right:2px}
-#dsw .dsslots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
-#dsw .dss{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;background:rgba(0,0,0,.35);border:1px solid rgba(255,214,150,.2);border-radius:6px;color:#c9c0ac;cursor:pointer}
-#dsw .dss.has{border-color:rgba(255,206,120,.55)}#dsw .dss small{font:10px var(--body)}
-#dsw .dsi{position:relative;display:inline-block;width:34px;height:34px;flex:none}#dsw .dsi img{width:100%;height:100%;image-rendering:auto}#dsw .dsi.off img{opacity:.25;filter:grayscale(1)}
-#dsw .dsi b{position:absolute;right:-2px;bottom:-3px;font:700 10px var(--body);text-shadow:0 1px 2px #000}
-#dsw .dstot{background:rgba(0,0,0,.3);border-radius:6px;padding:6px 8px;margin-bottom:6px;column-count:2;column-gap:12px}#dsw .dstot>b{display:block;color:#ffd88a;column-span:all;margin-bottom:2px}
-#dsw .dsh{font:700 12px var(--body);color:#ffd88a;margin:6px 0 4px}#dsw .dsdim{color:#a99f8a;font-size:11px;margin:2px 0 6px}
-#dsw .dslist{display:flex;flex-direction:column;gap:5px}
-#dsw .dsc{display:flex;align-items:center;gap:8px;padding:5px 7px;background:rgba(0,0,0,.32);border:1px solid rgba(255,214,150,.14);border-radius:6px}
-#dsw .dsn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#dsw .dsn small{font-size:10.5px;color:#c9c0ac}#dsw .dsn em{font-style:normal;color:#9f9}#dsw .dsn em.no{color:#f88}
-#dsw .dsb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}#dsw .dsb .btn{padding:3px 9px}#dsw .btn:disabled{opacity:.45}
-#dsw .dsbn{display:flex;align-items:center;gap:3px}#dsw .dsbn img{width:16px;height:16px}
-#dsw .dsy{text-align:right;color:#c9c0ac;margin-bottom:4px}#dsw .dsy b{color:#ffd88a}
-#dsw .dsbeans{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}#dsw .dsbean{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;background:rgba(0,0,0,.3);border-radius:6px;text-align:center;font-size:10.5px}
-#dsw .dsbean img{width:28px;height:28px}#dsw .dsbean b{display:block;color:#ffd88a;font-size:10px}#dsw .dsbean .btn{padding:2px 6px;font-size:10px}
-#dsw .dsmsg{text-align:center;padding:24px 8px;color:#ffd88a}#dsw .dsmsg small{display:block;color:#c9c0ac;margin-top:6px}
+#dsw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;font-family:Tahoma,Verdana,sans-serif;--k:1}
+#dsw .dsz{position:absolute;left:0;top:0;width:582px;height:525px;transform:scale(var(--k));transform-origin:0 0}
+#dsw .dsb0,#dsw .dsb1{position:absolute}#dsw .dsbg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#dsw .dsq{position:absolute;padding:0;margin:0;border:0;background:none;cursor:pointer;display:block}#dsw .dsq img{width:32px;height:32px;display:block}
+#dsw .dsq i{position:absolute;right:1px;bottom:0;font:700 9px Tahoma,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}#dsw .dsq.dsu img{opacity:.3}
+#dsw .dsdk,#dsw .dsgb,#dsw .dsbt{position:absolute;border:0;padding:0;margin:0;background:center/100% 100% no-repeat;cursor:pointer}#dsw .dsgb:disabled{cursor:default}
+#dsw .dsh{position:absolute;border:0;padding:0;margin:0;background:none;cursor:pointer}
+#dsw .dsbt{color:#e8fbff;font:700 10px Tahoma,sans-serif;text-shadow:0 1px 2px #000}#dsw .dsbt.on{color:#7fe6f5}
+#dsw .dsttl{position:absolute;left:0;right:0;top:12px;text-align:center;font:700 12px Tahoma,sans-serif;color:#e8fbff;text-shadow:0 1px 2px #000;pointer-events:none}
+#dsw .dsx{position:absolute;right:13px;top:10px;width:16px;height:16px;border:0;padding:0;background:url(m2/rg/gui/titlebar/close_button_01.webp) center/100% 100% no-repeat;cursor:pointer}
+#dsw .dsgn{position:absolute;font:700 10px Tahoma,sans-serif;color:#cfe9f1;text-shadow:0 1px 2px #000;pointer-events:none;text-align:center}
+#dsw .dsfee{position:absolute;font:10px Tahoma,sans-serif;color:#e8fbff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dsw .dstip{position:absolute;width:160px;padding:6px 8px;background:rgba(3,9,14,.95);border:1px solid #2fb6c8;font:10px/1.4 Tahoma,sans-serif;color:#e8fbff;z-index:5;box-sizing:border-box}
+#dsw .dstip b{display:block;font-size:11px;margin-bottom:2px}#dsw .dstb{display:flex;gap:5px;margin-top:6px}#dsw .dstb .btn{flex:1;padding:2px 4px;font:700 10px Tahoma,sans-serif}
 #avw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;display:flex;flex-direction:column;z-index:30}
 #avw .avtop{display:flex;flex-direction:column;gap:1px;font:700 13px var(--body);color:#fff;margin-bottom:6px}#avw .avtop b{color:#ffd88a}#avw .avtop small{font:400 10px var(--body);color:#c9c0ac}
 #avw .avtabs{display:flex;gap:6px;margin-bottom:6px}#avw .avtabs .btn{flex:1}
@@ -979,7 +974,7 @@ body.qsedit #slots .slot{outline-offset:0}
   </div>
   <div id="biow" class="win panel hidden"><h2>Biyolog Chaegirab <span class="x" data-close="biow"><img data-ui="close" alt=""></span></h2><div id="bioBody"></div></div>
   <div id="bsw" class="win panel hidden"><h2>Biyolog Malzemeleri <span class="x" data-close="bsw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="bsKp">0</b><small>Biyolog görevlerinin eşyaları, ruh taşları ve özüt</small></div><div class="avlist" id="bsList"></div></div>
-  <div id="dsw" class="win panel hidden"><h2>Simya <span class="x" data-close="dsw"><img data-ui="close" alt=""></span></h2><div class="avtabs"><button class="btn on" data-dst="e">Ejderha Taşları</button><button class="btn" data-dst="r">Arıtma</button><button class="btn" data-dst="t">Takas</button></div><div id="dsBody"></div></div>
+  <div id="dsw" class="hidden"></div>
   <div id="avw" class="win panel hidden"><h2>Avcı <span class="x" data-close="avw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="avKp">0</b><small>Seviyene yakın canavarlar (en çok 15 seviye altı) puan verir: normal 1 · güçlü 2–3 · Metin taşı 10 · patron 50</small></div><div class="avtabs"><button class="btn on" data-avt="r">Binekler</button><button class="btn" data-avt="p">Evcil Hayvanlar</button><button class="btn" data-avt="c">Kostüm</button></div><div class="avlist" id="avList"></div></div>
   <div id="mkw" class="hidden"><div class="mkt"><div class="mkbal"><img src="m2/ui/mall.webp" alt=""><div><span>EP:</span><b id="mkEp">0</b></div></div>
     <div class="mknav"><button data-mv="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></button><button data-mv="ep" class="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8h6M9 12h5M9 16h6M9 8v8" stroke="#1b1208" stroke-width="1.8" fill="none"/></svg><span>Ep Satın Al</span></button><button data-mv="log"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#1b1208" stroke-width="1.8" fill="none"/></svg><span>Satın Almalar</span></button><button data-mv="pop"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10z"/></svg><span>Popüler</span></button><button data-mv="off"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.8" fill="#1b1208"/></svg><span>Teklifler</span></button></div>
@@ -1066,7 +1061,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797214205;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797214685;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2421,7 +2416,7 @@ function mobP(type,lvl){ const T=TYPES[type]; if(T&&T._p&&T._p.lv===lvl) return 
   else { const L=M2SD.lt[clamp(lvl|0,1,120)-1], hm=T?T.hp||1:1, am=T?T.atk||1:1, em=T?T.exp||1:1, boss=!!(T&&T.boss);
     p={rk:boss?4:0,lv:lvl|0,st:L[0],dx:L[1],ht:L[2],iq:L[3],dmin:Math.round(L[4]*am),dmax:Math.round(L[5]*am),hp:Math.round(L[6]*hm),gmin:L[7],gmax:L[8],exp:Math.round(L[9]*em),df:L[10],mul:1}; }
   p.att=p.lv*2+p.st*2; p.def=p.lv+p.ht+p.df; if(T&&!r) T._p=null; else if(T) T._p=p; return p; }
-const S = { rs1:0, rs2:0, mx1:0, dt9:0, bst:{}, bosT:{}, ep:0, mlog:[], skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], ds:[], st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
+const S = { rs1:0, rs2:0, mx1:0, dt9:0, bst:{}, bosT:{}, ep:0, mlog:[], skv:0, name:'Yiğit', king:0, rp:0, guild:'', pt:0, lvl:1, exp:0, yang:0, pts:0, qd:0, rst:0, inv:null, eq:null, depo:[], depoPw:'000000', mnt:'', pet:'', kp:0, hz:0, bio:{s:0,n:0,t:0,ph:0,dr:0}, bioR:[], ds:[], dsi:{}, dsd:0, dsOn:false, st:5, vit:5, int:4, dex:4, weap:0, wr:{a:0,m:0}, red:5, blue:5, hp:1, sp:1, buff:0, buffAtk:1.3, buffRed:.75, haste:0, hasteMul:1.3, sk:{cut:0,spin:0,fire:0,body:0,heal:0,dash:0,curse:0,ice:0}, skm:{}, skg:{}, skp:{}, br:'', auraT:0, auraAtk:1, mswT:0, mswAtk:1, mswLeech:0, fsT:0, fsRed:1, fsBurn:0, rageT:0, rageAs:1, rageSpd:1, pGlow:0, shield:0, shieldT:0, regenT:0, regenAmt:0, dead:false, combat:0 };
 
 /* ============================== DERECE SİSTEMİ ==============================
    Puan yalnızca canavar öldürerek kazanılır (grantRank). PvP, ölüm, zaman ve bölge puanı değiştirmez.
@@ -2813,7 +2808,7 @@ function locSnapshot(){
   }catch(e){ return LOCSAVED; }
 }
 function pickStartLoc(){ const l=LOCSAVED; if(l&&l.map==='m2fdung') return {map:'m2flame',x:FDC.out.x,z:FDC.out.z,yaw:FDC.out.yaw};   /* flame_dungeon.quest login: zindan dışına */ if(locValid(l)) return l; if(l&&locValid(l.safe)&&!kingBlocked(l.safe.map)) return l.safe; const h=kingHome(), sp=MAPS[h].spawn; return {map:h,x:sp.x,z:sp.z,yaw:sp.yaw}; }   // yeni karakter krallığının 1. köyünde başlar   // kayıtlı konum → son güvenli konum → köy
-function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({rs1:S.rs1|0,rs2:S.rs2|0,mx1:S.mx1|0,bst:S.bst||{},bosT:S.bosT||{},ep:S.ep|0,mlog:S.mlog||[],dt9:S.dt9|0,t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,ds:S.ds||[],mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
+function saveGame(){ CLOUD.dirty=true; safe(()=>localStorage.setItem(SAVEKEY,JSON.stringify({rs1:S.rs1|0,rs2:S.rs2|0,mx1:S.mx1|0,bst:S.bst||{},bosT:S.bosT||{},ep:S.ep|0,mlog:S.mlog||[],dt9:S.dt9|0,t:Date.now(),loc:locSnapshot(),name:S.name,king:S.king,pt:Math.floor(S.pt),lvl:S.lvl,exp:S.exp,yang:S.yang,pts:S.pts,qd:S.qd,rst:S.rst,inv:S.inv,eq:S.eq,ds:S.ds||[],dsi:S.dsi||{},dsd:S.dsd|0,dsOn:!!S.dsOn,mnt:S.mnt,pet:S.pet,kp:S.kp|0,hz:S.hz|0,bio:S.bio,bioR:S.bioR,depo:S.depo,depoPw:S.depoPw,st:S.st,vit:S.vit,int:S.int,dex:S.dex,rhp:S.rhp|0,rsp:S.rsp|0,m2st:S.m2st|0,weap:S.weap,wr:S.wr,red:S.red,blue:S.blue,sk:S.sk,skm:S.skm,skg:S.skg,skp:S.skp,skx:S.skx||{},skrc:S.skrc||{},skrt:S.skrt||{},gmrc:S.gmrc||{},gmrt:S.gmrt||0,uq:S.uq||{},m2sk:S.m2sk|0,skv:S.skv,br:S.br,rp:S.rp,rk:rankSum(S.rp),guild:S.guild}))); }
 /* eski (Valkor) statüleri → Metin2: sınıf başlangıç değerleri, seviyeye göre statü puanı iadesi, seviye HP/SP ortalaması, tecrübe çubuğu oranı korunur (bir kez) */
 function m2StatMigrate(){ if(S.m2st===1) return; const B=baseStat(), L=clamp(S.lvl|0,1,MAXLV), old=Math.floor(70*Math.pow(L,1.9)), fr=clamp((S.exp||0)/old,0,.999);
   Object.assign(S,B); S.qd=Math.min(3,Math.floor(fr*4)); S.pts=(Math.min(L,91)-1)*3+(L<91?S.qd:0); S.rhp=(L-1)*40; S.rsp=(L-1)*20; S.exp=Math.floor(fr*expNeed(L)); S.m2st=1;
@@ -4112,67 +4107,96 @@ for(const [id,nm,ds] of [['m2i100300','Yeşil Ejderha Fasulyesi','Ejderha taşı
 /* taş üretimi: derece kadar temel + rastgele ek özellik */
 function dsMake(t,g,s,u=0){ const B=DS_BASIC[t].slice(0,DS_NUM.basis[g]), pool=DS_ADD[t].slice(), n=ri(DS_NUM.amin[g],DS_NUM.amax[g]), add=[];
   for(let i=0;i<n&&pool.length;i++) add.push(pool.splice(ri(0,pool.length-1),1)[0]); return {id:dsId(t,g,s),n:1,u,dsa:[...B,...add].map(x=>x.slice())}; }
-function dsGive(it){ const f=firstEmpty(-1,1); if(f<0){ say('Envanter dolu.','c-bad'); return false; } S.inv[f]=it; INVV++; return true; }
-const dsInv=()=>S.inv.map((x,i)=>x&&dsOf(x.id)?{x,i,o:dsOf(x.id)}:null).filter(Boolean);
-const dsEqArr=()=>{ if(!Array.isArray(S.ds)) S.ds=[]; while(S.ds.length<6) S.ds.push(null); return S.ds; };
-let DSSIG='', DSSUM={};
-function dsAp(k){ const E=dsEqArr(), sig=JSON.stringify(E.map(x=>x&&[x.id,x.u|0]))+'|'+(S.lvl>=DS_LV);
-  if(sig!==DSSIG){ DSSIG=sig; DSSUM={}; if(S.lvl>=DS_LV) for(const it of E){ const o=it&&dsOf(it.id); if(!o||!Array.isArray(it.dsa)) continue; for(const [kk,b] of it.dsa) DSSUM[kk]=(DSSUM[kk]||0)+dsVal(b,o.g,o.s,it.u); } }
-  return DSSUM[k]||0; }
 /* düşme: Sv.30+ oyuncuya canavar/Metin taşı/patrondan parça; patrondan şansla Cor Draconis */
 function dsKillDrop(m){ if(!m||S.lvl<DS_LV) return; const boss=m.T&&m.T.boss, st=isStoneM(m);
   const p=boss?1:st?.35:.025; if(Math.random()<p){ const n=boss?ri(1,3):1; if(addItem('m2i30270',n)) say(`Ejderha Taşı Parçası ×${n} aldın.`,'c-yang'); }
   if(boss&&Math.random()<.25&&addItem('m2i50255',1)) say('Cor Draconis; İşlenmemiş aldın!','c-yang'); }
-function dsOpenHeart(id){ const g=ITEMS[id]&&ITEMS[id].corDS; if(g===undefined||itemCount(id)<1||S.dead) return;
-  if(firstEmpty(-1,1)<0){ say('Envanter dolu.','c-bad'); return; }
-  takeItem(id,1); const t=DS_T[ri(0,5)][0], s=dsPick(DS_HEART[g]), it=dsMake(t,g,s); dsGive(it);
-  say(`${ITEMS[id].name} açıldı: ${dsName(dsOf(it.id))} (Kademe ${DS_S[s]})`,'c-yang'); SFX.buy&&SFX.buy(); saveGame(); dsRender(); renderMenu&&renderMenu(true); }
-/* ---- pencere ---- */
-let DST='e', DSRM='g';
-function dsOpen(){ closeWins(); dsRender(); $('dsw').classList.remove('hidden'); }
-const dsIco=(it,cls='')=>{ const o=dsOf(it.id); return `<span class="dsi ${cls}"><img src="${ITEMS[it.id].icon}" alt=""><b style="color:${DS_GC[o.g]}">+${it.u|0}</b></span>`; };
-function dsRender(){ const w=$('dsw'); if(!w) return; for(const b of w.querySelectorAll('[data-dst]')) b.classList.toggle('on',b.dataset.dst===DST);
-  const B=$('dsBody'); if(S.lvl<DS_LV){ B.innerHTML=`<div class="dsmsg">Simya ${DS_LV}. seviyede açılır.<br><small>Ejderha Taşı Parçaları ${DS_LV}. seviyeden sonra canavarlardan düşmeye başlar.</small></div>`; return; }
-  const E=dsEqArr(), inv=dsInv(), y=`<div class="dsy">Yang: <b>${fmt(S.yang)}</b></div>`;
-  if(DST==='e'){ let h='<div class="dsslots">';
-    DS_T.forEach(([t,,short],i)=>{ const it=E[i]; h+=`<button class="dss${it?' has':''}" data-dsun="${i}">${it?dsIco(it):`<span class="dsi off"><img src="m2/icon/${t}0000.webp" alt=""></span>`}<small>${short}</small></button>`; });
-    h+='</div>'; const tot={}; for(const it of E){ const o=it&&dsOf(it.id); if(o&&it.dsa) for(const [k,b] of it.dsa) tot[k]=(tot[k]||0)+dsVal(b,o.g,o.s,it.u); }
-    h+=`<div class="dstot"><b>Toplam bonus</b>${Object.keys(tot).length?Object.entries(tot).map(([k,v])=>`<div>${dsLine(k,v)}</div>`).join(''):'<div class="dsdim">Takılı ejderha taşı yok.</div>'}</div>`;
-    h+=`<div class="dsh">Envanterdeki ejderha taşları</div><div class="dslist">${inv.length?inv.map(({x,i,o})=>`<div class="dsc">${dsIco(x)}<div class="dsn"><b style="color:${DS_GC[o.g]}">${dsName(o)}</b><small>Kademe ${DS_S[o.s]} · Güç +${x.u|0}</small><small>${dsLines(x).join(' · ')}</small></div><div class="dsb"><button class="btn" data-dson="${i}">Tak</button><button class="btn" data-dsex="${i}" title="Parçala: %${DS_EXT[o.g]} şansla Ejderha Taşı Parçası">Parçala</button></div></div>`).join(''):'<div class="dsdim">Envanterinde ejderha taşı yok. Cor Draconis açarak taş elde edersin.</div>'}</div>`;
-    B.innerHTML=h; return; }
-  if(DST==='r'){ let h=`<div class="avtabs dsrt"><button class="btn${DSRM==='g'?' on':''}" data-dsrm="g">Derece</button><button class="btn${DSRM==='s'?' on':''}" data-dsrm="s">Kademe</button><button class="btn${DSRM==='u'?' on':''}" data-dsrm="u">Güç</button></div>`+y;
-    if(DSRM==='g'||DSRM==='s'){ const grp={}; for(const {x,o} of inv){ if(DSRM==='g'&&o.g>=4) continue; if(DSRM==='s'&&o.s>=4) continue; const k=DSRM==='g'?o.t+':'+o.g:o.t+':'+o.g+':'+o.s; (grp[k]=grp[k]||{o,n:0}).n++; }
-      const ks=Object.keys(grp); h+=`<div class="dsdim">${DSRM==='g'?'Aynı tür ve derecedeki taşlar birleştirilir; sonuçta daha yüksek dereceli tek taş çıkabilir (şansa bağlı).':'Aynı tür, derece ve kademedeki taşlar birleştirilir; sonuçta daha yüksek kademeli tek taş çıkabilir.'}</div><div class="dslist">`;
-      h+=ks.length?ks.map(k=>{ const {o,n}=grp[k], T=DSRM==='g'?DS_RG[o.g]:DS_RS[o.s], ok=n>=T[0]&&S.yang>=T[1], up=T[2].reduce((a,v,i)=>a+((DSRM==='g'?i>o.g:i>o.s)?v:0),0);
-        return `<div class="dsc"><span class="dsi"><img src="m2/icon/${o.t}${o.g}${DSRM==='g'?0:o.s}00.webp" alt=""></span><div class="dsn"><b style="color:${DS_GC[o.g]}">${dsName(o)}${DSRM==='s'?' · Kademe '+DS_S[o.s]:''}</b><small>Gerekli: <em class="${n>=T[0]?'':'no'}">${n}/${T[0]} taş</em> · <em class="${S.yang>=T[1]?'':'no'}">${fmt(T[1])} Yang</em></small><small>Yükselme şansı %${up}</small></div><div class="dsb"><button class="btn" data-dsrf="${DSRM}:${k}"${ok?'':' disabled'}>Arıt</button></div></div>`; }).join(''):'<div class="dsdim">Arıtılabilecek taş yok.</div>';
-      B.innerHTML=h+'</div>'; return; }
-    h+=`<div class="dsdim">Bir ejderha fasulyesiyle taşın gücü +1 artar. Başarısızlıkta güç 1 düşer.</div><div class="dsbeans">${DS_RSTR.map(([id])=>`<div class="dsbean"><img src="${ITEMS[id].icon}" alt=""><span>${ITEMS[id].name}<b>${itemCount(id)} adet</b></span><button class="btn" data-dsbuy="${id}">Al · ${fmt(DS_BEAN[id])}</button></div>`).join('')}</div><div class="dslist">`;
-    const cand=inv.filter(({x,o})=>(x.u|0)<dsMaxU(o.g,o.s));
-    h+=cand.length?cand.map(({x,i,o})=>`<div class="dsc">${dsIco(x)}<div class="dsn"><b style="color:${DS_GC[o.g]}">${dsName(o)}</b><small>Kademe ${DS_S[o.s]} · Güç +${x.u|0} → +${(x.u|0)+1} (en çok +${dsMaxU(o.g,o.s)})</small></div><div class="dsb">${DS_RSTR.map(([id,fee,pr],j)=>`<button class="btn dsbn" data-dsup="${i}:${j}" title="${ITEMS[id].name} · ${fmt(fee)} Yang"${itemCount(id)&&S.yang>=fee?'':' disabled'}><img src="${ITEMS[id].icon}" alt="">%${pr[x.u|0]}</button>`).join('')}</div></div>`).join(''):'<div class="dsdim">Gücü artırılabilecek taş yok.</div>';
-    B.innerHTML=h+'</div>'; return; }
-  /* takas */
-  const pc=itemCount('m2i30270'); let h=y+`<div class="dsc"><span class="dsi"><img src="m2/icon/30270.webp" alt=""></span><div class="dsn"><b>Ejderha Taşı Parçası</b><small>Sende ${pc} adet · 10 parça = 1 Cor Draconis</small></div><div class="dsb"><button class="btn" data-dstr="1"${pc>=10?'':' disabled'}>Takas et</button></div></div><div class="dsh">Cor Draconis</div><div class="dslist">`;
-  const hs=[0,1,2,3,4].filter(g=>itemCount('m2i'+(50255+g))>0);
-  h+=hs.length?hs.map(g=>{ const id='m2i'+(50255+g); return `<div class="dsc"><span class="dsi"><img src="${ITEMS[id].icon}" alt=""></span><div class="dsn"><b style="color:${DS_GC[g]}">${ITEMS[id].name}</b><small>${itemCount(id)} adet · içinden rastgele ${DS_G[g]} taş çıkar</small></div><div class="dsb"><button class="btn" data-dsheart="${id}">Aç</button></div></div>`; }).join(''):'<div class="dsdim">Cor Draconis yok. Parçaları takas et ya da patronlardan topla.</div>';
-  B.innerHTML=h+'</div>'; }
-function dsAct(e){ const b=e.target.closest('[data-dst],[data-dsun],[data-dson],[data-dsex],[data-dsrm],[data-dsrf],[data-dsup],[data-dsbuy],[data-dstr],[data-dsheart]'); if(!b||b.disabled) return; const D=b.dataset, E=dsEqArr();
-  if(D.dst){ DST=D.dst; dsRender(); return; } if(D.dsrm){ DSRM=D.dsrm; dsRender(); return; }
-  if(D.dsun!==undefined){ const i=+D.dsun; if(!E[i]) return; if(firstEmpty(-1,1)<0){ say('Envanter dolu.','c-bad'); return; } dsGive(E[i]); E[i]=null; }
-  else if(D.dson!==undefined){ const i=+D.dson, it=S.inv[i], o=it&&dsOf(it.id); if(!o) return; const k=DS_T.findIndex(x=>x[0]===o.t); S.inv[i]=E[k]||null; E[k]=it; INVV++; say(`${dsName(o)} takıldı.`,'c-sys'); }
-  else if(D.dsex!==undefined){ const i=+D.dsex, it=S.inv[i], o=it&&dsOf(it.id); if(!o) return; S.inv[i]=null; INVV++; if(ri(1,100)<=DS_EXT[o.g]){ addItem('m2i30270',1); say(`${dsName(o)} parçalandı: Ejderha Taşı Parçası aldın.`,'c-yang'); } else say(`${dsName(o)} parçalandı, parça çıkmadı.`,'c-bad'); }
-  else if(D.dsrf){ const [m,...p]=D.dsrf.split(':').map((v,i)=>i?+v:v), [t,g,s]=p, T=m==='g'?DS_RG[g]:DS_RS[s];
-    const pool=dsInv().filter(({o})=>o.t===t&&o.g===g&&(m==='g'||o.s===s)).sort((a,b)=>(a.x.u|0)-(b.x.u|0)||a.o.s-b.o.s);
-    if(pool.length<T[0]){ say('Yeterli taş yok.','c-bad'); return; } if(S.yang<T[1]){ say(`Yeterli Yang yok (${fmt(T[1])} gerekli).`,'c-bad'); return; }
-    S.yang-=T[1]; for(const {i} of pool.slice(0,T[0])) S.inv[i]=null; INVV++;
-    const r=dsPick(T[2]), it=m==='g'?dsMake(t,r,0):dsMake(t,g,r); dsGive(it); const o=dsOf(it.id), up=m==='g'?r>g:r>s;
-    say(`Arıtma ${up?'başarılı':'başarısız'}: ${dsName(o)} · Kademe ${DS_S[o.s]}`,up?'c-yang':'c-bad'); }
-  else if(D.dsup){ const [i,j]=D.dsup.split(':').map(Number), it=S.inv[i], o=it&&dsOf(it.id), [bid,fee,pr]=DS_RSTR[j]; if(!o) return;
-    if((it.u|0)>=dsMaxU(o.g,o.s)) return; if(itemCount(bid)<1){ say(`${ITEMS[bid].name} yok.`,'c-bad'); return; } if(S.yang<fee){ say(`Yeterli Yang yok (${fmt(fee)} gerekli).`,'c-bad'); return; }
-    takeItem(bid,1); S.yang-=fee; if(ri(1,100)<=pr[it.u|0]){ it.u=(it.u|0)+1; say(`Güçlendirme başarılı: ${dsName(o)} +${it.u}`,'c-yang'); } else { it.u=Math.max(0,(it.u|0)-1); say(`Güçlendirme başarısız: ${dsName(o)} +${it.u}`,'c-bad'); } INVV++; }
-  else if(D.dsbuy){ const pr=DS_BEAN[D.dsbuy]; if(S.yang<pr){ say(`Yeterli Yang yok (${fmt(pr)} gerekli).`,'c-bad'); return; } if(!addItem(D.dsbuy,1)) return; S.yang-=pr; SFX.buy&&SFX.buy(); }
-  else if(D.dstr){ if(itemCount('m2i30270')<10) return; if(!addItem('m2i50255',1)) return; takeItem('m2i30270',10); say('10 Ejderha Taşı Parçası → Cor Draconis; İşlenmemiş','c-yang'); }
-  else if(D.dsheart){ dsOpenHeart(D.dsheart); return; }
-  { const m=maxHP(); if(S.hp>m) S.hp=m; } saveGame(); dsRender(); renderMenu&&renderMenu(true); }
+function dsOpenHeart(id){ const g=ITEMS[id]&&ITEMS[id].corDS; if(g===undefined||itemCount(id)<1||S.dead) return; if(S.lvl<DS_LV){ say(`Cor Draconis ${DS_LV}. seviyeden sonra açılır.`,'c-bad'); return; }
+  const t=DS_T[ri(0,5)][0], s=dsPick(DS_HEART[g]), it=dsMake(t,g,s); if(!dsGive(it)) return; takeItem(id,1);
+  say(`${ITEMS[id].name} açıldı: ${dsName(dsOf(it.id))} (Kademe ${DS_S[s]}) simya envanterine eklendi.`,'c-yang'); SFX.buy&&SFX.buy(); saveGame(); dsRender(); renderMenu&&renderMenu(true); }
+/* ---- Simya penceresi: Metin2 DragonSoulWindow / DragonSoulRefineWindow düzeni, Reigns arayüz dosyaları (m2/rg/ds = ymir work/ui/dragonsoul) ----
+   Ana pano 287×525: 6 kuşanma yuvası (çember), 天/地 deste, 6 tür sekmesi (tap01-06), 6 derece düğmesi (btn_soul), 8×4 taş yuvası, Etkinleştir.
+   Arıtma panosu 287×232: 5×3 malzeme, 2×3 sonuç, Derece/Kademe/Güç düğmeleri, ücret satırı, Arıt. Taşlar ayrı simya envanterinde (S.dsi[tür:derece] = 32 yuva). */
+let DSSIG='', DSSUM={};
+const DSEQ_XY=[[128,52],[59,93],[59,179],[128,219],[195,179],[195,93]];   // Elmas, Yakut, Yeşim, Safir, Grena, Oniks (çerçeve renkleri)
+const DSG_X=[15,58,101,144,187,230];
+const DSUI={t:0,g:0,rf:null,tip:null};
+const dsInvP=(t,g)=>{ S.dsi=S.dsi&&typeof S.dsi==='object'&&!Array.isArray(S.dsi)?S.dsi:{}; const k=t+':'+g; let a=S.dsi[k]; if(!Array.isArray(a)) a=S.dsi[k]=[]; while(a.length<32) a.push(null); return a; };
+function dsMigrate(){ let n=0; for(let i=0;i<S.inv.length;i++){ const it=S.inv[i], o=it&&dsOf(it.id); if(!o) continue; const a=dsInvP(o.t,o.g), j=a.indexOf(null); if(j<0) continue; a[j]=it; S.inv[i]=null; n++; } if(n){ INVV++; saveGame(); } }
+function dsGive(it){ const o=dsOf(it.id); if(!o) return false; const a=dsInvP(o.t,o.g), j=a.indexOf(null); if(j<0){ say('Simya envanterinde yer yok.','c-bad'); return false; } a[j]=it; INVV++; return true; };
+function dsEqArr(){ if(!Array.isArray(S.ds)) S.ds=[]; while(S.ds.length<12) S.ds.push(null); return S.ds; };
+const dsDeck=()=>{ const E=dsEqArr(), d=S.dsd?6:0; return E.slice(d,d+6); };
+function dsAp(k){ const D=dsDeck(), sig=JSON.stringify(D.map(x=>x&&[x.id,x.u|0]))+'|'+(S.lvl>=DS_LV&&!!S.dsOn);
+  if(sig!==DSSIG){ DSSIG=sig; DSSUM={}; if(S.lvl>=DS_LV&&S.dsOn) for(const it of D){ const o=it&&dsOf(it.id); if(!o||!Array.isArray(it.dsa)) continue; for(const [kk,b] of it.dsa) DSSUM[kk]=(DSSUM[kk]||0)+dsVal(b,o.g,o.s,it.u); } }
+  return DSSUM[k]||0; };
+function dsOpen(){ closeWins(); if(S.lvl<DS_LV){ say(`Simya ${DS_LV}. seviyede açılır. Ejderha Taşı Parçaları bu seviyeden sonra canavarlardan düşer.`,'c-bad'); return; } dsMigrate(); dsRender(); $('dsw').classList.remove('hidden'); dsFit(); };
+function dsFit(){ const w=$('dsw'); if(!w) return; const W=DSUI.rf?582:287, k=Math.min(1.6,(innerHeight-10)/525,(innerWidth-10)/W); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(W*k)+'px'; w.style.height=(525*k)+'px'; }
+addEventListener('resize',()=>{ const w=$('dsw'); if(w&&!w.classList.contains('hidden')) dsFit(); });
+const dsSlotImg=it=>it?`<img src="${ITEMS[it.id].icon}" alt="">`:'';
+const dsPx=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+function dsRender(){ const w=$('dsw'); if(!w||S.lvl<DS_LV) return; const E=dsEqArr(), d=S.dsd?6:0, P=dsInvP(DS_T[DSUI.t][0],DSUI.g), rf=DSUI.rf;
+  let h=`<div class="dsb0" style="${dsPx(0,0,287,525)}"><img class="dsbg" src="m2/rg/ds/dragon_soul_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Simyası</b><button class="dsx" data-dsclose="1" aria-label="Kapat"></button>`;
+  DSEQ_XY.forEach(([x,y],i)=>{ h+=`<button class="dsq" style="${dsPx(x,y,32,32)}" data-dseq="${i}">${dsSlotImg(E[d+i])}</button>`; });
+  h+=`<button class="dsdk" style="${dsPx(21,230,32,32)};background-image:url(m2/rg/ds/deck1_${S.dsd?1:3}.webp)" data-dsdeck="0" aria-label="Deste 1"></button><button class="dsdk" style="${dsPx(234,230,32,32)};background-image:url(m2/rg/ds/deck2_${S.dsd?3:1}.webp)" data-dsdeck="1" aria-label="Deste 2"></button>`;
+  h+=`<img src="m2/rg/ds/tap0${DSUI.t+1}.webp" alt="" style="position:absolute;${dsPx(10,279,267,36)}">`; for(let i=0;i<6;i++) h+=`<button class="dsh" style="${dsPx(14+i*38,281,36,32)}" data-dstab="${i}" aria-label="${DS_T[i][2]}"></button>`;
+  for(let i=0;i<6;i++) h+=`<button class="dsgb" style="${dsPx(DSG_X[i],331,41,21)};background-image:url(m2/rg/ds/btn_soul_0${i+1}_${DSUI.g===i?3:1}.webp)" data-dsg="${i}"${i>4?' disabled':''} aria-label="${DS_G[i]||'Mitsel'}"></button>`;
+  h+=`<b class="dsgn" style="${dsPx(15,314,256,16)}">${DS_G[DSUI.g]} Ejderha ${DS_T[DSUI.t][1]}</b>`;
+  const used=new Set(rf?rf.mat.filter(Boolean).map(m=>m.k+'#'+m.i):[]), key=DS_T[DSUI.t][0]+':'+DSUI.g;
+  for(let i=0;i<32;i++){ const it=P[i], x=15+(i%8)*32, y=355+Math.floor(i/8)*32; h+=`<button class="dsq${used.has(key+'#'+i)?' dsu':''}" style="${dsPx(x,y,32,32)}" data-dsi="${i}">${dsSlotImg(it)}${it&&(it.u|0)?`<i>+${it.u|0}</i>`:''}</button>`; }
+  h+=`<button class="dsbt" style="${dsPx(14,492,61,21)};background-image:url(m2/rg/ds/m_button01.webp)" data-dsrfo="1">Arıtma</button><button class="dsbt" style="${dsPx(79,492,61,21)};background-image:url(m2/rg/ds/m_button01.webp)" data-dstr="1">Takas</button>`;
+  h+=`<button class="dsbt${S.dsOn?' on':''}" style="${dsPx(216,492,61,21)};background-image:url(m2/rg/ds/m_button0${S.dsOn?3:1}.webp)" data-dsact="1">${S.dsOn?'Kapat':'Etkinleştir'}</button></div>`;
+  if(rf) h+=dsRefHTML();
+  h+=DSUI.tip||''; w.innerHTML='<div class="dsz">'+h+'</div>'; };
+function dsRefHTML(){ const rf=DSUI.rf, R=dsRefCalc(); let h=`<div class="dsb1" style="${dsPx(295,0,287,232)}"><img class="dsbg" src="m2/rg/ds/dragon_soul_refine_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Arıtma</b><button class="dsx" data-dsrfc="1" aria-label="Kapat"></button>`;
+  for(let i=0;i<15;i++){ const m=rf.mat[i], it=m&&dsInvP(...m.k.split(':').map(Number))[m.i], x=15+(i%5)*32, y=40+Math.floor(i/5)*32; h+=`<button class="dsq" style="${dsPx(x,y,32,32)}" data-dsm="${i}">${dsSlotImg(it)}${it&&(it.u|0)?`<i>+${it.u|0}</i>`:''}</button>`; }
+  if(rf.mode==='u'){ const b=DS_RSTR[rf.bean||0][0]; h+=`<button class="dsq dsbean" style="${dsPx(47,40,32,32)}" data-dsbean="1"><img src="${ITEMS[b].icon}" alt=""><i>${itemCount(b)}</i></button>`; }
+  for(let i=0;i<6;i++){ const x=207+(i%2)*32, y=40+Math.floor(i/2)*32; h+=`<span class="dsq" style="${dsPx(x,y,32,32)}">${i===0&&rf.res?dsSlotImg(rf.res)+((rf.res.u|0)?`<i>+${rf.res.u|0}</i>`:''):''}</span>`; }
+  [['g','Derece'],['s','Kademe'],['u','Güç']].forEach(([m,n],i)=>{ h+=`<button class="dsbt${rf.mode===m?' on':''}" style="${dsPx([35,117,197][i],148,78,21)};background-image:url(m2/rg/ds/button_0${rf.mode===m?3:1}.webp)" data-dsrm="${m}">${n}</button>`; });
+  h+=`<span class="dsfee" style="${dsPx(40,176,232,16)}">${R.txt}</span><button class="dsbt" style="${dsPx(188,200,88,21)};background-image:url(m2/rg/ds/l_button0${R.ok?1:3}.webp)" data-dsrun="1">Arıt</button></div>`; return h; }
+function dsRefCalc(){ const rf=DSUI.rf, its=rf.mat.filter(Boolean).map(m=>({m,it:dsInvP(...m.k.split(':').map(Number))[m.i]})).filter(x=>x.it), n=its.length;
+  if(!n) return {ok:false,txt:{g:'Aynı tür ve derecedeki taşları yerleştir',s:'Aynı tür, derece ve kademedeki taşları yerleştir',u:'Gücünü artıracağın taşı yerleştir'}[rf.mode]};
+  const o=dsOf(its[0].it.id);
+  if(rf.mode==='u'){ const [bid,fee,pr]=DS_RSTR[rf.bean||0], it=its[0].it, mx=dsMaxU(o.g,o.s); if((it.u|0)>=mx) return {ok:false,txt:`Bu taş en yüksek güçte (+${mx})`};
+    return {ok:itemCount(bid)>0&&S.yang>=fee,txt:`${fmt(fee)} Yang · ${ITEMS[bid].name} (${itemCount(bid)}) · Başarı %${pr[it.u|0]}`}; }
+  const T=rf.mode==='g'?DS_RG[o.g]:DS_RS[o.s]; if(!T) return {ok:false,txt:'Bu taş daha fazla arıtılamaz'};
+  const up=T[2].reduce((a,v,i)=>a+(i>(rf.mode==='g'?o.g:o.s)?v:0),0);
+  return {ok:n>=T[0]&&S.yang>=T[1],txt:`${n}/${T[0]} taş · ${fmt(T[1])} Yang · Yükselme %${up}`}; }
+function dsTip(html,x,y){ DSUI.tip=html?`<div class="dstip" style="left:${Math.min(170,x)}px;top:${Math.min(440,y)}px">${html}</div>`:null; dsRender(); }
+const dsTipLines=it=>{ const d=ITEMS[it.id]; return d.info(it).map((l,i)=>i?`<div>${l}</div>`:`<b>${l}</b>`).join(''); };
+function dsAct(e){ const b=e.target.closest('button'); if(!b||b.disabled){ if(DSUI.tip&&!e.target.closest('.dstip')) dsTip(null); return; } const D=b.dataset, E=dsEqArr(), d=S.dsd?6:0, t=DS_T[DSUI.t][0];
+  if(D.dsclose){ $('dsw').classList.add('hidden'); DSUI.rf=null; DSUI.tip=null; return; }
+  if(D.dstab!==undefined){ DSUI.t=+D.dstab; DSUI.tip=null; dsRender(); return; }
+  if(D.dsg!==undefined){ DSUI.g=+D.dsg; DSUI.tip=null; dsRender(); return; }
+  if(D.dsdeck!==undefined){ S.dsd=+D.dsdeck; DSUI.tip=null; }
+  else if(D.dsact){ if(!S.dsOn&&!dsDeck().some(Boolean)){ say('Önce ejderha taşı kuşan.','c-bad'); return; } S.dsOn=!S.dsOn; DSUI.tip=null; say(S.dsOn?'Ejderha taşları etkinleştirildi.':'Ejderha taşları kapatıldı.','c-sys'); }
+  else if(D.dseq!==undefined){ const i=+D.dseq, it=E[d+i]; if(!it){ dsTip(null); return; } const [x,y]=DSEQ_XY[i]; dsTip(dsTipLines(it)+`<div class="dstb"><button class="btn" data-dsunq="${i}">Çıkar</button></div>`,x+36,y); return; }
+  else if(D.dsunq!==undefined){ const i=+D.dsunq, it=E[d+i]; if(!it) return; if(!dsGive(it)) return; E[d+i]=null; DSUI.tip=null; }
+  else if(D.dsi!==undefined){ const i=+D.dsi, P=dsInvP(t,DSUI.g), it=P[i]; if(!it){ dsTip(null); return; }
+    if(DSUI.rf){ dsRefPut({k:t+':'+DSUI.g,i}); return; }
+    const x=15+(i%8)*32, y=355+Math.floor(i/8)*32; dsTip(dsTipLines(it)+`<div class="dstb"><button class="btn" data-dson="${i}">Kuşan</button><button class="btn" data-dsex="${i}">Parçala</button></div>`,x+20,y-150); return; }
+  else if(D.dson!==undefined){ const i=+D.dson, P=dsInvP(t,DSUI.g), it=P[i], o=it&&dsOf(it.id); if(!o) return; const k=DS_T.findIndex(x=>x[0]===o.t); P[i]=E[d+k]&&dsOf(E[d+k].id).g===DSUI.g&&dsOf(E[d+k].id).t===t?E[d+k]:null; if(E[d+k]&&!P[i]&&!dsGive(E[d+k])) { P[i]=it; return; } E[d+k]=it; DSUI.tip=null; say(`${dsName(o)} kuşanıldı.`,'c-sys'); }
+  else if(D.dsex!==undefined){ const i=+D.dsex, P=dsInvP(t,DSUI.g), it=P[i], o=it&&dsOf(it.id); if(!o) return; P[i]=null; DSUI.tip=null; if(ri(1,100)<=DS_EXT[o.g]&&addItem('m2i30270',1)) say(`${dsName(o)} parçalandı: Ejderha Taşı Parçası aldın.`,'c-yang'); else say(`${dsName(o)} parçalandı, parça çıkmadı.`,'c-bad'); }
+  else if(D.dstr){ const pc=itemCount('m2i30270'); if(pc<10){ say(`10 Ejderha Taşı Parçası gerekli (sende ${pc}).`,'c-bad'); return; } if(!addItem('m2i50255',1)) return; takeItem('m2i30270',10); say('10 Ejderha Taşı Parçası → Cor Draconis; İşlenmemiş. Envanterden açabilirsin.','c-yang'); }
+  else if(D.dsrfo){ DSUI.rf=DSUI.rf||{mode:'g',mat:Array(15).fill(null),bean:0,res:null}; DSUI.tip=null; dsFit(); }
+  else if(D.dsrfc){ DSUI.rf=null; DSUI.tip=null; dsFit(); }
+  else if(D.dsrm){ DSUI.rf.mode=D.dsrm; DSUI.rf.mat=Array(15).fill(null); DSUI.rf.res=null; }
+  else if(D.dsm!==undefined){ DSUI.rf.mat[+D.dsm]=null; if(DSUI.rf.mode==='u') DSUI.rf.mat.fill(null); }
+  else if(D.dsbean){ const rf=DSUI.rf, cur=DS_RSTR[rf.bean||0][0]; if(!itemCount(cur)&&S.yang>=DS_BEAN[cur]){ dsTip(`<b>${ITEMS[cur].name}</b><div>Sende yok.</div><div class="dstb"><button class="btn" data-dsbuy="${cur}">Al · ${fmt(DS_BEAN[cur])} Yang</button><button class="btn" data-dsnb="1">Diğeri</button></div>`,330,80); return; } rf.bean=((rf.bean||0)+1)%3; }
+  else if(D.dsnb){ DSUI.rf.bean=((DSUI.rf.bean||0)+1)%3; DSUI.tip=null; }
+  else if(D.dsbuy){ const pr=DS_BEAN[D.dsbuy]; if(S.yang<pr){ say(`Yeterli Yang yok (${fmt(pr)} gerekli).`,'c-bad'); return; } if(!addItem(D.dsbuy,1)) return; S.yang-=pr; SFX.buy&&SFX.buy(); DSUI.tip=null; }
+  else if(D.dsrun){ dsRefRun(); }
+  { const m=maxHP(); if(S.hp>m) S.hp=m; } saveGame(); dsRender(); renderMenu&&renderMenu(true); };
+function dsRefPut(m){ const rf=DSUI.rf, it=dsInvP(...m.k.split(':').map(Number))[m.i], o=dsOf(it.id); if(rf.mat.some(x=>x&&x.k===m.k&&x.i===m.i)) return;
+  if(rf.mode==='u'){ rf.mat.fill(null); rf.mat[0]=m; rf.res=null; dsRender(); return; }
+  const f=rf.mat.find(Boolean), fo=f&&dsOf(dsInvP(...f.k.split(':').map(Number))[f.i].id);
+  if(fo&&(fo.t!==o.t||fo.g!==o.g||(rf.mode==='s'&&fo.s!==o.s))){ say(rf.mode==='g'?'Yalnız aynı tür ve derecedeki taşlar birleşir.':'Yalnız aynı tür, derece ve kademedeki taşlar birleşir.','c-bad'); return; }
+  const j=rf.mat.indexOf(null); if(j<0) return; rf.mat[j]=m; rf.res=null; dsRender(); }
+function dsRefRun(){ const rf=DSUI.rf, R=dsRefCalc(); if(!R.ok){ say(R.txt,'c-bad'); return; }
+  const its=rf.mat.filter(Boolean).map(m=>({m,P:dsInvP(...m.k.split(':').map(Number))})), first=its[0].P[its[0].m.i], o=dsOf(first.id);
+  if(rf.mode==='u'){ const [bid,fee,pr]=DS_RSTR[rf.bean||0]; takeItem(bid,1); S.yang-=fee; if(ri(1,100)<=pr[first.u|0]){ first.u=(first.u|0)+1; say(`Güçlendirme başarılı: ${dsName(o)} +${first.u}`,'c-yang'); } else { first.u=Math.max(0,(first.u|0)-1); say(`Güçlendirme başarısız: ${dsName(o)} +${first.u}`,'c-bad'); } rf.res=first; return; }
+  const T=rf.mode==='g'?DS_RG[o.g]:DS_RS[o.s]; S.yang-=T[1]; for(const {m,P} of its.slice(0,T[0])) P[m.i]=null; rf.mat=Array(15).fill(null);
+  const r=dsPick(T[2]), it=rf.mode==='g'?dsMake(o.t,r,0):dsMake(o.t,o.g,r); dsGive(it); rf.res=it; const no=dsOf(it.id), up=rf.mode==='g'?r>o.g:r>o.s;
+  say(`Arıtma ${up?'başarılı':'başarısız'}: ${dsName(no)} · Kademe ${DS_S[no.s]}`,up?'c-yang':'c-bad'); DSUI.t=DS_T.findIndex(x=>x[0]===no.t); DSUI.g=no.g; }
 
 /* ===== Nesne Market (Metin2 item shop): Ejderha Parası (S.ep) ile =====
    EP yükleme (gerçek para) için ödeme sistemi henüz yok: paketler gösterilir, satın alma kapalı. */
