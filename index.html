@@ -1063,6 +1063,52 @@ body.qsedit #slots .slot{outline-offset:0}
 #sashw .swpk button{width:34px;height:34px;padding:0;border:1px solid #4a3d2e;background:radial-gradient(#2c2219,#140f0b)}
 #sashw .swpk img{max-width:32px;max-height:32px}
 #sashw .swpk p{margin:4px;font-size:11px}
+/* Efsun Botu (Switchbot by Mijago 2.2 — BoardWithTitleBar 520 geniş) */
+#sbw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;pointer-events:auto;touch-action:none;--k:1}
+#sbw .sbz{position:absolute;left:0;top:0;width:520px;transform:scale(var(--k));transform-origin:0 0;font:12px/14px Tahoma,Verdana,sans-serif;color:#fff;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000;border:32px solid transparent;border-image:url(m2/rg/gui/board9.webp) 64 fill/32px stretch;box-sizing:border-box}
+#sbw .sbz>*{position:absolute}
+#sbw .sbz>*:not(.sbtb){margin:-32px 0 0 -32px}
+#sbw .sbtb{left:-24px;top:-25px;width:505px;height:23px;border:0 solid transparent;border-width:0 32px;border-image:url(m2/ui/sb/titlebar.webp) 0 32 fill/0 32px stretch;box-sizing:border-box}
+#sbw .sbtb>*{position:absolute}
+#sbw .sbtb b{left:0;right:0;top:4px;text-align:center;font-weight:normal;padding-left:120px;color:#fff;pointer-events:none;white-space:nowrap}
+#sbw .sbtb .sbsm{left:-29px;top:0}
+#sbw .sbtb .sblg{left:19px;top:0}
+#sbw .sbx{right:-29px;top:3px;width:15px;height:15px;border:0;background:url(m2/rg/gui/titlebar/close_button_01.webp) 0 0/100% 100%;padding:0}
+#sbw .sbx:active{background-image:url(m2/rg/gui/titlebar/close_button_03.webp)}
+#sbw button{font:12px Tahoma,Verdana,sans-serif;color:#fff;text-shadow:inherit;cursor:pointer;padding:0}
+#sbw .sbsm,#sbw .sblg,#sbw .sbxl{border:0;background:url(m2/ui/sb/small_button_01.webp) 0 0/100% 100%;width:43px;height:21px}
+#sbw .sblg{background-image:url(m2/ui/sb/large_button_01.webp);width:88px}
+#sbw .sbxl{position:absolute;background-image:url(m2/ui/sb/xlarge_button_01.webp)}
+#sbw .sbsm.dn,#sbw .sbsm:active{background-image:url(m2/ui/sb/small_button_03.webp)}
+#sbw .sblg:active{background-image:url(m2/ui/sb/large_button_03.webp)}
+#sbw .sbxl.dn,#sbw .sbxl:active{background-image:url(m2/ui/sb/xlarge_button_03.webp)}
+#sbw .sbbar>*,#sbw .sbsel>*{position:absolute}
+#sbw .sbtab{background:rgba(0,0,0,.5)}
+#sbw .sbtab>*{position:absolute}
+#sbw .sbtab img{left:50%;top:50%;transform:translate(-50%,-50%);max-width:32px;max-height:96px;pointer-events:none}
+#sbw .sbsn{left:0;right:0;top:5px;text-align:center;font-style:normal;pointer-events:none}
+#sbw .sbst{left:0;right:0;bottom:0;height:20px;line-height:20px;text-align:center;font-style:normal;pointer-events:none;white-space:nowrap;font-size:11px}
+#sbw .sbtx{left:0;top:0;width:15px;height:15px;border:0;background:url(m2/rg/gui/titlebar/close_button_01.webp) 0 0/100% 100%}
+#sbw .sbplus{background:rgba(0,0,0,.5);border:0;white-space:nowrap}
+#sbw .sbsel{background:rgba(0,0,0,.5)}
+#sbw .sbl{font-style:normal;white-space:nowrap}
+#sbw .sbdd{background:rgba(0,0,0,.75);border:0;text-align:left;padding:0 0 0 4px;white-space:nowrap;overflow:hidden}
+#sbw .sbv{background:rgba(0,0,0,.75)}
+#sbw .sbv input{position:absolute;left:4px;top:3px;width:72px;height:14px;border:0;background:none;color:#fff;font:12px Tahoma,sans-serif;padding:0;outline:0;-moz-appearance:textfield}
+#sbw .sbv input::-webkit-inner-spin-button{display:none}
+#sbw .sbcb{text-align:center;line-height:20px;cursor:pointer}
+#sbw .sbblk{background:rgba(255,0,0,.2);display:flex;align-items:flex-end;justify-content:center}
+#sbw .sbblk i{font-style:normal;margin-bottom:50px}
+#sbw .sbsl{background:url(m2/ui/sb/sliderbar.webp) 0 0/100% 100%}
+#sbw .sbsl span{position:absolute;top:0;width:53px;height:12px;background:url(m2/ui/sb/sliderbar_cursor.webp) 0 0/100% 100%;pointer-events:none}
+#sbw .sbdl{max-height:95px;overflow-y:auto;background:#0a0a0a;z-index:3;display:flex;flex-direction:column}
+#sbw .sbdl button{border:0;background:none;text-align:left;height:13px;line-height:12px;padding:0 0 0 4px;flex:none;white-space:nowrap}
+#sbw .sbdl button:active{background:rgba(255,255,255,.15)}
+#sbw .sbhp{font-style:normal;color:#ffd770;background:rgba(0,0,0,.8);padding:1px 4px;white-space:nowrap;pointer-events:none;z-index:2}
+#sbw .sbpk{width:260px;max-height:150px;overflow:auto;display:flex;flex-wrap:wrap;gap:3px;padding:6px;background:rgba(0,0,0,.85);border:1px solid #6e5a42;z-index:3}
+#sbw .sbpk button{width:34px;height:34px;border:1px solid #4a3d2e;background:radial-gradient(#2c2219,#140f0b)}
+#sbw .sbpk img{max-width:32px;max-height:32px}
+#sbw .sbpk p{margin:4px}
 </style>
 
 <canvas id="view" tabindex="0"></canvas>
@@ -1094,6 +1140,7 @@ body.qsedit #slots .slot{outline-offset:0}
       <button class="rb" data-win="skw" aria-label="Yetenekler"><img data-ui="skill" alt=""><span>Yetenekler</span></button>
       <button class="rb" id="dsBtn" aria-label="Simya"><img src="m2/ui/ds_btn.webp" alt=""><span>Simya</span></button>
       <button class="rb" id="wkBtn" aria-label="Ansiklopedi"><img src="m2/icon/50300.webp" alt=""><span>Wiki</span></button>
+      <button class="rb" id="sbBtn" aria-label="Efsun Botu"><img src="m2/icon/71084.webp" alt=""><span>Efsun</span></button>
       <button class="rb" id="mallBtn" aria-label="Nesne Market"><img data-ui="mall" alt=""><span>Market</span></button>
       <button class="rb" id="gfxBtn" aria-label="Ayarlar"><img data-ui="sys" alt=""><span>Ayarlar</span></button>
     </div>
@@ -1104,6 +1151,7 @@ body.qsedit #slots .slot{outline-offset:0}
   <div id="dsw" class="hidden"></div>
   <div id="cubew" class="hidden"></div>
   <div id="sashw" class="hidden"></div>
+  <div id="sbw" class="hidden"></div>
   <div id="wkw" class="win panel hidden"><h2>Ansiklopedi <span class="x" data-close="wkw"><img data-ui="close" alt=""></span></h2><div id="wkBody"></div></div>
   <div id="avw" class="win panel hidden"><h2>Avcı <span class="x" data-close="avw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="avKp">0</b><small>Seviyene yakın canavarlar (en çok 15 seviye altı) puan verir: normal 1 · güçlü 2–3 · Metin taşı 10 · patron 50</small></div><div class="avtabs"><button class="btn on" data-avt="r">Binekler</button><button class="btn" data-avt="p">Evcil Hayvanlar</button><button class="btn" data-avt="c">Kostüm</button></div><div class="avlist" id="avList"></div></div>
   <div id="mkw" class="hidden"><div class="mkt"><div class="mkbal"><img src="m2/ui/mall.webp" alt=""><div><span>EP:</span><b id="mkEp">0</b></div></div>
@@ -1192,7 +1240,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797282768;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797287773;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -5653,9 +5701,9 @@ registerItem('pk71084',{name:'Efsun Nesnesi ×200',icon:'m2/icon/71084.webp',slo
 registerItem('pk71085',{name:'Efsun Ekleme ×200',icon:'m2/icon/71085.webp',slot:null,stack:false,price:200,desc:'200 adet Efsun Ekleme (deneme paketi). Satın alınca envantere 200 adet eklenir.'});
 const VPACK={pk71084:['m2i71084',200],pk71085:['m2i71085',200]};   // satıcı paketleri: alınınca içindeki eşya adediyle envantere girer
 registerItem('m2i71085',{name:'Efsun Ekleme',icon:'m2/icon/71085.webp',slot:null,stack:true,price:100000,desc:'Bir eşyaya yeni efsun ekler (en fazla 4). Başarısız olabilir. Eşyanın üzerine sürükle.'});
-function atUse(scroll,it){ const set=atSet(it), d=ITEMS[it.id];
+function atUse(scroll,it,quiet){ const set=atSet(it), d=ITEMS[it.id];
   if(set<0){ say(`${d.name} efsunlanamaz.`,'c-bad'); return false; }
-  if(scroll.id==='m2i71084'){ if(!(it.a&&it.a.length)&&!isAddon(it)){ say('Bu eşyada değiştirilecek efsun yok.','c-bad'); return false; } atChange(it); say(`${d.name}: efsunlar değişti.`,'c-xp'); }
+  if(scroll.id==='m2i71084'){ if(!(it.a&&it.a.length)&&!isAddon(it)){ say('Bu eşyada değiştirilecek efsun yok.','c-bad'); return false; } atChange(it); if(!quiet) say(`${d.name}: efsunlar değişti.`,'c-xp'); }
   else { const r=atAdd(it); if(r===null){ say('Bu eşyaya bu nesneyle daha fazla efsun eklenemez.','c-bad'); return false; } if(r) say(`${d.name}: efsun eklendi.`,'c-xp'); else say('Efsun ekleme başarısız oldu.','c-bad'); }
   if(--scroll.n<=0) return 'gone'; return true; }
 /* ===================== METİN2 YÜKSELTME VE DÜŞMELER (birebir: sql/player.sql refine_proto, item_proto REFINESET; share/locale mob_drop_item · common_drop_item · etc_drop_item; item_manager.cpp CreateDropItem) =====================
@@ -5799,6 +5847,80 @@ function sashAct(e){ const b=e.target.closest('button'); if(!b) return; const D=
         say(s.g===4?`Theowahdan: Başarılı! Yeni emiş oranı: %${ni.abs}`:`Theowahdan: Başarılı! ${ITEMS[ni.id].name} (emiş %${ni.abs})`,'c-xp'); SFX.refOk&&SFX.refOk(); SW.sl=[null,null]; }
       else { S.inv[SW.sl[1]]=null; SW.sl[1]=null; say(s.g===4?`Theowahdan: Başarısız. Emiş oranı: %${sashAbs(a)}`:'Theowahdan: Birleştirme başarısız oldu, ikinci kuşak yok oldu.','c-bad'); SFX.refFail&&SFX.refFail(); } }
     INVV++; saveGame(); renderMenu&&renderMenu(true); sashRender(); } }
+/* ===== Efsun Botu — "Switchbot by Mijago v2.2.1" (switchbot.py) birebir: BoardWithTitleBar 520 geniş (boşken 177, eşyayla 397 yüksek), en çok 7 yuva (64 geniş, 9 aralık),
+   yuva başına 5 efsun satırı (Efsun N · açılır liste 330×20 · değer 80×20), "Efsunla (N) başlat" XLarge düğmesi, Öneriler listesi, Satın alma onay kutusu, hız kaydırıcısı (35 + konum×120 kare).
+   Her turda yuvadaki eşyanın efsunları seçilenlerle karşılaştırılır (GetProb); hepsi tutunca "Bitti", tutmazsa envanterdeki bir Efsun Nesnesi (71084) harcanır.
+   Nesne bitince satın alma açıksa Genel Mağaza fiyatından alınır, Yang yetmezse durur. 6/7 efsun satırları oyunda 6./7. efsun olmadığından yok. */
+const SB_MAX=7, SB_W=64, SB_D=9, SB_VN='m2i71084', SB_MIN=35, SB_APP=120;
+const SB_C={bg:'rgba(0,0,0,.5)',off:'rgba(255,0,0,.2)',on:'rgba(255,153,25,.2)',fin:'rgba(0,255,0,.2)',cbN:'rgba(255,77,0,.1)',cbY:'rgba(77,255,255,.3)'};
+const SB_PROP={ 'PVP (Bedensel)':[['CAST_SPEED',10],['CRITICAL_PCT',10],['ATTBONUS_HUMAN',10],['PENETRATE_PCT',10],['STR',8],['CON',8]],
+  'PVP (Büyü)':[['CAST_SPEED',10],['CRITICAL_PCT',10],['ATTBONUS_HUMAN',10],['DEX',8],['STR',10],['PENETRATE_PCT',10]],
+  'PVM':[['STR',10],['ATTBONUS_ORC',20]] };   // switchbot.py proposals[1] (silah); zırhlar için öneri listesi boş
+const SB={tabs:[],sel:-1,rebuy:true,speed:0,help:false,dd:null,cnt:0,pick:false};
+const sbName=k=>(M2ATN[k]||[k])[0];
+function sbOpts(t){ const it=S.inv[t.idx], set=atSet(it); if(set<0) return []; const pr=new Set(atProto(it)); return M2ATR.filter(x=>x[3][set]&&!pr.has(x[0])).map(x=>x[0]); }
+function sbBlocked(t){ const it=S.inv[t.idx]; if(!it||it!==t.it) return 'Eşya yerinden oynadı.'; if(atSet(it)<0) return 'Bu eşyayı efsunlayamazsın.'; if(!(it.a&&it.a.length)&&!isAddon(it)) return 'Bu eşyada değiştirilecek efsun yok.'; return ''; }
+function sbProb(t){ const it=S.inv[t.idx], have={}; for(const [k,v] of (it&&it.a)||[]) have[k]=v; const want=t.b.filter(x=>x[0]); if(!want.length) return 100;
+  const ok=want.filter(([k,v])=>have[k]!==undefined&&have[k]>=v).length; return Math.floor(100/want.length)*ok; }
+function sbStatus(t){ if(t.st==='fin') return ['Bitti',SB_C.fin]; if(t.st==='on') return [`Etkin (%${t.prob|0})`,SB_C.on]; return ['Etkin değil',SB_C.off]; }
+function sbOpen(){ closeWins(); SB.dd=null; SB.pick=false; sbRender(); $('sbw').classList.remove('hidden'); sbFit(); SFX.ui&&SFX.ui('open'); }
+function sbFit(){ const w=$('sbw'); if(!w) return; const H=SB.tabs.length?397:177, k=Math.min(1.2,(innerHeight-8)/H,(innerWidth-8)/520); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(520*k)+'px'; w.style.height=(H*k)+'px'; }
+addEventListener('resize',()=>{ const w=$('sbw'); if(w&&!w.classList.contains('hidden')) sbFit(); });
+const sbPx=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+function sbRender(){ const w=$('sbw'); if(!w) return; const H=SB.tabs.length?397:177, T=SB.tabs, t=T[SB.sel];
+  let h=`<div class="sbtb"><button class="sbsm${SB.help?' dn':''}" data-sbhelp="1">Yardım</button><button class="sblg" data-sbstop="1">Hepsini durdur</button><b>Efsun Botu (Sürüm 2.2)</b><button class="sbx" data-sbclose="1" aria-label="Kapat"></button></div>`;
+  h+=`<div class="sbbar" style="${sbPx(10,35,500,116)}">`;
+  T.forEach((q,i)=>{ const it=S.inv[q.idx], [st,c]=sbStatus(q), on=i===SB.sel;
+    h+=`<div class="sbtab${on?' on':''}" data-sbtab="${i}" style="${sbPx((SB_W+SB_D)*i,0,SB_W,on?116:113)}"><i class="sbsn">Yuva ${q.idx+1}</i>${it&&it===q.it?`<img src="${ITEMS[it.id].icon}" alt="">`:''}<i class="sbst" data-sbst="${i}" style="background:${c}">${st}</i><button class="sbtx" data-sbdel="${i}" aria-label="Kaldır"></button></div>`; });
+  if(T.length<SB_MAX){ const x=T.length?(SB_W+SB_D)*T.length:20; h+=`<button class="sbplus" style="${sbPx(x+(T.length?0:10),43,90,30)}" data-sbadd="1">Eşya yerleştir</button>`; }
+  if(SB.help) h+=`<i class="sbhp" style="left:${(T.length?(SB_W+SB_D)*T.length:30)+20}px;top:${T.length?80:78}px">Eşyayı eklemek için buraya dokun.</i>`;
+  h+='</div>';
+  if(t){ const bl=sbBlocked(t), opts=sbOpts(t), [,sc]=sbStatus(t);
+    h+=`<div class="sbsel" style="${sbPx(10,151,500,235)}"><div style="${sbPx(0,0,500,5)};position:absolute;background:${sc}" data-sbst2="1"></div>`;
+    for(let r=1;r<=5;r++){ const [k,v]=t.b[r-1], y=10+25*(r-1);
+      h+=`<i class="sbl" style="left:15px;top:${y+3}px">Efsun ${r}</i><button class="sbdd" style="${sbPx(70,y,330,20)}" data-sbdd="${r-1}">${k?sbName(k):'- Yok -'}</button>`;
+      h+=`<div class="sbv" style="${sbPx(410,y,80,20)}"><input type="number" inputmode="numeric" min="0" value="${v|0}" data-sbv="${r-1}"></div>`;
+    }
+    h+=`<button class="sbxl${t.st==='on'?' dn':''}" style="${sbPx(160,140,180,25)}" data-sbgo="1">${t.st==='on'?`Efsunla (${t.idx+1}) durdur`:`Efsunla (${t.idx+1}) başlat`}</button>`;
+    h+=`<div class="sbcb" style="${sbPx(10,210,20,20)};background:${SB.rebuy?SB_C.cbY:SB_C.cbN}" data-sbrb="1">${SB.rebuy?'X':''}</div><i class="sbl" style="left:35px;top:212px" data-sbrb="1">Satın almayı etkinleştir</i>`;
+    h+=`<button class="sbdd" style="${sbPx(380,210,120,20)}" data-sbpr="1">Öneriler</button>`;
+    if(SB.help) h+=`<i class="sbhp" style="left:15px;top:190px">Bot, Efsun Nesnesi bitince Genel Mağaza fiyatından satın alsın mı?</i><i class="sbhp" style="left:${190+SB.speed*120}px;top:240px">Botu yavaşlatır.</i>`;
+    if(bl) h+=`<div class="sbblk" style="${sbPx(0,5,500,202)}"><i>${bl}</i></div>`;
+    h+=`</div><div class="sbsl" style="${sbPx(172,360,175,12)}" data-sbsl="1"><span style="left:${(SB.speed*(175-53)).toFixed(1)}px"></span></div>`;
+    if(SB.dd!==null){ const L=SB.dd==='pr'?['Boş',...(LEGEND_WEAPONS[t.it.id]?Object.keys(SB_PROP):[])]:['',...opts], y=SB.dd==='pr'?151+231:151+10+25*SB.dd+21, x=SB.dd==='pr'?390:80, wd=SB.dd==='pr'?120:330;
+      h+=`<div class="sbdl" style="left:${x}px;top:${Math.min(y,H-100)}px;width:${wd}px">${L.map(k=>`<button data-sbpk="${k}">${SB.dd==='pr'?k:(k?sbName(k):'- Yok -')}</button>`).join('')}</div>`; } }
+  if(SB.pick){ const L=[]; for(let k=0;k<BELT0;k++){ const it=S.inv[k]; if(it&&atSet(it)>=0&&!SB.tabs.some(q=>q.idx===k)) L.push(k); }
+    h+=`<div class="sbpk" style="left:120px;top:35px">${L.length?L.map(k=>`<button data-sbpi="${k}"><img src="${ITEMS[S.inv[k].id].icon}" alt=""></button>`).join(''):'<p>Envanterde efsunlanabilir eşya yok.</p>'}</div>`; }
+  w.innerHTML=`<div class="sbz" style="height:${H}px">${h}</div>`; }
+function sbLight(){ const w=$('sbw'); if(!w||w.classList.contains('hidden')) return; SB.tabs.forEach((q,i)=>{ const e=w.querySelector(`[data-sbst="${i}"]`), [st,c]=sbStatus(q); if(e){ e.textContent=st; e.style.background=c; } if(i===SB.sel){ const b=w.querySelector('[data-sbst2]'); if(b) b.style.background=c; } }); }
+function sbStop(t,msg){ t.st='off'; if(msg) say(msg,'c-bad'); }
+function sbTick(){ if(!SB.tabs.length) return; let ch=false, tr=false;
+  for(const t of SB.tabs){ if(t.st!=='on') continue; const bl=sbBlocked(t); if(bl){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — ${bl}`); ch=tr=true; continue; }
+    t.prob=sbProb(t); if(t.prob>=90){ t.st='fin'; say(`Yuva ${t.idx+1}: efsunlama bitti!`,'c-xp'); SFX.refOk&&SFX.refOk(); ch=tr=true; continue; }
+    let k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN);
+    if(k<0&&SB.rebuy){ const pr=ITEMS[SB_VN].price; if(S.yang>=pr&&addItem(SB_VN,1)){ S.yang-=pr; k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN); } }
+    if(k<0){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — Efsun Nesnesi kalmadı${SB.rebuy?' ve Yang yetmiyor':''}.`); ch=tr=true; continue; }
+    const sc=S.inv[k], r=atUse(sc,t.it,true); if(r==='gone') S.inv[k]=null; t.prob=sbProb(t); INVV++; ch=true; }
+  if(ch){ saveGame(); const mw=$('mw'); if(mw&&!mw.classList.contains('hidden')) renderMenu&&renderMenu(true); const w=$('sbw'); if(tr&&w&&!w.classList.contains('hidden')&&SB.dd===null&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sbv)) sbRender(); else sbLight(); } }
+let SB_T=0; setInterval(()=>{ if(!SB.tabs.some(q=>q.st==='on')) return; SB_T+=100; if(SB_T>=(SB_MIN+SB.speed*SB_APP)/60*1000){ SB_T=0; try{ sbTick(); }catch(e){ console.warn('[Efsun botu]',e); } } },100);
+function sbAct(e){ const b=e.target.closest('[data-sbclose],[data-sbhelp],[data-sbstop],[data-sbtab],[data-sbdel],[data-sbadd],[data-sbdd],[data-sbgo],[data-sbrb],[data-sbpr],[data-sbpk],[data-sbpi],[data-sbsl]'); 
+  if(!b){ if(SB.dd!==null||SB.pick){ SB.dd=null; SB.pick=false; sbRender(); } return; } const D=b.dataset, t=SB.tabs[SB.sel]; if(!D.sbadd) SB.pick=false;
+  if(D.sbclose){ $('sbw').classList.add('hidden'); return; }
+  if(D.sbhelp){ SB.help=!SB.help; }
+  else if(D.sbstop){ SB.tabs.forEach(q=>{ if(q.st==='on') q.st='off'; }); say('Efsun botu: tüm işlemler durduruldu.'); }
+  else if(D.sbdel!==undefined){ SB.tabs.splice(+D.sbdel,1); SB.sel=SB.tabs.length?0:-1; SB.dd=null; sbRender(); sbFit(); return; }
+  else if(D.sbtab!==undefined){ SB.sel=+D.sbtab; SB.dd=null; }
+  else if(D.sbadd){ SB.pick=!SB.pick; SB.dd=null; }
+  else if(D.sbpi!==undefined){ const k=+D.sbpi, it=S.inv[k]; SB.pick=false; if(it&&SB.tabs.length<SB_MAX){ SB.tabs.push({idx:k,it,b:[[0,0],[0,0],[0,0],[0,0],[0,0]],st:'off',prob:0}); SB.sel=SB.tabs.length-1; say('Eşya eklendi!'); } sbRender(); sbFit(); return; }
+  else if(D.sbdd!==undefined){ SB.dd=SB.dd===+D.sbdd?null:+D.sbdd; }
+  else if(D.sbpr){ SB.dd=SB.dd==='pr'?null:'pr'; }
+  else if(D.sbpk!==undefined&&t){ if(SB.dd==='pr'){ const P=SB_PROP[D.sbpk]||[], pr=new Set(atProto(t.it)); let r=0; t.b=[[0,0],[0,0],[0,0],[0,0],[0,0]]; for(const [k,v] of P){ if(pr.has(k)||r>=5) continue; t.b[r++]=[k,v]; } }
+    else t.b[SB.dd]=[D.sbpk||0,D.sbpk?t.b[SB.dd][1]:0]; if(t.st==='fin') t.st='off'; SB.dd=null; }
+  else if(D.sbgo&&t){ if(t.st==='on') t.st='off'; else { const bl=sbBlocked(t); if(bl){ say(bl,'c-bad'); return; } t.st='on'; t.prob=sbProb(t); SB_T=1e9; } }
+  else if(D.sbrb){ SB.rebuy=!SB.rebuy; }
+  else if(D.sbsl){ const r=b.getBoundingClientRect(); SB.speed=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); }
+  sbRender(); }
+function sbInput(e){ const i=e.target.dataset&&e.target.dataset.sbv; if(i===undefined) return; const t=SB.tabs[SB.sel]; if(!t) return; t.b[+i][1]=Math.max(0,parseInt(e.target.value,10)||0); if(t.st==='fin'){ t.st='off'; sbLight(); } }
 const m2TipG=lines=>`<div class="mt"><div style="color:${M2TC.title}">${String(lines[0]||'').replace(/<[^>]+>/g,'')}</div>${lines.slice(1).filter(Boolean).map(l=>`<div class="ds">${l}</div>`).join('')}</div>`;   // diğer eşyalar: başlık + açıklama (AppendDescription)
 function m2Tip(it){ { const st=sashTip(it); if(st) return st; } const L=LEGEND_WEAPONS[it.id], A=ARMOR_ITEMS[it.id], E=L&&L.m2?L:A&&A.m2?A:null; if(!E) return null; const u=eU(it.u), at=it.a||[], C=M2TC;
   const ln=(t,c=C.norm)=>`<div style="color:${c}">${t}</div>`, sp='<div class="sp"></div>'; let h=ln(`${E.name}+${u}`,at.length?C.spTitle:C.title);
@@ -6758,7 +6880,7 @@ function dropOnSmith(x,y,ref){
   if(smithNPC.dw) playSmith(smithNPC,smithNPC.dw.A.sword_swing?'sword_swing':'wave');
   { const it=slotAt(ref); if(it&&(it.u|0)>=9&&m2TrOf(it)){ say(`Demirci: Ben yalnız artı basarım. ${ITEMS[it.id].name} +9 eşyanı Jae-Seon Kim bir üst eşyaya dönüştürür.`,'c-sys'); return true; } }   // dönüşümler (item_proto +9 REFINE) Jae-Seon Kim Küp'ünde
   openUpg(ref); return true; }
-function closeWins(){ $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew','wkw','sashw']){ const e=$(w); if(e) e.classList.add('hidden'); } }
+function closeWins(){ $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew','wkw','sashw','sbw']){ const e=$(w); if(e) e.classList.add('hidden'); } }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-win],[data-close],[data-buy],[data-sbuy],[data-kbuy],[data-stat],[data-skup],[data-skact],[data-tab],[data-use],[data-ipg],[data-sksel],[data-lbuy],[data-abuy],[data-belt],#upg'); if(!t) return;
   if(t.dataset.belt!==undefined){ BELTOPEN=t.dataset.belt==='1'; renderMenu(true); return; }
@@ -6975,7 +7097,7 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
   $('chatSend').addEventListener('click',e=>{ e.stopPropagation(); chatSend(); });
   $('avw').addEventListener('click',e=>{ const t=e.target.closest('[data-avt]'); if(t){ AVT=t.dataset.avt; avRender(); $('avList').scrollTop=0; return; } const b=e.target.closest('[data-avbuy]'); if(b){ avBuy(b.dataset.avbuy); } });
   $('avw').addEventListener('pointerdown',e=>e.stopPropagation());
-  $('mallBtn').addEventListener('click',e=>{ e.stopPropagation(); mallOpen(); }); $('dsBtn').addEventListener('click',e=>{ e.stopPropagation(); dsOpen(); }); $('wkBtn').addEventListener('click',e=>{ e.stopPropagation(); const w=$('wkw'); if(!w.classList.contains('hidden')) w.classList.add('hidden'); else wkOpen(); }); $('wkw').addEventListener('click',wkClick); $('wkw').addEventListener('pointerdown',e=>e.stopPropagation()); $('dsw').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('click',e=>{ e.stopPropagation(); cubeAct(e); }); $('sashw').addEventListener('click',e=>{ e.stopPropagation(); sashAct(e); }); $('sashw').addEventListener('pointerdown',e=>e.stopPropagation()); cubeSwipe(); $('dsw').addEventListener('click',e=>{ if(e.target.closest('[data-close]')) return; e.stopPropagation(); dsAct(e); });
+  $('mallBtn').addEventListener('click',e=>{ e.stopPropagation(); mallOpen(); }); $('dsBtn').addEventListener('click',e=>{ e.stopPropagation(); dsOpen(); }); $('wkBtn').addEventListener('click',e=>{ e.stopPropagation(); const w=$('wkw'); if(!w.classList.contains('hidden')) w.classList.add('hidden'); else wkOpen(); }); $('wkw').addEventListener('click',wkClick); $('wkw').addEventListener('pointerdown',e=>e.stopPropagation()); $('dsw').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('click',e=>{ e.stopPropagation(); cubeAct(e); }); $('sashw').addEventListener('click',e=>{ e.stopPropagation(); sashAct(e); }); $('sbw').addEventListener('click',e=>{ e.stopPropagation(); sbAct(e); }); $('sbw').addEventListener('input',sbInput); $('sbw').addEventListener('pointerdown',e=>e.stopPropagation()); $('sbw').addEventListener('keydown',e=>e.stopPropagation()); $('sbBtn').addEventListener('click',e=>{ e.stopPropagation(); const w=$('sbw'); if(!w.classList.contains('hidden')) w.classList.add('hidden'); else sbOpen(); }); $('sashw').addEventListener('pointerdown',e=>e.stopPropagation()); cubeSwipe(); $('dsw').addEventListener('click',e=>{ if(e.target.closest('[data-close]')) return; e.stopPropagation(); dsAct(e); });
   $('mkw').addEventListener('pointerdown',e=>e.stopPropagation());
   $('mkw').addEventListener('click',e=>{ e.stopPropagation(); if(e.target.closest('#mkX')){ $('mkw').classList.add('hidden'); return; }
     const v=e.target.closest('[data-mv]'); if(v){ MK.v=v.dataset.mv; MK.c=null; MK.qs=''; $('mkQ').value=''; mkRender(); $('mkMain').scrollTop=0; return; }
