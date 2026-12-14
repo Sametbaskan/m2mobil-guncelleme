@@ -163,3 +163,44 @@
 #auth .rgEb .rgSm{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:calc(var(--k)*70);height:calc(var(--k)*30);min-width:54px;min-height:22px}
 #auth .rgEmp #n_eok{bottom:calc(var(--k)*40 + 8px)}
 #auth .rgEmp #n_eback{position:absolute;left:calc(var(--k)*25);bottom:calc(var(--k)*40 + 8px)}
+/* ===== Minimal giriş (mavi Reigns panosu kaldırıldı): ortada yalnız kullanıcı adı + şifre, sağda kayıtlı hesaplar ===== */
+#auth.vlogin .rgbd,#auth.vlogin .rgtop{display:none!important}
+#auth.vlogin .awrap{padding:12px 0 18px!important}
+#auth.vlogin .acard{left:calc(var(--lp)*265)!important;top:calc(var(--lp)*165)!important;width:calc(var(--lp)*270)!important;min-height:0!important;padding:calc(var(--lp)*14) calc(var(--lp)*16) calc(var(--lp)*12)!important;box-sizing:border-box!important;
+  background:rgba(8,5,6,.62)!important;border:1px solid rgba(255,206,130,.22)!important;border-radius:10px!important;box-shadow:0 8px 30px rgba(0,0,0,.55)!important}
+#auth.vlogin .acard:not(.v-login)>h2{color:#f3cf86!important;text-shadow:0 1px 2px #000!important;justify-content:center!important}
+#auth.vlogin .abody{gap:calc(var(--lp)*8)!important}
+#auth.vlogin .flb,#auth.vlogin .fi>svg{display:none!important}
+#auth.vlogin .fi{height:calc(var(--lp)*32)!important;padding:0 calc(var(--lp)*10)!important;background:rgba(0,0,0,.45)!important;border:1px solid rgba(255,214,150,.28)!important;border-radius:6px!important;box-shadow:none!important}
+#auth.vlogin .fi:focus-within{border-color:rgba(255,206,120,.75)!important}
+#auth.vlogin .fi input{font:400 max(12px,calc(var(--lp)*13)) Tahoma,Verdana,sans-serif!important;color:#fff!important}
+#auth.vlogin .fi input::placeholder,#auth.vlogin .v-login .fi input::placeholder{color:rgba(255,236,205,.5)!important}
+#auth.vlogin .eye{color:rgba(255,226,180,.6)!important}#auth.vlogin .eye.on{color:#ffe1a8!important}
+#auth.vlogin .meter{background:rgba(255,214,150,.12)!important}
+#auth.vlogin .abtn{width:100%!important;height:calc(var(--lp)*32)!important;margin:calc(var(--lp)*4) 0 0!important;border-radius:6px!important;background:linear-gradient(#e9b24f,#b5701f)!important;border:1px solid rgba(255,230,170,.5)!important}
+#auth.vlogin .abtn:hover:not(:disabled){background:linear-gradient(#f4c262,#c27c25)!important}
+#auth.vlogin .abtn i{font:700 max(11px,calc(var(--lp)*12)) Tahoma,Verdana,sans-serif!important;letter-spacing:.08em!important;color:#2a1405!important;text-shadow:none!important;padding:0!important}
+#auth.vlogin .alinks{position:static!important;width:auto!important;flex-direction:row!important;justify-content:center!important;gap:calc(var(--lp)*18)!important;margin:calc(var(--lp)*10) 0 0!important}
+#auth.vlogin .alinks::before{display:none!important}
+#auth.vlogin .alinks a,#auth.vlogin .alinks a:hover{display:inline!important;width:auto!important;height:auto!important;background:none!important;font:400 max(10px,calc(var(--lp)*11)) Tahoma,Verdana,sans-serif!important;color:#f0d7a6!important;text-decoration:underline!important;text-underline-offset:3px;text-shadow:0 1px 2px #000}
+#auth.vlogin .alinks a:hover{color:#fff!important}
+#auth.vlogin .amsg{color:#ff9d8a!important}
+#auth.vlogin .aload{color:#f3dcb0;padding:calc(var(--lp)*20) 0}
+#auth .asaved{display:none}
+#auth.vin:not(.sel) .asaved{display:flex;flex-direction:column;gap:5px;position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:min(170px,22vw);z-index:4;padding:9px;box-sizing:border-box;background:rgba(8,5,6,.55);border:1px solid rgba(255,206,130,.18);border-radius:10px;font-family:Tahoma,Verdana,sans-serif}
+#auth .ash{font:700 11px Tahoma,Verdana,sans-serif;color:#f3cf86;text-shadow:0 1px 2px #000;padding:0 2px 3px}
+#auth .asr{display:flex;align-items:stretch;gap:3px}
+#auth .asb{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;box-sizing:border-box;border-radius:6px;border:1px solid rgba(255,214,150,.22);background:rgba(0,0,0,.4);color:#fff;font:12px Tahoma,Verdana,sans-serif;text-align:left;cursor:pointer}
+#auth .asb svg{width:13px;height:13px;flex:none;color:#e9b24f}
+#auth .asb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#auth button.asb:hover{border-color:rgba(255,206,120,.7)}
+#auth .asr.off .asb{color:rgba(255,236,205,.35);border-style:dashed;cursor:default}
+#auth .asx{flex:none;width:22px;border:0;border-radius:6px;background:rgba(0,0,0,.35);color:rgba(255,226,180,.6);font:14px/1 Tahoma,sans-serif;cursor:pointer;padding:0}
+#auth .asx:hover{color:#fff;background:rgba(150,40,20,.6)}
+#auth.vlogin .acard:not(.v-login){top:calc(var(--lp)*140)!important;padding-top:calc(var(--lp)*8)!important}
+#auth.vlogin .acard:not(.v-login) .abody{gap:calc(var(--lp)*5)!important}
+#auth.vlogin .acard:not(.v-login) .fi{height:calc(var(--lp)*27)!important}
+#auth.vlogin .acard:not(.v-login) .abtn{height:calc(var(--lp)*28)!important}
+#auth.vlogin .acard:not(.v-login) .alinks{margin-top:calc(var(--lp)*6)!important}
+#auth.vlogin:not(.vin) .afoot{display:none!important}
+#auth.vin:not(.sel) .asaved{top:auto;bottom:max(26px,8vh);transform:none}

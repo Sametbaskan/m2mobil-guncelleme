@@ -40,7 +40,7 @@ const VIEWS = {
     <input type="checkbox" id="a_rem" checked hidden>
     <div class="amsg" id="a_msg" role="alert"></div>
     <button class="abtn" id="a_go" type="submit"><i>Giriş</i></button>`) +
-    `<div class="alinks two"><a href="#" data-v="register">Hesap Oluştur</a><a href="#" data-v="forgot">Şifremi Unuttum</a></div>`,
+    `<div class="alinks two"><a href="#" data-v="register">Hesap oluştur</a><a href="#" data-v="forgot">Şifremi unuttum</a></div>`,
   register: () => `<h2><span>Hesap Oluştur</span></h2>` + B(`
     ${fld('a_user', 'user', 'Kullanıcı adı (3-16)', { ac: 'username', max: 16 })}
     ${fld('a_mail', 'mail', 'E-posta', { type: 'email', ac: 'email', mode: 'email' })}
@@ -78,6 +78,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   root.innerHTML = `<div class="abg"><i class="aimg"></i><i class="avig"></i></div>
   <div class="rgtop" id="rg_top"><span>Drakon M2'ye hoş geldin</span></div>
   <div class="ascroll"><div class="awrap"><div class="abanner"><img class="rgbd" src="m2/rg/login/bg-board.webp" alt=""><div class="alogo"><img src="m2/rg/login/logotype.webp" alt="DrakonM2"></div><form class="acard" id="a_card" novalidate></form></div><div class="afoot" id="a_foot"></div></div></div>
+  <div class="asaved" id="a_saved"></div>
   <div class="csel" id="c_sel">
     <div class="cname" id="c_np" hidden></div>
     <div class="cnav"><button class="carr" id="c_l" type="button" aria-label="Önceki karakter" hidden></button><div class="cdots" id="c_dots"></div><button class="carr" id="c_r" type="button" aria-label="Sonraki karakter" hidden></button></div>
@@ -110,7 +111,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   const msg = (t, ok) => { const m = $('#a_msg'); if (m) { m.textContent = t || ''; m.className = 'amsg' + (ok ? ' ok' : ''); } };
   const setBusy = b => { busy = b; const g = $('#a_go'); if (g) { g.disabled = b; g.classList.toggle('busy', b); } };
   const top = t => { const e = root.querySelector('#rg_top span'); if (e) e.textContent = t; };
-  const show = v => { setSel(false); view = v; top({ login: "Drakon M2'ye hoş geldin", register: 'Hesap oluştur', forgot: 'Şifremi unuttum', pass: 'Şifre değiştir' }[v] || "Drakon M2'ye hoş geldin"); root.classList.toggle('vlogin', ['login', 'register', 'forgot', 'pass'].includes(v)); card.className = 'acard v-' + v; card.innerHTML = VIEWS[v](); wire(); const f = card.querySelector('input:not([type=checkbox]):not([type=radio])'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); };
+  const show = v => { setSel(false); view = v; top({ login: "Drakon M2'ye hoş geldin", register: 'Hesap oluştur', forgot: 'Şifremi unuttum', pass: 'Şifre değiştir' }[v] || "Drakon M2'ye hoş geldin"); root.classList.toggle('vlogin', ['login', 'register', 'forgot', 'pass'].includes(v)); root.classList.toggle('vin', v === 'login'); if (v === 'login') renderSaved(); card.className = 'acard v-' + v; card.innerHTML = VIEWS[v](); wire(); const f = card.querySelector('input:not([type=checkbox]):not([type=radio])'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); };
 
   function wire() {
     card.querySelectorAll('[data-v]').forEach(a => a.onclick = e => { e.preventDefault(); if (busy) return; if (a.dataset.v === 'chars') showChars(); else show(a.dataset.v); });
@@ -122,7 +123,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   }
   async function submit() {
     const v = id => ($('#' + id) || {}).value || '';
-    if (view === 'login') await A.login({ id: v('a_id'), password: v('a_pw'), remember: $('#a_rem').checked });   // başarılıysa onUser tetiklenir
+    if (view === 'login') { const id = v('a_id').trim(), pw = v('a_pw'); await A.login({ id, password: pw, remember: $('#a_rem').checked }); acctSave(id, pw); }   // başarılıysa onUser tetiklenir; hesap kayıtlı hesaplara eklenir
     else if (view === 'register') {
       registering = true;
       try { const r = await A.register({ username: v('a_user'), email: v('a_mail'), password: v('a_pw'), password2: v('a_pw2') });
@@ -138,6 +139,23 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
       if (h && pick) { h.set(c.id, pick); if (pick !== h.cur()) { h.apply(pick); h.flag('keepch', c.id); location.reload(); return; } }   // model oyun açılırken yüklenir: yenile, yeni karakter seçili gelsin
       await showChars();
     }
+  }
+  /* ---- kayıtlı hesaplar (en fazla 4, bu cihazda saklanır; dokununca giriş) ---- */
+  const AK = 'drakon.accts', ACC_MAX = 4;
+  const enc = p => { try { return btoa(unescape(encodeURIComponent(p))).split('').reverse().join(''); } catch (_) { return ''; } };
+  const dec = p => { try { return decodeURIComponent(escape(atob(String(p).split('').reverse().join('')))); } catch (_) { return ''; } };
+  const accts = () => { try { const a = JSON.parse(localStorage.getItem(AK) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.u).slice(0, ACC_MAX) : []; } catch (_) { return []; } };
+  const acctPut = a => { try { localStorage.setItem(AK, JSON.stringify(a.slice(0, ACC_MAX))); } catch (_) {} };
+  function acctSave(u, p) { if (!u || !p) return; const a = accts(), i = a.findIndex(x => x.u.toLowerCase() === u.toLowerCase());
+    if (i >= 0) a[i] = { u, p: enc(p) }; else { if (a.length >= ACC_MAX) a.pop(); a.unshift({ u, p: enc(p) }); } acctPut(a); }
+  const saved = root.querySelector('#a_saved');
+  function renderSaved() { const a = accts();
+    saved.innerHTML = `<div class="ash">Kayıtlı hesaplar</div>` + Array.from({ length: ACC_MAX }, (_, i) => { const x = a[i];
+      return x ? `<div class="asr"><button type="button" class="asb" data-ai="${i}">${IC.user}<span>${esc(x.u)}</span></button><button type="button" class="asx" data-ax="${i}" aria-label="Kaldır" title="Listeden kaldır">×</button></div>`
+        : `<div class="asr off"><span class="asb">Boş</span></div>`; }).join('');
+    saved.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { if (busy || view !== 'login') return; const x = accts()[+b.dataset.ai]; if (!x) return;
+      const i1 = $('#a_id'), i2 = $('#a_pw'); if (!i1 || !i2) return; i1.value = x.u; i2.value = dec(x.p); card.requestSubmit ? card.requestSubmit() : card.dispatchEvent(new Event('submit', { cancelable: true })); });
+    saved.querySelectorAll('[data-ax]').forEach(b => b.onclick = () => { const a2 = accts(); a2.splice(+b.dataset.ax, 1); acctPut(a2); renderSaved(); });
   }
   let entering = false;
   async function enter(c) { if (entering) return; entering = true;
@@ -243,7 +261,10 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
     return;
   }
   card.innerHTML = '<div class="aload">Bağlanılıyor…</div>';
-  try { await A.init(); } catch (err) { card.innerHTML = `<div class="amsg" style="display:block">${esc(A.explain(err))}</div><button class="abtn" type="button" onclick="location.reload()">Tekrar Dene</button>`; return; }
+  try { await A.init();
+    const h0 = HM(), resume = h0 && (h0.flag('keepch') || h0.flag('autoch'));
+    if (!resume && await A.firstUser()) await A.logout().catch(() => {});   // oyun açılınca hesaba kendiliğinden girilmez
+  } catch (err) { card.innerHTML = `<div class="amsg" style="display:block">${esc(A.explain(err))}</div><button class="abtn" type="button" onclick="location.reload()">Tekrar Dene</button>`; return; }
   A.onUser(async u => {
     if (registering) return;
     if (u) { if (state.user && state.user.uid === u.uid && view !== 'login' && view !== 'register') return; state.user = u; await showChars(); }
