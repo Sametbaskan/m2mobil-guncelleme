@@ -77,11 +77,11 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   let state = { user: null, name: '', chars: [], ci: 0 }, view = 'login', busy = false, booted = false, registering = false;
   root.innerHTML = `<div class="abg"><i class="aimg"></i><i class="avig"></i></div>
   <div class="rgtop" id="rg_top"><span>Drakon M2'ye hoş geldin</span></div>
-  <div class="ascroll"><div class="awrap"><div class="abanner"><img class="rgbd" src="m2/rg/login/bg-board.webp" alt=""><div class="alogo"><img src="m2/rg/login/logotype.webp" alt="Reigns"></div><form class="acard" id="a_card" novalidate></form></div><div class="afoot" id="a_foot"></div></div></div>
+  <div class="ascroll"><div class="awrap"><div class="abanner"><img class="rgbd" src="m2/rg/login/bg-board.webp" alt=""><div class="alogo"><img src="m2/rg/login/logotype.webp" alt="DrakonM2"></div><form class="acard" id="a_card" novalidate></form></div><div class="afoot" id="a_foot"></div></div></div>
   <div class="csel" id="c_sel">
     <div class="cname" id="c_np" hidden></div>
     <div class="cnav"><button class="carr" id="c_l" type="button" aria-label="Önceki karakter" hidden></button><div class="cdots" id="c_dots"></div><button class="carr" id="c_r" type="button" aria-label="Sonraki karakter" hidden></button></div>
-    <div class="rgRc"><img class="rglg" src="m2/rg/sel/logotype.webp" alt="Reigns"><div class="cpanel rgSB">
+    <div class="rgRc"><img class="rglg" src="m2/rg/sel/logotype.webp" alt="DrakonM2"><div class="cpanel rgSB">
       <div class="rgST"><b>Karakter Bilgisi</b><i></i><button type="button" class="rgXb" id="c_x" aria-label="Çıkış yap" title="Çıkış yap"></button></div>
       <div class="cflag" id="c_flag" hidden></div>
       <div class="rgRow"><label>Ad:</label><span id="c_name"></span></div><div class="rgRow"><label>Lonca:</label><span id="c_guild"></span></div><div class="rgRow"><label>Oyun süresi:</label><span><b id="c_pt"></b> dk</span></div>
@@ -97,7 +97,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
     <div class="rgCL">${[0, 1, 3, 2].map((c, i) => `<button type="button" class="rgCc" data-nc="${c}" aria-label="${CLS4[c].n}" style="top:calc(var(--k)*${[-6, 94, 194, 294][i]})"></button>`).join('')}
       <button type="button" class="rgCg" id="n_f" aria-label="Kadın" style="top:calc(var(--k)*63)"></button><button type="button" class="rgCg" id="n_m" aria-label="Erkek" style="top:calc(var(--k)*163)"></button>
       <button type="button" class="rgCg" disabled aria-label="Görünüm I" title="Görünüm seçimi yok" style="top:calc(var(--k)*263)"></button><button type="button" class="rgCg" disabled aria-label="Görünüm II" title="Görünüm seçimi yok" style="top:calc(var(--k)*363)"></button></div>
-    <div class="rgRc"><img class="rglg" src="m2/rg/create/logotype.webp" alt="Reigns"><div class="cpanel npanel rgSB rgNB">
+    <div class="rgRc"><img class="rglg" src="m2/rg/create/logotype.webp" alt="DrakonM2"><div class="cpanel npanel rgSB rgNB">
       <div class="rgST"><b>Karakter Açıklaması</b><i></i><button type="button" class="rgXb" id="n_back" aria-label="Geri"></button></div>
       <div class="rgCn" id="n_np"></div><div class="ndesc" id="n_desc"></div>
       <div class="rgGs">${['hp:vit', 'sp:int', 'st:str', 'dx:dex'].map(s => { const [k, g] = s.split(':'); return `<div class="rgG"><i class="rgGi" style="background-image:url(m2/rg/gui/common/gauge/indicator-${g}.webp)"></i><div class="rgGt"><i id="n_${k}_b"></i></div><b id="n_${k}"></b></div>`; }).join('')}</div></div></div>

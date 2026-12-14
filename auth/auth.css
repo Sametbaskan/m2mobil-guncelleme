@@ -44,7 +44,7 @@
 #auth .abanner{width:calc(var(--lp)*800)!important;height:calc(var(--lp)*420)!important;padding:0!important;border:0!important;border-image:none!important;box-shadow:none!important;display:block!important;background:none!important}
 #auth .abanner>*{position:absolute!important}
 #auth .rgbd{left:0;top:calc(var(--lp)*22);width:calc(var(--lp)*800);height:calc(var(--lp)*495);pointer-events:none;z-index:0!important}
-#auth .alogo{display:block!important;left:calc(var(--lp)*238);top:calc(var(--lp)*-40);width:calc(var(--lp)*325);z-index:3!important;pointer-events:none}
+#auth .alogo{display:block!important;left:calc(var(--lp)*238);top:calc(var(--lp)*-30);width:calc(var(--lp)*325);z-index:3!important;pointer-events:none}
 #auth .alogo img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 #auth .acard{left:calc(var(--lp)*113);top:calc(var(--lp)*150);width:calc(var(--lp)*280);min-height:calc(var(--lp)*240);display:block!important;margin:0!important;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;max-width:none!important;z-index:2!important}
 #auth .acard>h2{display:none!important}
@@ -93,7 +93,7 @@
 #auth .cslot small{font-weight:400;font-size:.8em;color:#9fb3ba;margin-right:2px}
 /* sağ sütun: logo + bilgi panosu */
 #auth .rgRc{position:absolute;right:calc(var(--k)*20);top:calc(var(--k)*20 + max(20px,var(--k)*29) + 2px);width:calc(var(--k)*271);display:flex;flex-direction:column;align-items:center;pointer-events:auto;z-index:3}
-#auth .rglg{width:calc(var(--k)*240);height:auto;margin-bottom:calc(var(--k)*-14);position:relative;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#auth .rglg{width:calc(var(--k)*175);height:auto;margin-bottom:calc(var(--k)*-14);position:relative;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 #auth .rgSB{position:relative!important;inset:auto!important;transform:none!important;width:calc(var(--k)*271)!important;height:calc(var(--k)*416)!important;max-height:none!important;margin:0!important;padding:calc(var(--k)*16) calc(var(--k)*22) 0 calc(var(--k)*24)!important;box-sizing:border-box!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;
   background:url(../m2/rg/sel/board.webp) 0 0/100% 100% no-repeat!important;display:block!important;overflow:visible!important}
 #auth .rgSB::before,#auth .rgSB::after{display:none!important}
