@@ -737,6 +737,43 @@ body.cvon #hud>*:not(#mw){visibility:hidden!important}
 #cubew .cgc{right:1px;bottom:0;font:700 9px Tahoma,sans-serif;color:#fff}
 #cubew .cyang{position:absolute;left:33px;width:236px;top:469px;text-align:center;font:700 10px Tahoma,sans-serif;color:#ffe2a0;pointer-events:none}
 #cubew .cbt{font:700 10px Tahoma,sans-serif;color:#f1e2bd;text-shadow:0 1px 2px #000}
+#wkw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(780px,96vw);height:min(560px,92vh);max-height:none;display:flex;flex-direction:column;z-index:30;overflow:hidden;padding:8px 10px}
+#wkw h2{margin:0 0 5px;font-size:18px}
+#wkBody{flex:1;min-height:0;display:flex;flex-direction:column}
+#wkw .wkq input{width:100%;box-sizing:border-box;padding:5px 9px;background:rgba(0,0,0,.55);border:1px solid #4a3d2e;color:#fff;font:13px var(--body);border-radius:2px;outline:none}
+#wkw .wkq input:focus{border-color:var(--gold-d)}
+#wkw .wktabs{display:flex;gap:4px;margin:5px 0;overflow-x:auto;flex:none;-webkit-overflow-scrolling:touch}
+#wkw .wktabs .btn{flex:none;padding:3px 9px;font-size:11px;white-space:nowrap}
+#wkw .wkmain{flex:1;min-height:0;display:flex;gap:6px}
+#wkw .wklist{flex:0 0 40%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+#wkw .wkpg{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(0,0,0,.3);border:1px solid #3a3024;padding:6px 7px}
+#wkw .wkr{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;text-align:left;padding:3px 5px;margin:0 0 3px;background:rgba(0,0,0,.45);border:1px solid #4a3d2e;color:#d8ccb2;font:11px var(--body);border-radius:0;cursor:pointer}
+#wkw div.wkr{cursor:default}
+#wkw .wkr:active{border-color:var(--gold-d)}
+#wkw .wkr>img{width:28px;height:28px;flex:none;object-fit:contain}
+#wkw .wkr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#wkw .wkr b{font-size:12px;color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#wkw .wkr small{color:#a99d86;font-size:10px;line-height:1.3}
+#wkw .wkr em{font-style:normal;font-weight:700;color:#9fd38a;white-space:nowrap;font-size:11px}
+#wkw .wkr em.lo{color:#ffd27a}
+#wkw .wkmats img{width:16px;height:16px;vertical-align:middle;object-fit:contain}
+#wkw .wklv{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font:700 11px var(--body);font-style:normal;color:#e8dcc0;background:#2a2219;border:1px solid #5a4a35}
+#wkw .wklv.b{background:#4a1d17;border-color:#a0483a;color:#ffd0c4}
+#wkw .wklv.s{background:#1d2a33;border-color:#4b7186;color:#cfe8f4}
+#wkw .wklv.c{background:#2b2615;border-color:#8a7440;color:#ffe2a0}
+#wkw .wkhd{display:flex;gap:9px;align-items:center;margin:2px 0 4px}
+#wkw .wkhd>img,#wkw .wkhd>.wklv{width:40px;height:40px;object-fit:contain;font-size:14px}
+#wkw .wkhd b{display:block;color:var(--gold);font:700 15px var(--body)}
+#wkw .wkhd small{display:block;color:#bfb39a;font-size:11px}
+#wkw h3{margin:8px 0 4px;font:700 12px var(--body);color:#ffd88a;border-bottom:1px solid #3a3024;padding-bottom:2px}
+#wkw .wknote{margin:2px 0;color:#8f8470;font-size:10px}
+#wkw .wkno{color:#a99d86;font-size:11px;margin:6px 2px}
+#wkw .wkmore,#wkw .wkbk{background:none;border:0;color:#7fd4e6;font:11px var(--body);padding:2px 4px;cursor:pointer}
+#wkw .wkbk{display:none}
+#wkw.pgon .wkbk{display:inline-block}
+@media (max-width:620px){ #wkw .wklist{flex:1} #wkw .wkpg{display:none} #wkw.pgon .wklist{display:none} #wkw.pgon .wkpg{display:block} }
+#wkw .wktabs .btn.on{color:#fff;filter:brightness(1.45);outline:1px solid var(--gold);outline-offset:-1px}
+#wkw .wkr>em:last-child{margin-left:auto}
 #avw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;display:flex;flex-direction:column;z-index:30}
 #avw .avtop{display:flex;flex-direction:column;gap:1px;font:700 13px var(--body);color:#fff;margin-bottom:6px}#avw .avtop b{color:#ffd88a}#avw .avtop small{font:400 10px var(--body);color:#c9c0ac}
 #avw .avtabs{display:flex;gap:6px;margin-bottom:6px}#avw .avtabs .btn{flex:1}
@@ -988,6 +1025,7 @@ body.qsedit #slots .slot{outline-offset:0}
       <button class="rb" data-win="inv" aria-label="Envanter"><img data-ui="inv" alt=""><span>Envanter</span></button>
       <button class="rb" data-win="skw" aria-label="Yetenekler"><img data-ui="skill" alt=""><span>Yetenekler</span></button>
       <button class="rb" id="dsBtn" aria-label="Simya"><img src="m2/ui/ds_btn.webp" alt=""><span>Simya</span></button>
+      <button class="rb" id="wkBtn" aria-label="Ansiklopedi"><img src="m2/icon/50300.webp" alt=""><span>Wiki</span></button>
       <button class="rb" id="mallBtn" aria-label="Nesne Market"><img data-ui="mall" alt=""><span>Market</span></button>
       <button class="rb" id="gfxBtn" aria-label="Ayarlar"><img data-ui="sys" alt=""><span>Ayarlar</span></button>
     </div>
@@ -997,6 +1035,7 @@ body.qsedit #slots .slot{outline-offset:0}
   <div id="bsw" class="win panel hidden"><h2>Biyolog Malzemeleri <span class="x" data-close="bsw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="bsKp">0</b><small>Biyolog görevlerinin eşyaları, ruh taşları ve özüt</small></div><div class="avlist" id="bsList"></div></div>
   <div id="dsw" class="hidden"></div>
   <div id="cubew" class="hidden"></div>
+  <div id="wkw" class="win panel hidden"><h2>Ansiklopedi <span class="x" data-close="wkw"><img data-ui="close" alt=""></span></h2><div id="wkBody"></div></div>
   <div id="avw" class="win panel hidden"><h2>Avcı <span class="x" data-close="avw"><img data-ui="close" alt=""></span></h2><div class="avtop">Canavar puanın: <b id="avKp">0</b><small>Seviyene yakın canavarlar (en çok 15 seviye altı) puan verir: normal 1 · güçlü 2–3 · Metin taşı 10 · patron 50</small></div><div class="avtabs"><button class="btn on" data-avt="r">Binekler</button><button class="btn" data-avt="p">Evcil Hayvanlar</button><button class="btn" data-avt="c">Kostüm</button></div><div class="avlist" id="avList"></div></div>
   <div id="mkw" class="hidden"><div class="mkt"><div class="mkbal"><img src="m2/ui/mall.webp" alt=""><div><span>EP:</span><b id="mkEp">0</b></div></div>
     <div class="mknav"><button data-mv="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></button><button data-mv="ep" class="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8h6M9 12h5M9 16h6M9 8v8" stroke="#1b1208" stroke-width="1.8" fill="none"/></svg><span>Ep Satın Al</span></button><button data-mv="log"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#1b1208" stroke-width="1.8" fill="none"/></svg><span>Satın Almalar</span></button><button data-mv="pop"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10z"/></svg><span>Popüler</span></button><button data-mv="off"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.8" fill="#1b1208"/></svg><span>Teklifler</span></button></div>
@@ -1084,7 +1123,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797251888;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797254236;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -4288,6 +4327,114 @@ if(MK_FREE) for(const r of MKI){ r.ep=0; delete r.old; delete r.off; }
 for(const id of ['m2i71084','m2i71085','m2i25041','bs_atk','bs_crit','m2i70005','m2i70043','m2i70058','bossring']){ const r=MKI.find(x=>x.id===id); if(r) r.pop=1; }
 const mkPrice=r=>r.ep;
 const MK={v:'home',c:null,q:{},qs:''};
+const M2MOBMAP={"101":["m2a1","m2b1","m2c1"],"102":["m2a1","m2b1","m2c1"],"103":["m2a1","m2b1","m2c1"],"104":["m2a1","m2b1","m2c1"],"105":["m2a1","m2b1","m2c1"],"106":["m2a1","m2b1","m2c1"],"107":["m2a1","m2b1","m2c1"],"108":["m2a1","m2b1","m2c1"],"109":["m2a1","m2b1","m2c1"],"110":["m2a1","m2b1","m2c1"],"111":["m2a1","m2b1","m2c1"],"112":["m2a1","m2b1","m2c1"],"113":["m2a1","m2b1","m2c1"],"114":["m2a1","m2b1","m2c1"],"115":["m2a1","m2b1","m2c1"],"136":["m2a1","m2b1","m2c1"],"138":["m2a1","m2b1","m2c1"],"142":["m2a1","m2b1","m2c1"],"144":["m2a1","m2b1","m2c1"],"151":["m2a1","m2b1","m2c1"],"152":["m2a1","m2b1","m2c1"],"153":["m2a1","m2b1","m2c1"],"154":["m2a1","m2b1","m2c1"],"155":["m2a1","m2b1","m2c1"],"171":["m2a1","m2b1","m2c1"],"172":["m2a1","m2b1","m2c1"],"173":["m2a1","m2b1","m2c1"],"174":["m2a1","m2b1","m2c1"],"175":["m2a1","m2b1","m2c1"],"176":["m2a1","m2b1","m2c1"],"177":["m2a1","m2b1","m2c1"],"178":["m2a1","m2b1","m2c1"],"179":["m2a1","m2b1","m2c1"],"180":["m2a1","m2b1","m2c1"],"181":["m2a1","m2b1","m2c1"],"182":["m2a1","m2b1","m2c1"],"183":["m2a1","m2b1","m2c1"],"184":["m2a1","m2b1","m2c1"],"185":["m2a1","m2b1","m2c1"],"191":["m2a1","m2b1","m2c1"],"192":["m2a1","m2b1","m2c1"],"193":["m2a1","m2b1","m2c1"],"194":["m2a1","m2b1","m2c1"],"301":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"302":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"303":["m2a1","m2b1","m2c1"],"304":["m2a1","m2b1","m2c1"],"331":["m2a3","m2b3","m2c3"],"332":["m2a3","m2b3","m2c3"],"333":["m2a3","m2b3","m2c3"],"334":["m2a3","m2b3","m2c3"],"351":["m2a1","m2b1","m2c1"],"352":["m2a1","m2b1","m2c1"],"354":["m2a1","m2b1","m2c1"],"391":["m2a1","m2b1","m2c1"],"392":["m2a1","m2b1"],"393":["m2a1","m2b1","m2c1"],"394":["m2a1","m2b1","m2c1"],"395":["m2a1","m2b1","m2c1"],"396":["m2a1","m2b1","m2c1"],"397":["m2a1","m2b1","m2c1"],"398":["m2a1","m2b1","m2c1"],"401":["m2a3","m2b3","m2c3"],"402":["m2a3","m2b3","m2c3"],"403":["m2a3","m2b3","m2c3"],"404":["m2a3","m2b3","m2c3"],"405":["m2a3","m2b3","m2c3"],"406":["m2a3","m2b3","m2c3"],"431":["m2a3","m2b3","m2c3"],"432":["m2a3","m2b3","m2c3"],"433":["m2a3","m2b3","m2c3"],"434":["m2a3","m2b3","m2c3"],"435":["m2a3","m2b3","m2c3"],"436":["m2a3","m2b3","m2c3"],"451":["m2a3","m2b3","m2c3"],"453":["m2a3","m2b3","m2c3"],"454":["m2a3","m2b3","m2c3"],"455":["m2a3","m2b3","m2c3"],"456":["m2a3","m2b3","m2c3"],"491":["m2a3","m2b3","m2c3"],"492":["m2a3","m2b3","m2c3"],"493":["m2a3","m2b3","m2c3"],"494":["m2a3","m2b3","m2c3"],"501":["m2a3","m2b3","m2c3"],"502":["m2a3","m2b3","m2c3"],"503":["m2a3","m2b3","m2c3"],"504":["m2a3","m2b3","m2c3"],"531":["m2a2","m2a3","m2b3","m2c3"],"532":["m2a2","m2a3","m2b3","m2c3"],"533":["m2a2","m2a3","m2b3","m2c3"],"534":["m2a2","m2a3","m2b3","m2c3"],"551":["m2a3","m2b3","m2c3"],"552":["m2a3","m2b3","m2c3"],"553":["m2a3","m2b3","m2c3"],"554":["m2a3","m2b3","m2c3"],"591":["m2a3","m2b3","m2c3"],"601":["m2a2"],"602":["m2a2"],"603":["m2a2"],"604":["m2a2"],"631":["m2a2"],"632":["m2a2"],"633":["m2a2"],"634":["m2a2"],"635":["m2a2"],"636":["m2a2"],"637":["m2a2"],"651":["m2a2"],"652":["m2a2"],"653":["m2a2"],"654":["m2a2"],"655":["m2a2"],"656":["m2a2"],"657":["m2a2"],"691":["m2a2"],"701":["m2a2"],"702":["m2a2"],"703":["m2a2"],"704":["m2a2"],"705":["m2a2"],"706":["m2a2"],"707":["m2a2"],"751":["m2a2"],"752":["m2a2"],"753":["m2a2"],"754":["m2a2"],"755":["m2a2"],"756":["m2a2"],"757":["m2a2"],"901":["m2snow"],"902":["m2snow"],"903":["m2snow"],"904":["m2snow"],"905":["m2snow"],"906":["m2snow"],"907":["m2snow"],"931":["m2snow"],"932":["m2snow"],"933":["m2snow"],"934":["m2snow"],"935":["m2snow"],"936":["m2snow"],"937":["m2snow"],"1001":["m2dt"],"1002":["m2dt"],"1003":["m2dt"],"1004":["m2dt"],"1031":["m2dt"],"1032":["m2dt"],"1101":["m2snow"],"1102":["m2snow"],"1103":["m2snow"],"1104":["m2snow"],"1105":["m2snow"],"1106":["m2snow"],"1107":["m2snow"],"1131":["m2sk1"],"1132":["m2sk1"],"1133":["m2sk1"],"1134":["m2sk1"],"1135":["m2sk1"],"1136":["m2sk1"],"1137":["m2sk1"],"1171":["m2snow"],"1192":["m2sk1"],"1901":["m2snow"],"2001":["m2desert"],"2002":["m2desert"],"2003":["m2desert"],"2004":["m2desert"],"2005":["m2desert"],"2031":["m2sd1"],"2032":["m2sd1"],"2033":["m2sd1"],"2034":["m2sd1"],"2035":["m2sd1"],"2036":["m2sd1"],"2051":["m2desert"],"2052":["m2desert"],"2053":["m2desert"],"2054":["m2desert"],"2061":["m2sd2"],"2062":["m2sd2"],"2063":["m2sd2"],"2064":["m2sd2"],"2065":["m2sd2"],"2071":["m2sd3"],"2072":["m2sd3"],"2073":["m2sd3"],"2074":["m2sd3"],"2075":["m2sd3"],"2091":["m2sd1"],"2093":["m2sd2"],"2102":["m2desert"],"2103":["m2a2","m2desert"],"2104":["m2desert"],"2105":["m2desert"],"2106":["m2desert"],"2107":["m2desert"],"2108":["m2desert"],"2131":["m2desert"],"2132":["m2sd2"],"2133":["m2sd2"],"2134":["m2sd2"],"2135":["m2sd2"],"2136":["m2sd2"],"2137":["m2sd2"],"2138":["m2sd2"],"2158":["m2desert"],"2191":["m2desert"],"2201":["m2flame"],"2202":["m2flame"],"2203":["m2flame"],"2204":["m2flame"],"2205":["m2flame"],"2206":["m2flame"],"2291":["m2flame"],"2301":["m2trent"],"2302":["m2trent"],"2303":["m2trent"],"2304":["m2trent"],"2305":["m2trent"],"2307":["m2trent2"],"2311":["m2trent2"],"2312":["m2trent2"],"2313":["m2trent2"],"2314":["m2trent2"],"2315":["m2trent2"],"2401":["m2sk1","m2sk2"],"2402":["m2sk1","m2sk2"],"2403":["m2sk1","m2sk2"],"2411":["m2sk2"],"2412":["m2sk2"],"2413":["m2sk2"],"2414":["m2sk2"],"2491":["m2sk2"],"2501":["m2dc"],"2502":["m2dc"],"2503":["m2dc"],"2504":["m2dc"],"2505":["m2dc"],"3001":["m2cd"],"3002":["m2cd"],"3003":["m2cd"],"3004":["m2cd"],"3005":["m2cd"],"3090":["m2cd"],"3091":["m2cd"],"3101":["m2dw","m2mt"],"3102":["m2dw","m2mt"],"3103":["m2dw","m2mt"],"3104":["m2dw","m2mt"],"3105":["m2dw","m2mt"],"3190":["m2mt"],"3191":["m2mt"],"3201":["m2cd"],"3202":["m2cd"],"3203":["m2cd"],"3204":["m2cd"],"3205":["m2cd"],"3290":["m2cd"],"3291":["m2cd"],"3301":["m2dw"],"3302":["m2dw"],"3303":["m2dw"],"3304":["m2dw"],"3305":["m2dw"],"3390":["m2dw"],"3391":["m2dw"],"3401":["m2bs"],"3402":["m2bs"],"3403":["m2bs"],"3404":["m2bs"],"3405":["m2bs"],"3490":["m2bs"],"3491":["m2bs"],"3501":["m2bs","m2cd"],"3502":["m2bs","m2cd"],"3503":["m2bs","m2cd"],"3504":["m2bs","m2cd"],"3505":["m2bs","m2cd"],"3551":["m2mt"],"3552":["m2mt"],"3553":["m2mt"],"3554":["m2mt"],"3555":["m2mt"],"3590":["m2bs","m2cd"],"3591":["m2bs"],"3595":["m2mt"],"3596":["m2mt"],"3601":["m2bs"],"3602":["m2bs"],"3603":["m2bs"],"3604":["m2bs"],"3605":["m2bs"],"3690":["m2bs"],"3691":["m2bs"],"3701":["m2mt"],"3702":["m2mt"],"3703":["m2mt"],"3704":["m2mt"],"3705":["m2mt"],"3790":["m2mt"],"3791":["m2mt"],"3801":["m2dw"],"3802":["m2dw"],"3803":["m2dw"],"3804":["m2dw"],"3805":["m2dw"],"3890":["m2dw"],"3891":["m2dw"],"3904":["m2mt"],"3905":["m2dw"],"3906":["m2dw"],"3907":["m2dw"],"3908":["m2dw"],"3909":["m2dw"],"3910":["m2dw"],"3911":["m2dw"],"3912":["m2dw"],"3913":["m2dw"],"6001":["m2fdung"],"6002":["m2fdung"],"6003":["m2fdung"],"6004":["m2fdung"],"6005":["m2fdung"],"6006":["m2fdung"],"6007":["m2fdung"],"6008":["m2fdung"],"6009":["m2fdung"],"8001":["m2a1","m2b1","m2c1"],"8002":["m2a1","m2b1","m2c1"],"8003":["m2a1","m2b1","m2c1"],"8004":["m2a1","m2b1","m2c1"],"8005":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"8006":["m2a3","m2b3","m2c3"],"8007":["m2a3","m2b3","m2c3"],"8008":["m2desert"],"8009":["m2a2","m2desert"],"8010":["m2desert"],"8011":["m2snow"],"8013":["m2snow"],"8014":["m2flame"],"8015":["m2dt"],"8024":["m2trent"],"8025":["m2trent"],"8026":["m2trent2"],"8027":["m2trent2"],"8051":["m2cd"],"8052":["m2bs","m2cd"],"8053":["m2bs"],"8054":["m2dw","m2mt"],"8055":["m2mt"],"8056":["m2dw"],"20047":["m2a1","m2a2","m2a3","m2b1","m2c1","m2c3","m2cd","m2desert","m2mt","m2snow"],"20049":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"20050":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"20051":["m2a1","m2a3","m2b1","m2b3","m2c1","m2c3"],"20052":["m2a1","m2a2","m2a3","m2b1","m2c1","m2c3","m2desert"],"20053":["m2a2","m2a3","m2b3","m2c3","m2desert"],"20054":["m2a2","m2a3","m2b3","m2c3","m2desert"],"20055":["m2desert","m2flame","m2snow"],"20056":["m2a2","m2desert","m2flame","m2snow"],"20057":["m2bs","m2cd","m2desert","m2flame","m2snow"],"20058":["m2cd","m2dw","m2flame","m2snow"],"20059":["m2cd","m2dw","m2flame","m2snow"],"30101":["m2dc"],"30301":["m2bs","m2cd","m2dw"],"30302":["m2bs","m2cd","m2dw","m2mt"],"30303":["m2bs","m2cd","m2dw","m2mt"],"30304":["m2bs","m2cd","m2dw"],"30305":["m2bs","m2dw","m2mt"]};   // canavar → harita (m2/*/regen.json + BOSS_TP), wiki için
+/* ---- Ansiklopedi (wiki): tüm veriler oyunun kendi tablolarından kendiliğinden çıkarılır ----
+   Kaynaklar: M2DROP (mob_drop_item), M2CD (common_drop_item), M2BOSSCHEST + M2CHEST (special_item_group), CUBE (cube.txt),
+   M2TRF/M2TRC (item_proto +9 REFINE + refine_proto), VEND (satıcılar), M2MOBMAP (regen). Şanslar: oyuncu ile canavar aynı seviyede, DROP_RATE ile. */
+const WKRR=4e6, WK_RK=['Sıradan','Güçlü','Elit','Lider ve patron'];
+const WK_EX={   // m2Drops dışındaki düşüşler (killMob, dsKillDrop, zindan kodları)
+  m2i30270:[`Simya açıldıktan sonra (Sv. ${DS_LV}+): her patron 1–3 adet · Metin taşı %35 · diğer canavarlar %2,5`],
+  m2i50255:[`Simya açıldıktan sonra (Sv. ${DS_LV}+): patronlar %25`],
+  kw_tuy:['Metin taşları %25 (1 adet) · patron ve liderler %50 (2–4 adet)'],
+  m2i70250:['Her patron ve liderden 1 adet'],
+  m2i30329:["Kor Alev Zindanı 2. bölüm canavarları: 100'de 1"],
+  m2i30330:["Kor Alev Zindanı 5. bölüm canavarları: 30'da 1"],
+  m2i30326:['Örümcek Zindanı 2. Kat · Kraliçe Örümcek: kesin'],
+  m2i50084:['Şeytan Kulesi 5. kat: her 50 canavarda 1'],
+  m2i30331:["Nemere'nin Gözetleme Kulesi 2. kat: 100'de 1 (en geç 60 canavarda)"],
+  m2i30332:["Nemere'nin Gözetleme Kulesi 5. kat: 100'de 1 (en geç 60 canavarda)"],
+  m2i30333:["Nemere'nin Gözetleme Kulesi 8. kat: 100'de 1 (en geç 60 canavarda)"]};
+for(const i of ['m2i30025','m2i30056','m2i30057','m2i30058','m2i30059']) WK_EX[i]=["Örümcek Zindanı 2–3. kat örümcekleri: 150'de 1"];
+let WK=null; const WKUI={tab:'it',q:'',pg:null,hist:[],more:0};
+const wkGear=id=>/^m2[we]/.test(id);
+const wkNm=(id,u)=>{ const d=ITEMS[id]; return d?(wkGear(id)&&u!==undefined?`${d.name} +${u}`:d.name):id; };
+const wkGP=g=>g.p0===g.p1?'%'+g.p0:`%${g.p0}–${g.p1}`, wkMU=m=>wkGear(m[0])?(m[1]===m[2]?'+'+m[1]:`+${m[1]}…${m[2]}`):'', wkMats=g=>g.m.map(m=>wkIco(m[0])+wkMU(m)+'×'+m[3]).join(' ');
+const wkIco=id=>{ const d=ITEMS[id]; return d&&d.icon?`<img src="${d.icon}" alt="" loading="lazy">`:''; };
+function wkP(p){ if(p>=.995) return 'Kesin'; if(p>=.1) return '%'+Math.round(p*100); if(p>=.01) return '%'+(p*100).toFixed(1).replace('.',','); return fmt(Math.max(2,Math.round(1/p)))+"'de 1"; }
+const wkMob=v=>M2MOB[v]||null, wkMobKind=v=>{ const d=M2MOB[v]; return !d?'':d.st?'Metin taşı':d.b?'Patron':''; };
+const wkMaps=v=>(M2MOBMAP[v]||[]).map(m=>MAPS[m]&&MAPS[m].name).filter(Boolean);
+function wkBuild(){ if(WK) return WK; const src={}, use={}, mob={}, A=(o,k,r)=>{ (o[k]=o[k]||[]).push(r); };
+  const put=(L,id,u,n,p,x)=>{ if(!ITEMS[id]||M2CHEST[id.slice(3)]&&!x) return; const o=L.find(r=>r.id===id&&r.u===u); if(o){ o.p=1-(1-o.p)*(1-p); return; } L.push(Object.assign({id,u,n,p:Math.min(1,p)},x||{})); };
+  for(const v in M2DROP){ if(!M2MOB[v]) continue; const D=M2DROP[v], L=mob[v]=[];
+    for(const d of D.d||[]) put(L,d[0],d[1],d[2],d[3]/100*DROP_RATE/WKRR);
+    if(D.k){ const t=D.k.g.reduce((a,g)=>a+g[3],0)||1, pk=Math.min(1,1/Math.max(1,D.k.kd)); for(const g of D.k.g) put(L,g[0],g[1],g[2],pk*g[3]/t); }
+    if(D.l) for(const g of D.l.g) put(L,g[0],g[1],g[2],g[3]/1e6,{lv:D.l.lv});
+    if(D.e) put(L,D.e[0],D.e[1],D.e[2],D.e[3]*DROP_RATE/WKRR); }
+  for(const v in M2BOSSCHEST) if(M2MOB[v]) put(mob[v]=mob[v]||[],'m2i'+M2BOSSCHEST[v],0,1,1,{box:1});
+  for(const v in mob){ mob[v].sort((a,b)=>b.p-a.p); for(const r of mob[v]) A(src,r.id,{t:'mob',v:+v,u:r.u,n:r.n,p:r.p,lv:r.lv}); }
+  const box={}; for(const k in M2CHEST){ const all=M2CHEST[k].filter(e=>['exp','elk','bk'].includes(e[0])||ITEMS[e[0]]), tot=all.reduce((a,e)=>a+e[3],0)||1;
+    box['m2i'+k]=all.filter(e=>ITEMS[e[0]]).map(e=>({id:e[0],u:e[1],n:e[2],p:e[3]/tot})).sort((a,b)=>b.p-a.p);
+    for(const r of box['m2i'+k]) A(src,r.id,{t:'box',c:'m2i'+k,u:r.u,n:r.n,p:r.p}); }
+  const cg=[], gk={}; CUBE.forEach(R=>{ const k=R[0].join(',')+'|'+R[1].map(m=>m[0]+(wkGear(m[0])?'':':'+m[1])+'x'+m[2]).join(',')+'|'+R[3]; let g=gk[k];
+    if(!g){ g=gk[k]={r:R[0],m:R[1].map(m=>[m[0],m[1],m[1],m[2]]),p0:R[2],p1:R[2],cost:R[3]}; cg.push(g); }
+    else { g.p0=Math.min(g.p0,R[2]); g.p1=Math.max(g.p1,R[2]); R[1].forEach((m,j)=>{ g.m[j][1]=Math.min(g.m[j][1],m[1]); g.m[j][2]=Math.max(g.m[j][2],m[1]); }); } });
+  cg.forEach((g,i)=>{ A(src,g.r[0],{t:'cube',i}); for(const m of g.m) if(!(use[m[0]]||[]).some(x=>x.t==='cube'&&x.i===i)) A(use,m[0],{t:'cube',i}); });
+  const trf=[]; for(const b in M2TRF){ const [to,s]=M2TRF[b], f=m2ItemId(+b), t=m2ItemId(to); if(!f||!t) continue; trf.push({f,t,s}); A(src,t,{t:'trf',f,s}); A(use,f,{t:'trf',to:t,s}); }
+  for(const s in M2TRC) for(const [m,n] of M2TRC[s].m) A(use,'m2i'+m,{t:'trfm',s,n});
+  for(const k in VEND){ if(k==='mall') continue; let g=VEND[k].goods; try{ g=typeof g==='function'?g():g; }catch(e){ g=[]; } for(const id of new Set(g||[])) if(ITEMS[id]) A(src,id,{t:'shop',k}); }
+  M2CD.forEach((L,rk)=>{ for(const c of L) if(ITEMS[c[3]]) A(src,c[3],{t:'cd',rk,lo:c[0],hi:c[1],u:c[4],p:Math.min(1,c[2]*DROP_RATE/WKRR)}); });
+  for(const id in WK_EX) for(const x of WK_EX[id]) A(src,id,{t:'ex',x});
+  const items=[...new Set([...Object.keys(src),...Object.keys(use)])].filter(id=>ITEMS[id]).sort((a,b)=>ITEMS[a].name.localeCompare(ITEMS[b].name,'tr'));
+  const mobs=Object.keys(M2MOB).filter(v=>mob[v]||M2MOBMAP[v]).map(Number).sort((a,b)=>M2MOB[a].lv-M2MOB[b].lv||a-b);
+  return WK={src,use,mob,box,trf,items,mobs,cg}; }
+const WK_TABS=[['it','Eşyalar'],['mob','Canavarlar'],['boss','Patronlar'],['st','Metin taşları'],['cube','Üretim'],['trf','Yükseltme'],['box','Sandıklar']];
+function wkOpen(pg){ closeWins(); wkBuild(); if(pg){ WKUI.hist=[]; WKUI.pg=pg; WKUI.more=0; }
+  const w=$('wkw'); if(!w.dataset.ok){ w.dataset.ok=1; $('wkBody').innerHTML=`<div class="wkq"><input id="wkQ" type="search" placeholder="Eşya ya da canavar ara…" autocomplete="off"></div><div class="wktabs">${WK_TABS.map(([k,n])=>`<button class="btn" data-wkt="${k}">${n}</button>`).join('')}</div><div class="wkmain"><div class="wklist" id="wkList"></div><div class="wkpg" id="wkPg"></div></div>`;
+    $('wkQ').addEventListener('input',e=>{ WKUI.q=e.target.value; wkList(); }); $('wkQ').addEventListener('keydown',e=>e.stopPropagation()); }
+  if(pg){ const t=pg[0]==='m'?(M2MOB[pg.slice(2)]&&M2MOB[pg.slice(2)].st?'st':M2MOB[pg.slice(2)]&&M2MOB[pg.slice(2)].b?'boss':'mob'):'it'; if(WKUI.tab!=='cube'&&WKUI.tab!=='trf'&&WKUI.tab!=='box') WKUI.tab=t; }
+  w.classList.remove('hidden'); wkList(); wkPage(); }
+function wkRows(){ const W=wkBuild(), q=WKUI.q.trim().toLocaleLowerCase('tr'), hit=s=>!q||s.toLocaleLowerCase('tr').includes(q), T=WKUI.tab;
+  if(T==='it') return W.items.filter(id=>hit(ITEMS[id].name)).map(id=>`<button class="wkr" data-wk="i:${id}">${wkIco(id)}<span><b>${ITEMS[id].name}</b><small>${ITEMS[id].reqLv?'Sv. '+ITEMS[id].reqLv+' · ':''}${ITEMS[id].kind||(W.box[id]?'Sandık':'Malzeme')}</small></span></button>`);
+  if(T==='mob'||T==='boss'||T==='st') return W.mobs.filter(v=>{ const d=M2MOB[v]; return (T==='st'?d.st:T==='boss'?d.b&&!d.st:!d.b&&!d.st)&&hit(d.n); }).map(v=>`<button class="wkr" data-wk="m:${v}"><i class="wklv">${M2MOB[v].lv}</i><span><b>${M2MOB[v].n}</b><small>${wkMaps(v).join(', ')||'—'}</small></span></button>`);
+  if(T==='cube') return W.cg.filter(g=>hit(wkNm(g.r[0]))||g.m.some(m=>hit(wkNm(m[0])))).map(g=>`<button class="wkr" data-wk="i:${g.r[0]}">${wkIco(g.r[0])}<span><b>${wkNm(g.r[0],wkGear(g.r[0])?g.r[1]:undefined)}${g.r[2]>1?' ×'+g.r[2]:''}</b><small class="wkmats">${wkMats(g)}</small></span><em>${wkGP(g)}</em></button>`);
+  if(T==='trf') return W.trf.filter(r=>hit(ITEMS[r.f].name)||hit(ITEMS[r.t].name)).map(r=>`<button class="wkr" data-wk="i:${r.t}">${wkIco(r.f)}<span><b>${ITEMS[r.f].name} +9 → ${ITEMS[r.t].name}</b><small class="wkmats">${M2TRC[r.s].m.map(([m,n])=>wkIco('m2i'+m)+'×'+n).join(' ')} · ${fmt(M2TRC[r.s].cost)} Yang</small></span>${wkIco(r.t)}</button>`);
+  if(T==='box') return Object.keys(W.box).filter(id=>ITEMS[id]&&hit(ITEMS[id].name)).sort((a,b)=>ITEMS[a].name.localeCompare(ITEMS[b].name,'tr')).map(id=>{ const bs=(W.src[id]||[]).filter(r=>r.t==='mob').map(r=>M2MOB[r.v].n); return `<button class="wkr" data-wk="i:${id}">${wkIco(id)}<span><b>${ITEMS[id].name}</b><small>${bs.join(', ')||W.box[id].length+' farklı eşya'}</small></span></button>`; });
+  return []; }
+function wkList(){ const L=wkRows(), n=200; $('wkList').innerHTML=(L.length?L.slice(0,n).join(''):'<p class="wkno">Sonuç yok.</p>')+(L.length>n?`<p class="wkno">${L.length-n} sonuç daha var, aramayı daralt.</p>`:'');
+  document.querySelectorAll('#wkw [data-wkt]').forEach(b=>b.classList.toggle('on',b.dataset.wkt===WKUI.tab)); }
+function wkRow(ico,t,sub,p,ref,cls=''){ return `<${ref?'button':'div'} class="wkr ${cls}"${ref?` data-wk="${ref}"`:''}>${ico}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${p?`<em${/^(Kesin|%)/.test(p)?'':' class="lo"'}>${p}</em>`:''}</${ref?'button':'div'}>`; }
+const wkMobIco=v=>`<i class="wklv${M2MOB[v]&&M2MOB[v].b?' b':M2MOB[v]&&M2MOB[v].st?' s':''}">${M2MOB[v]?M2MOB[v].lv:'?'}</i>`;
+function wkSec(t,rows,key){ if(!rows.length) return ''; const lim=8, open=WKUI.more===key, sh=open?rows:rows.slice(0,lim);
+  return `<h3>${t}</h3>${sh.join('')}${rows.length>lim&&!open?`<button class="wkmore" data-wkm="${key}">+ ${rows.length-lim} tane daha</button>`:''}`; }
+function wkItemPage(id){ const W=wkBuild(), d=ITEMS[id], S0=W.src[id]||[], U=W.use[id]||[], gx=u=>wkGear(id)?` +${u}`:'', nn=n=>n>1?` ×${n}`:'';
+  let h=`<div class="wkhd">${wkIco(id)}<div><b>${d.name}</b><small>${[d.reqLv?'Seviye '+d.reqLv:'',d.kind||'',d.desc||''].filter(Boolean).join(' · ')}</small></div></div>`;
+  const mobR=S0.filter(r=>r.t==='mob'||r.t==='box').sort((a,b)=>b.p-a.p).map(r=>r.t==='box'?wkRow(wkIco(r.c),ITEMS[r.c].name,'Sandığı açınca'+gx(r.u)+nn(r.n),wkP(r.p),'i:'+r.c):wkRow(wkMobIco(r.v),M2MOB[r.v].n+gx(r.u)+nn(r.n),[wkMobKind(r.v),wkMaps(r.v).slice(0,2).join(', '),r.lv?'oyuncu Sv. '+r.lv+'+':''].filter(Boolean).join(' · '),wkP(r.p),'m:'+r.v));
+  const oth=[
+    ...S0.filter(r=>r.t==='cube').map(r=>{ const g=W.cg[r.i]; return wkRow(`<i class="wklv c">K</i>`,'Jae-Seon Kim · Küp'+(wkGear(id)?' +'+g.r[1]:'')+nn(g.r[2]),`<span class="wkmats">${wkMats(g)}</span> · ${fmt(g.cost)} Yang`,wkGP(g),null); }),
+    ...S0.filter(r=>r.t==='trf').map(r=>wkRow(wkIco(r.f),'Demirci · '+ITEMS[r.f].name+' +9 yükseltmesi',`<span class="wkmats">${M2TRC[r.s].m.map(([m,n])=>wkIco('m2i'+m)+'×'+n).join(' ')}</span> · ${fmt(M2TRC[r.s].cost)} Yang`,'','i:'+r.f)),
+    ...S0.filter(r=>r.t==='shop').map(r=>wkRow('<i class="wklv c">₺</i>',VEND[r.k].title,'Satın alınır','',null)),
+    ...S0.filter(r=>r.t==='ex').map(r=>wkRow('<i class="wklv c">!</i>',r.x,'','',null))];
+  const cdR=S0.filter(r=>r.t==='cd').sort((a,b)=>b.p-a.p).map(r=>wkRow('<i class="wklv c">∗</i>',`${WK_RK[r.rk]} canavarlar${gx(r.u)}`,`Oyuncu seviyesi ${r.lo}–${r.hi} iken her canavardan`,wkP(r.p),null));
+  h+=`<p class="wknote">Şanslar: oyuncu ile canavar aynı seviyedeyken, düşme oranı x${DROP_RATE}.</p>`;
+  if(!mobR.length&&!oth.length&&!cdR.length) h+='<h3>Nereden elde edilir</h3><p class="wkno">Bilinen bir kaynağı yok.</p>';
+  h+=wkSec('Nereden elde edilir',[...oth,...mobR],'src')+wkSec('Ortak düşüş',cdR,'cd');
+  const useR=[...U.filter(r=>r.t==='cube').map(r=>{ const g=W.cg[r.i], m=g.m.find(x=>x[0]===id); return wkRow(wkIco(g.r[0]),wkNm(g.r[0],wkGear(g.r[0])?g.r[1]:undefined)+nn(g.r[2]),`Jae-Seon Kim · <span class="wkmats">${wkMats(g)}</span> · ${fmt(g.cost)} Yang`,wkGP(g),'i:'+g.r[0]); }),
+    ...U.filter(r=>r.t==='trf').map(r=>wkRow(wkIco(r.to),ITEMS[r.to].name,'Demirci · bu eşya +9 iken üst eşyaya yükseltilir','','i:'+r.to)),
+    ...U.filter(r=>r.t==='trfm').map(r=>{ const k=W.trf.filter(x=>x.s===r.s).length; return wkRow('<i class="wklv c">D</i>',`Demirci +9 yükseltmesi · ${r.n} adet`,`${k} eşya zinciri · ${fmt(M2TRC[r.s].cost)} Yang`,'',null); })];
+  h+=wkSec('Nerede kullanılır',useR,'use');
+  if(W.box[id]) h+=wkSec('İçinden çıkanlar',W.box[id].map(r=>wkRow(wkIco(r.id),wkNm(r.id,r.u)+nn(r.n),'',wkP(r.p),'i:'+r.id)),'box');
+  return h; }
+function wkMobPage(v){ const W=wkBuild(), d=M2MOB[v], L=W.mob[v]||[], rk=(mobP('m2_'+v,d.lv)||{}).rk|0, gx=(id,u)=>wkGear(id)?' +'+u:'', nn=n=>n>1?` ×${n}`:'';
+  let h=`<div class="wkhd">${wkMobIco(v)}<div><b>${d.n}</b><small>${['Seviye '+d.lv,wkMobKind(v)||WK_RK[Math.min(3,rk)]].join(' · ')}</small><small>${wkMaps(v).join(', ')||'Haritada doğmaz (çağrılır)'}</small></div></div><p class="wknote">Şanslar: oyuncu ile canavar aynı seviyedeyken, düşme oranı x${DROP_RATE}.</p>`;
+  const ex=[]; if(d.b||rk>=4){ ex.push(wkRow(wkIco('m2i70250'),ITEMS.m2i70250?ITEMS.m2i70250.name:'Ot Sandığı','','Kesin','i:m2i70250')); }
+  if(d.st) ex.push(wkRow(wkIco('kw_tuy'),ITEMS.kw_tuy?ITEMS.kw_tuy.name:'Kanat Tüyü','','%25','i:kw_tuy')); else if(d.b||rk>=4) ex.push(wkRow(wkIco('kw_tuy'),(ITEMS.kw_tuy?ITEMS.kw_tuy.name:'Kanat Tüyü')+' ×2–4','','%50','i:kw_tuy'));
+  if(d.lv>=DS_LV&&ITEMS.m2i30270) ex.push(wkRow(wkIco('m2i30270'),ITEMS.m2i30270.name+(d.b?' ×1–3':''),`Simya açıkken (Sv. ${DS_LV}+)`,d.b?'Kesin':d.st?'%35':'%2,5','i:m2i30270'));
+  if(d.b&&d.lv>=DS_LV&&ITEMS.m2i50255) ex.push(wkRow(wkIco('m2i50255'),ITEMS.m2i50255.name,`Simya açıkken (Sv. ${DS_LV}+)`,'%25','i:m2i50255'));
+  h+=wkSec('Düşürdükleri',[...L.map(r=>wkRow(wkIco(r.id),wkNm(r.id)+gx(r.id,r.u)+nn(r.n),r.lv?'oyuncu Sv. '+r.lv+'+':'',wkP(r.p),'i:'+r.id)),...ex],'drop');
+  if(!L.length&&!ex.length) h+='<h3>Düşürdükleri</h3><p class="wkno">Özel bir düşüşü yok; seviyene göre ortak eşyalar düşer.</p>';
+  else h+=`<p class="wknote">Bunlara ek olarak seviyene göre ortak eşyalar (${WK_RK[Math.min(3,rk)]} canavar) düşer.</p>`;
+  return h; }
+function wkPage(){ const el=$('wkPg'), pg=WKUI.pg, w=$('wkw'); w.classList.toggle('pgon',!!pg);
+  if(!pg){ el.innerHTML='<p class="wkno">Soldan bir eşya ya da canavar seç.</p>'; return; }
+  const k=pg[0], id=pg.slice(2); el.innerHTML=`<button class="wkbk" data-wkb="1">◀ ${WKUI.hist.length?'Geri':'Liste'}</button>`+(k==='i'&&ITEMS[id]?wkItemPage(id):k==='m'&&M2MOB[id]?wkMobPage(+id):'<p class="wkno">Bulunamadı.</p>'); el.scrollTop=0; }
+function wkGo(pg){ if(WKUI.pg&&WKUI.pg!==pg) WKUI.hist.push(WKUI.pg); WKUI.pg=pg; WKUI.more=0; wkPage(); }
+function wkClick(e){ const t=e.target.closest('[data-wk],[data-wkt],[data-wkb],[data-wkm]'); if(!t) return;
+  if(t.dataset.wkt){ WKUI.tab=t.dataset.wkt; wkList(); $('wkList').scrollTop=0; return; }
+  if(t.dataset.wkm){ WKUI.more=t.dataset.wkm; const s=$('wkPg').scrollTop; wkPage(); $('wkPg').scrollTop=s; return; }
+  if(t.dataset.wkb){ WKUI.pg=WKUI.hist.pop()||null; WKUI.more=0; wkPage(); return; }
+  if(t.dataset.wk){ if(t.closest('#wkList')){ WKUI.hist=[]; WKUI.pg=null; } wkGo(t.dataset.wk); } }
+const wikiHas=id=>{ const W=wkBuild(); return !!(ITEMS[id]&&(W.src[id]||W.use[id])); };
+
 function mallOpen(){ const w=$('mkw'); if(!w.classList.contains('hidden')){ w.classList.add('hidden'); return; } closeWins(); w.classList.remove('hidden'); mkRender(); }
 function mkCard(r){ const d=ITEMS[r.id]; if(!d) return ''; const st=!!(d.stack||d.cnt), q=st?(MK.q[r.id]||1):1, tot=r.ep*q, ok=(S.ep|0)>=tot;
   return `<div class="mkc">${r.pop?'<div class="mrb">Popüler</div>':''}<img class="ic" src="${vIco(r.id)}" alt="">${d.reqLv>1?`<div class="tl">Sv. ${d.reqLv}</div>`:d.tl?`<div class="tl">${d.tl}</div>`:d.ccls?`<div class="tl">${CCLS_TR[d.ccls]}</div>`:d.lt?`<div class="tl">${M2W_CLS[d.lt]}</div>`:''}<div class="nm">${d.name}${r.u?' +'+r.u:''}</div>`+
@@ -6363,7 +6510,7 @@ function dropOnSmith(x,y,ref){
   if(smithNPC.dw) playSmith(smithNPC,smithNPC.dw.A.sword_swing?'sword_swing':'wave');
   { const it=slotAt(ref); if(it&&(it.u|0)>=9&&m2TrOf(it)){ openM2Trans(ref); return true; } }   // Metin2: +9 eşya, item_proto REFINE ile demircide bir üst eşyaya yükselir
   openUpg(ref); return true; }
-function closeWins(){ $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew']){ const e=$(w); if(e) e.classList.add('hidden'); } }
+function closeWins(){ $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew','wkw']){ const e=$(w); if(e) e.classList.add('hidden'); } }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-win],[data-close],[data-buy],[data-sbuy],[data-kbuy],[data-stat],[data-skup],[data-skact],[data-tab],[data-use],[data-ipg],[data-sksel],[data-lbuy],[data-abuy],[data-belt],#upg'); if(!t) return;
   if(t.dataset.belt!==undefined){ BELTOPEN=t.dataset.belt==='1'; renderMenu(true); return; }
@@ -6580,7 +6727,7 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
   $('chatSend').addEventListener('click',e=>{ e.stopPropagation(); chatSend(); });
   $('avw').addEventListener('click',e=>{ const t=e.target.closest('[data-avt]'); if(t){ AVT=t.dataset.avt; avRender(); $('avList').scrollTop=0; return; } const b=e.target.closest('[data-avbuy]'); if(b){ avBuy(b.dataset.avbuy); } });
   $('avw').addEventListener('pointerdown',e=>e.stopPropagation());
-  $('mallBtn').addEventListener('click',e=>{ e.stopPropagation(); mallOpen(); }); $('dsBtn').addEventListener('click',e=>{ e.stopPropagation(); dsOpen(); }); $('dsw').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('click',e=>{ e.stopPropagation(); cubeAct(e); }); cubeSwipe(); $('dsw').addEventListener('click',e=>{ if(e.target.closest('[data-close]')) return; e.stopPropagation(); dsAct(e); });
+  $('mallBtn').addEventListener('click',e=>{ e.stopPropagation(); mallOpen(); }); $('dsBtn').addEventListener('click',e=>{ e.stopPropagation(); dsOpen(); }); $('wkBtn').addEventListener('click',e=>{ e.stopPropagation(); const w=$('wkw'); if(!w.classList.contains('hidden')) w.classList.add('hidden'); else wkOpen(); }); $('wkw').addEventListener('click',wkClick); $('wkw').addEventListener('pointerdown',e=>e.stopPropagation()); $('dsw').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('pointerdown',e=>e.stopPropagation()); $('cubew').addEventListener('click',e=>{ e.stopPropagation(); cubeAct(e); }); cubeSwipe(); $('dsw').addEventListener('click',e=>{ if(e.target.closest('[data-close]')) return; e.stopPropagation(); dsAct(e); });
   $('mkw').addEventListener('pointerdown',e=>e.stopPropagation());
   $('mkw').addEventListener('click',e=>{ e.stopPropagation(); if(e.target.closest('#mkX')){ $('mkw').classList.add('hidden'); return; }
     const v=e.target.closest('[data-mv]'); if(v){ MK.v=v.dataset.mv; MK.c=null; MK.qs=''; $('mkQ').value=''; mkRender(); $('mkMain').scrollTop=0; return; }
@@ -6637,8 +6784,9 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
     if(it.id==='bossring'&&rf.k==='inv') tip.innerHTML+=`<div style="margin-top:6px"><button class="btn" data-bossring="1" style="padding:3px 12px">Patrona Git</button></div>`;
     if(it.id==='m2i70058'&&rf.k==='inv') tip.innerHTML+=`<div style="margin-top:6px"><button class="btn" data-tpring="1" style="padding:3px 12px">Işınlan</button></div>`;
     if(depoOpen()&&DEPO_OK&&rf.k==='inv'){ tip.dataset.ref=JSON.stringify(rf); tip.innerHTML+=`<div style="margin-top:6px"><button class="btn" data-dput="1" style="padding:3px 12px">Depoya koy</button></div>`; }
+    if(it&&wikiHas(it.id)) tip.innerHTML+=`<div style="margin-top:6px"><button class="btn" data-wiki="${it.id}" style="padding:3px 12px">Wiki</button></div>`;
     tip.style.display='block'; clearTimeout(tipT); tipT=setTimeout(hideTip,d.gear?15000:5000); });
-  tip.addEventListener('click',e=>{ { const cb=e.target.closest('[data-cbox]'); if(cb){ hideTip(); csetOpen(cb.dataset.cbox); return; } } { const bu=e.target.closest('[data-biouse]'); if(bu){ hideTip(); if(bu.dataset.biouse==='m2i71035') bioDrink(); else bioBox(bu.dataset.biouse); return; } } { const kb=e.target.closest('[data-kwup]'); if(kb){ const rf=JSON.parse(tip.dataset.ref||'null'); hideTip(); if(rf) kwUpgrade(rf); return; } } { const db=e.target.closest('[data-dtuse]'); if(db){ hideTip(); const u=db.dataset.dtuse; if(u==='m2i30331'||u==='m2i30333') ndUseItem(u); else dtUseItem(u); return; } } { const ab=e.target.closest('[data-auto]'); if(ab){ hideTip(); autoToggle(ab.dataset.auto,JSON.parse(tip.dataset.ref||'null')); return; } } { const xb=e.target.closest('[data-xuse]'); if(xb){ hideTip(); m2xUse(xb.dataset.xuse); return; } } { const hb=e.target.closest('[data-dsheart]'); if(hb){ hideTip(); dsOpenHeart(hb.dataset.dsheart); return; } if(e.target.closest('[data-dsopen]')){ hideTip(); dsOpen(); return; } } if(e.target.closest('[data-tpring]')){ hideTip(); if(TRAVEL.busy||S.dead) return; closeWins(); openTP(true); return; } if(e.target.closest('[data-bossring]')){ hideTip(); if(TRAVEL.busy||S.dead) return; closeWins(); openBossTP(); return; } const sb=e.target.closest('[data-seal]'); if(sb){ hideTip(); sealUse(sb.dataset.seal); return; } const pb=e.target.closest('[data-pseal]'); if(pb){ hideTip(); petUse(pb.dataset.pseal); return; } if(e.target.closest('[data-dput]')){ const rf=JSON.parse(tip.dataset.ref||'null'); hideTip(); if(rf) depoPut(rf); return; } const g=e.target.closest('[data-geq],[data-gup]'); if(g){ const rf=JSON.parse(tip.dataset.ref||'null'); if(!rf) return; clearTimeout(tipT); tipT=setTimeout(hideTip,15000);
+  tip.addEventListener('click',e=>{ { const wb=e.target.closest('[data-wiki]'); if(wb){ hideTip(); wkOpen('i:'+wb.dataset.wiki); return; } } { const cb=e.target.closest('[data-cbox]'); if(cb){ hideTip(); csetOpen(cb.dataset.cbox); return; } } { const bu=e.target.closest('[data-biouse]'); if(bu){ hideTip(); if(bu.dataset.biouse==='m2i71035') bioDrink(); else bioBox(bu.dataset.biouse); return; } } { const kb=e.target.closest('[data-kwup]'); if(kb){ const rf=JSON.parse(tip.dataset.ref||'null'); hideTip(); if(rf) kwUpgrade(rf); return; } } { const db=e.target.closest('[data-dtuse]'); if(db){ hideTip(); const u=db.dataset.dtuse; if(u==='m2i30331'||u==='m2i30333') ndUseItem(u); else dtUseItem(u); return; } } { const ab=e.target.closest('[data-auto]'); if(ab){ hideTip(); autoToggle(ab.dataset.auto,JSON.parse(tip.dataset.ref||'null')); return; } } { const xb=e.target.closest('[data-xuse]'); if(xb){ hideTip(); m2xUse(xb.dataset.xuse); return; } } { const hb=e.target.closest('[data-dsheart]'); if(hb){ hideTip(); dsOpenHeart(hb.dataset.dsheart); return; } if(e.target.closest('[data-dsopen]')){ hideTip(); dsOpen(); return; } } if(e.target.closest('[data-tpring]')){ hideTip(); if(TRAVEL.busy||S.dead) return; closeWins(); openTP(true); return; } if(e.target.closest('[data-bossring]')){ hideTip(); if(TRAVEL.busy||S.dead) return; closeWins(); openBossTP(); return; } const sb=e.target.closest('[data-seal]'); if(sb){ hideTip(); sealUse(sb.dataset.seal); return; } const pb=e.target.closest('[data-pseal]'); if(pb){ hideTip(); petUse(pb.dataset.pseal); return; } if(e.target.closest('[data-dput]')){ const rf=JSON.parse(tip.dataset.ref||'null'); hideTip(); if(rf) depoPut(rf); return; } const g=e.target.closest('[data-geq],[data-gup]'); if(g){ const rf=JSON.parse(tip.dataset.ref||'null'); if(!rf) return; clearTimeout(tipT); tipT=setTimeout(hideTip,15000);
       if(g.dataset.gup){ if(upgradeGear(rf)){ const it=slotAt(rf); if(it&&itemOf(it)){ const ln=gearInfo(it); tip.innerHTML='<b>'+ln[0]+'</b>'+ln.slice(1).map(l=>'<div>'+l+'</div>').join('')+`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center"><button class="btn" data-geq="${rf.k==='eq'?'off':'on'}" style="padding:3px 12px">${rf.k==='eq'?'Çıkar':'Kuşan'}</button>${(it.u|0)<GEAR_MAX?'<button class="btn" data-gup="1" style="padding:3px 12px">Yükselt</button>':''}</div>`; } } return; }
       hideTip(); const it=slotAt(rf), d=itemOf(it); if(!d) return;
       if(g.dataset.geq==='on'){ const sl=EQS.filter(x=>x.type===d.slot), to=sl.find(x=>!S.eq[x.id])||sl[0]; if(to) moveItem(rf,{k:'eq',id:to.id}); }
