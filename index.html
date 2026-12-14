@@ -1009,6 +1009,41 @@ body.qsedit #slots .slot{outline-offset:0}
 
 #me{transform:scale(.65);transform-origin:0 0}
 #buffs span{font-size:9px!important;padding:0 4px!important;line-height:13px;white-space:nowrap}#buffs{gap:2px!important;max-width:min(260px,40vw)}
+/* Metin2 eşya bilgisi (root/uitooltip.py ItemToolTip + ui.ThinBoard): ThinBoard köşe/kenarları, siyah %51 zemin, Tahoma 12 kenar çizgili yazı, 17 px satır, en az 190 px */
+#itemTip{border:16px solid transparent!important;border-image:url(m2/ui/thinboard.png) 16 fill/16px repeat!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0 4px!important;min-width:190px;max-width:94vw;font:12px/17px Tahoma,Verdana,"DejaVu Sans",Arial,sans-serif!important;color:#c2c2c2!important;text-align:center;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000,-1px -1px #000,1px 1px #000}
+#itemTip b{display:block;color:#f2e7c1;font-size:12px;font-weight:normal;margin:0}
+#itemTip .mt div{white-space:nowrap;min-height:17px}
+#itemTip .mt .ds{white-space:normal;max-width:250px;margin:0 auto;color:#c2c2c2}
+#itemTip .mt .sp{min-height:5px;height:5px}
+#itemTip .mt .ms{position:relative;min-height:36px;margin:5px 0 0;padding:1px 6px 0 46px;text-align:left;white-space:nowrap}
+#itemTip .mt .ms i{position:absolute;left:5px;top:-1px;width:36px;height:36px;background:url(m2/ui/metin_slot_silver.png) 0 0/100% 100% no-repeat}
+#itemTip .mt .ms img{position:absolute;left:7px;top:1px;width:32px;height:32px}
+#itemTip .mt .ms span{display:block;min-height:17px;color:#c2c2c2}
+#itemTip .mt .ms em{display:block;font-style:normal;color:#8ab98e}
+#itemTip .btn{font-size:11px!important;text-shadow:none}
+#itemTip{bottom:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;max-height:calc(100vh - 6px);overflow-y:auto;scrollbar-width:none}
+#itemTip>div:not(.mt){display:inline-flex!important;margin:4px 3px 0!important;vertical-align:top}
+#itemTip>button.btn{margin:4px 3px 0!important}
+/* satıcı bilgi kutusu: aynı Metin2 ThinBoard + Tahoma 12 */
+#vtip{border:16px solid transparent!important;border-image:url(m2/ui/thinboard.png) 16 fill/16px repeat!important;background:none!important;width:auto!important;min-width:190px;max-width:280px;padding:0 4px!important;font:12px/17px Tahoma,Verdana,"DejaVu Sans",Arial,sans-serif!important;color:#c2c2c2!important;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000}
+#vtip .n{color:#f2e7c1!important;font-weight:normal!important;font-size:12px!important}
+#vtip .w,#vtip .h,#vtip .cl{color:#c2c2c2!important}
+#vtip .bad{color:#e57976!important}
+#vtip .bn{color:#8ab98e!important}
+#vtip .at{color:#b0dfb4!important}
+#vtip .d{color:#c2c2c2!important;font-style:normal!important;font-size:12px!important;line-height:17px!important}
+#vtip .p{color:#ffb96d!important}
+#vtip .mt div{white-space:nowrap;min-height:17px}
+#vtip .mt .sp{min-height:5px;height:5px}
+#vtip .mt .ms{position:relative;min-height:36px;margin:5px 0 0;padding:1px 6px 0 46px;text-align:left;white-space:nowrap}
+#vtip .mt .ms i{position:absolute;left:5px;top:-1px;width:36px;height:36px;background:url(m2/ui/metin_slot_silver.png) 0 0/100% 100% no-repeat}
+#vtip .mt .ms img{position:absolute;left:7px;top:1px;width:32px;height:32px}
+#vtip .mt .ms span{display:block;min-height:17px}
+#vtip .mt .ms em{display:block;font-style:normal;color:#8ab98e}
+#vsBt{gap:1px!important;padding:2px 8px 6px 0!important}
+#vsBt span{flex:1 1 auto!important;min-width:0!important;width:auto!important;white-space:nowrap!important;overflow:hidden;font-size:9px!important;letter-spacing:-.3px;padding:0 1px!important}
+#vtip{max-width:240px!important}
+#vtip .d{white-space:normal!important}
 </style>
 
 <canvas id="view" tabindex="0"></canvas>
@@ -1118,7 +1153,7 @@ body.qsedit #slots .slot{outline-offset:0}
     <div class="row"><span>Yang</span><b id="shopYang"></b></div></div>
 </div>
 
-<div id="vshop" class="hidden"><div class="t"><span id="vsTitle"></span><i id="vsX">✕</i></div><div id="vsWrap"><div id="vsGrid"></div></div><div class="y"><span id="vsCur">Yang</span><b id="vsYang"></b></div><div class="bt" id="vsBt"><span id="vsBuy" class="on">Satın Al</span><span id="vsUpg">Yükseltme</span><span id="vsStn">Taşlar</span><span id="vsSell">Sat</span></div><div class="bt" id="vsMt" style="display:none"></div></div>
+<div id="vshop" class="hidden"><div class="t"><span id="vsTitle"></span><i id="vsX">✕</i></div><div id="vsWrap"><div id="vsGrid"></div></div><div class="y"><span id="vsCur">Yang</span><b id="vsYang"></b></div><div class="bt" id="vsBt"><span id="vsBuy" class="on">Satın Al</span><span id="vsUpg">Yükseltme</span><span id="vsStn">Taşlar</span><span id="vsJw">Cevher</span><span id="vsSell">Sat</span></div><div class="bt" id="vsMt" style="display:none"></div></div>
 <div id="vtip" class="hidden"></div>
 <div id="depoW" class="hidden"><div class="t">Depo<i id="dpX">✕</i></div><div id="dpBody"></div></div>
 <div id="upgw" class="hidden"><div class="t">Yükseltme<i id="upX">✕</i></div><div id="upBody"></div><div class="bt"><span id="upOk">Tamam</span><span id="upNo">İptal</span></div></div>
@@ -1137,7 +1172,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797269595;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797275132;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2596,6 +2631,7 @@ function moveItem(a,b){
   if(b.k==='page'){ const f=firstEmpty(b.p,iSz(A)); if(f<0){ say('Bu sayfada yer yok.','c-bad'); return false; } if(a.k==='inv'&&Math.floor(a.i/INVN)===b.p) return false; slotPut(a,null); S.inv[f]=A; return fin(); }
   if(a.k===b.k&&(a.k==='inv'?a.i===b.i:a.id===b.id)) return false;
   if((A.id==='m2i25040'||A.id==='m2i25041')&&slotAt(b)){ scrollUpg(b,+A.id.slice(3)); return false; }
+  if(ITEMS[A.id]&&ITEMS[A.id].jw&&slotAt(b)&&slotAt(b)!==A&&jwSlot(slotAt(b))){ jwUse(a,b); return false; }   // Metin2: Elmas / takı cevheri takının üstüne bırakılır
   if(ITEMS[A.id]&&ITEMS[A.id].stone&&slotAt(b)&&slotAt(b)!==A&&stnKind(slotAt(b))){ stnAttach(a,b); return false; }   // Metin2: silah/zırh taşı eşyanın üstüne bırakılınca boş yuvaya takılır   // Metin2: Kutsama Kağıdı / Büyülü Metal eşyanın üstüne bırakılınca yükseltme penceresi (demirci gerekmez)
   if(b.k==='belt'&&!beltOpen(b.i)){ say(beltGrade()?'Bu kemer yuvası kapalı: kemerini yükselt.':'Kemer envanteri için önce bir kemer kuşan.','c-bad'); return false; }
   if(b.k==='belt'&&!beltOk(A)){ say('Kemer envanterine yalnız iksirler konabilir.','c-bad'); return false; }
@@ -2727,7 +2763,7 @@ for(const [v,name,slot,lv,cm,shape,buy,dd,aps] of M2E_DATA){ const f=String(v).p
   ARMOR_ITEMS['m2e'+v]={m2:true,vnum:v,name,slot,reqLv:lv,cm,shape,price:buy,shop:buy>0&&lv<=M2E_SHOP_LV,defs,def:defs[0],aps:aps.map(([k,x])=>[k,Array.isArray(x)?x:Array(10).fill(x)]),icon:`m2/icon/${f}.webp`,desc:''}; }
 const eU=u=>Math.max(0,Math.min(9,u|0));
 const m2EqAp=(A,k,u)=>{ let t=0; for(const [kk,x] of A.aps) if(kk===k) t+=x[eU(u)]; return t; };
-const m2Ap=k=>{ let t=m2At(k); if(!S.eq) return t; for(const id in S.eq){ const it=S.eq[id], A=it&&ARMOR_ITEMS[it.id], L=it&&LEGEND_WEAPONS[it.id]; if(A&&A.m2&&armorOk(A)) t+=m2EqAp(A,k,it.u); else if(L&&L.aps&&L.aps.length&&wpnOk(L)) t+=m2EqAp(L,k,it.u); } return t; };   // takılı Metin2 eşyalarının ek özelliği
+const m2Ap=k=>{ let t=m2At(k); if(!S.eq) return t; for(const id in S.eq){ const it=S.eq[id], A=it&&ARMOR_ITEMS[it.id], L=it&&LEGEND_WEAPONS[it.id]; if(A&&A.m2&&armorOk(A)){ t+=m2EqAp(A,k,it.u); if(it.jw&&jwSlot(it)) t+=jwBonus(A,it,k); } else if(L&&L.aps&&L.aps.length&&wpnOk(L)) t+=m2EqAp(L,k,it.u); } return t; };   // takılı Metin2 eşyalarının ek özelliği
 const m2ApLines=(A,u)=>A.aps.map(([k,x])=>{ const D=M2AP[k]||[k,'']; const v=x[eU(u)]; return `${D[0]} ${v>0?'+':''}${v}${D[1]}`; });
 for(const [id,A] of Object.entries(ARMOR_ITEMS)){ A.id=id;
   registerItem(id,{name:A.name,img:'ar_'+id,icon:A.icon,slot:A.slot,kind:'zırh',leg:true,reqLv:A.reqLv,desc:'',gear:true,m2e:true,sz:M2SZ_OF(A.vnum),price:A.price,base:{def:A.def,hp:0,atk:0},
@@ -4367,6 +4403,7 @@ const WK_EX={   // m2Drops dışındaki düşüşler (killMob, dsKillDrop, zinda
   m2i30331:["Nemere'nin Gözetleme Kulesi 2. kat: 100'de 1 (en geç 60 canavarda)"],
   m2i30332:["Nemere'nin Gözetleme Kulesi 5. kat: 100'de 1 (en geç 60 canavarda)"],
   m2i30333:["Nemere'nin Gözetleme Kulesi 8. kat: 100'de 1 (en geç 60 canavarda)"]};
+for(let v=50621;v<=50638;v++) WK_EX['m2i'+v]=['Genel Mağaza · Cevherler sekmesi'];
 WK_EX.m2rt=['Seviyesi 40 ile 90 arasındaki bütün Metin taşları: %10'];
 for(let l=0;l<5;l++){ const r=['Sv. 30 altı','Sv. 30–49','Sv. 50–69','Sv. 70–89','Sv. 90 ve üstü'][l]; for(let t=30;t<=43;t++) WK_EX['m2i'+(28000+l*100+t)]=[`Metin taşları (${r}): %30 ihtimalle 14 silah/zırh taşından biri düşer · ayrıca Genel Mağaza'da satılır`]; }
 for(const i of ['m2i30025','m2i30056','m2i30057','m2i30058','m2i30059']) WK_EX[i]=["Örümcek Zindanı 2–3. kat örümcekleri: 150'de 1"];
@@ -5606,7 +5643,7 @@ const M2RFP={"1":{"m":[],"cost":600,"prob":90},"2":{"m":[],"cost":1200,"prob":90
 for(const [v,b] of Object.entries({500:460,1500:1340,2500:2370,3500:3190,5500:5340,7500:7370,300:460,1180:1340,2200:2370,3220:3190,5160:5340,7300:7370,42120:20000,42130:20250,42140:20500,42150:20750,19290:20000,19490:20250,19690:20500,19890:20750})) if(M2RFI[b]&&!M2RFI[v]) M2RFI[v]=M2RFI[b];   // Kiyanit/Zodyak yükseltme kümeleri = taban eşyanınki
 for(const v in M2MAT) registerItem('m2i'+v,{name:M2MAT[v],icon:`m2/icon/${String(v).padStart(5,'0')}.webp`,slot:null,stack:true,price:50,desc:'Demircide eşya yükseltmek için kullanılan malzeme.'});
 const M2STONE=[[28030,"Kavrama Taşı+0","w","PENETRATE_PCT",1,2500,28000],[28031,"Öldürücü Darbe Taşı+0","w","CRITICAL_PCT",1,2500,28001],[28032,"Soğutma Taşı+0","w","CAST_SPEED",5,2500,28002],[28033,"Savaşcıdan Koruyan Taş+0","w","ATTBONUS_WARRIOR",5,2500,28003],[28034,"Ninjadan Koruyan Taş+0","w","ATTBONUS_ASSASSIN",5,2500,28004],[28035,"Suradan KoruyanTaş+0","w","ATTBONUS_SURA",5,2500,28005],[28036,"Şamandan Koruyan Taş+0","w","ATTBONUS_SHAMAN",5,2500,28006],[28037,"Canavardan Koruyan Taş+0","w","ATTBONUS_MONSTER",1,2500,28007],[28038,"Korunma Taşı+0","b","BLOCK",1,2500,28008],[28039,"Kurnazlık Taşı+0","b","DODGE",1,2500,28009],[28040,"Sihir Taşı+0","b","MAX_SP",30,2500,28010],[28041,"Yaşam Taşı +0","b","MAX_HP",50,2500,28011],[28042,"Savunma Taşı+0","b","DEF_GRADE_BONUS",2,2500,28012],[28043,"Hız Taşı+0","b","MOV_SPEED",5,2500,28013],[28130,"Kavrama Taşı+1","w","PENETRATE_PCT",2,5000,28000],[28131,"Öldürücü Darbe Taşı+1","w","CRITICAL_PCT",2,5000,28001],[28132,"Soğutma Taşı+1","w","CAST_SPEED",8,5000,28002],[28133,"Savaşcıdan Koruyan Taş+1","w","ATTBONUS_WARRIOR",8,5000,28003],[28134,"Ninjadan Koruyan Taş+1","w","ATTBONUS_ASSASSIN",8,5000,28004],[28135,"Suradan KoruyanTaş+1","w","ATTBONUS_SURA",8,5000,28005],[28136,"Şamandan Koruyan Taş+1","w","ATTBONUS_SHAMAN",8,5000,28006],[28137,"Canavardan Koruyan Taş+1","w","ATTBONUS_MONSTER",2,5000,28007],[28138,"Korunma Taşı+1","b","BLOCK",2,5000,28008],[28139,"Kurnazlık Taşı+1","b","DODGE",2,5000,28009],[28140,"Sihir Taşı+1","b","MAX_SP",60,5000,28010],[28141,"Yaşam Taşı +1","b","MAX_HP",100,5000,28011],[28142,"Savunma Taşı+1","b","DEF_GRADE_BONUS",4,5000,28012],[28143,"Hız Taşı+1","b","MOV_SPEED",10,5000,28013],[28230,"Kavrama Taşı+2","w","PENETRATE_PCT",3,10000,28000],[28231,"Öldürücü Darbe Taşı+2","w","CRITICAL_PCT",3,10000,28001],[28232,"Soğutma Taşı+2","w","CAST_SPEED",12,10000,28002],[28233,"Savaşcıdan Koruyan Taş+2","w","ATTBONUS_WARRIOR",12,10000,28003],[28234,"Ninjadan Koruyan Taş+2","w","ATTBONUS_ASSASSIN",12,10000,28004],[28235,"Suradan KoruyanTaş+2","w","ATTBONUS_SURA",12,10000,28005],[28236,"Şamandan Koruyan Taş+2","w","ATTBONUS_SHAMAN",12,10000,28006],[28237,"Canavardan Koruyan Taş+2","w","ATTBONUS_MONSTER",3,10000,28007],[28238,"Korunma Taşı+2","b","BLOCK",3,10000,28008],[28239,"Kurnazlık Taşı+2","b","DODGE",3,10000,28009],[28240,"Sihir Taşı+2","b","MAX_SP",90,10000,28010],[28241,"Yaşam Taşı +2","b","MAX_HP",150,10000,28011],[28242,"Savunma Taşı+2","b","DEF_GRADE_BONUS",6,10000,28012],[28243,"Hız Taşı+2","b","MOV_SPEED",15,10000,28013],[28330,"Kavrama Taşı+3","w","PENETRATE_PCT",5,20000,28000],[28331,"Öldürücü Darbe Taşı+3","w","CRITICAL_PCT",5,20000,28001],[28332,"Soğutma Taşı+3","w","CAST_SPEED",17,20000,28002],[28333,"Savaşcıdan Koruyan Taş+3","w","ATTBONUS_WARRIOR",17,20000,28003],[28334,"Ninjadan Koruyan Taş+3","w","ATTBONUS_ASSASSIN",17,20000,28004],[28335,"Suradan KoruyanTaş+3","w","ATTBONUS_SURA",17,20000,28005],[28336,"Şamandan Koruyan Taş+3","w","ATTBONUS_SHAMAN",17,20000,28006],[28337,"Canavardan Koruyan Taş+3","w","ATTBONUS_MONSTER",5,20000,28007],[28338,"Korunma Taşı+3","b","BLOCK",5,20000,28008],[28339,"Kurnazlık Taşı+3","b","DODGE",5,20000,28009],[28340,"Sihir Taşı+3","b","MAX_SP",120,20000,28010],[28341,"Yaşam Taşı +3","b","MAX_HP",200,20000,28011],[28342,"Savunma Taşı+3","b","DEF_GRADE_BONUS",10,20000,28012],[28343,"Hız Taşı+3","b","MOV_SPEED",20,20000,28013],[28430,"Kavrama Taşı+4","w","PENETRATE_PCT",8,40000,28000],[28431,"Öldürücü Darbe Taşı+4","w","CRITICAL_PCT",8,40000,28001],[28432,"Soğutma Taşı+4","w","CAST_SPEED",25,40000,28002],[28433,"Savaşcıdan Koruyan Taş+4","w","ATTBONUS_WARRIOR",25,40000,28003],[28434,"Ninjadan Koruyan Taş+4","w","ATTBONUS_ASSASSIN",25,40000,28004],[28435,"Suradan KoruyanTaş+4","w","ATTBONUS_SURA",25,40000,28005],[28436,"Şamandan Koruyan Taş+4","w","ATTBONUS_SHAMAN",25,40000,28006],[28437,"Canavardan Koruyan Taş+4","w","ATTBONUS_MONSTER",8,40000,28007],[28438,"Korunma Taşı+4","b","BLOCK",8,40000,28008],[28439,"Kurnazlık Taşı+4","b","DODGE",8,40000,28009],[28440,"Sihir Taşı+4","b","MAX_SP",150,40000,28010],[28441,"Yaşam Taşı +4","b","MAX_HP",300,40000,28011],[28442,"Savunma Taşı+4","b","DEF_GRADE_BONUS",15,40000,28012],[28443,"Hız Taşı+4","b","MOV_SPEED",30,40000,28013]];   // item_proto ITEM_METIN 28030–28443 (+0…+4): [vnum, ad (item_names_tr), w=silah | b=gövde zırhı, APPLY, değer, alış fiyatı, ikon (item_list)]
-const stnTx=(k,v)=>{ const d=M2ATN[k]||M2AP[k]||[k,'']; return `${d[0]} +${v}${d[1]}`; };
+const stnTx=(k,v)=>{ const d=M2ATN[k]||M2AP[k]||BIO_AP[k]||[k,'']; return `${d[0]} +${v}${d[1]}`; };
 const STN={}, STN_BROKEN=28960; for(const [v,n,w,k,val,pr,ic] of M2STONE){ STN[v]={n,w,k,v:val}; registerItem('m2i'+v,{name:n,icon:`m2/icon/${ic}.webp`,slot:null,stack:true,price:pr,stone:1,desc:`${w==='w'?'Silaha':'Gövde zırhına'} takılan taş: ${stnTx(k,val)}. Envanterdeki eşyanın üstüne sürükle; %30 ihtimalle takılır, olmazsa taş kırılıp yuvayı doldurur.`}); }
 registerItem('m2i28960',{name:'Kırılmış Taş Parçası',icon:'m2/icon/28960.webp',slot:null,stack:true,price:0,desc:'Takılırken kırılan silah/zırh taşı.'});
 const RT_METIN={lo:40,hi:90,p:10}, rtMetin=lv=>lv>=RT_METIN.lo&&lv<=RT_METIN.hi;   // Sv. 40–90 arası her Metin taşı %10 Ruh Taşı (sunucu dosyalarında yok, isteğe göre eklendi)
@@ -5615,6 +5652,42 @@ const stnKind=it=>{ if(!it) return null; const L=LEGEND_WEAPONS[it.id]; if(L&&L.
 const stnSockN=it=>stnKind(it)?(M2SOC[it.id]!==undefined?M2SOC[it.id]:3):0;   // yuva sayısı = item_proto SOCKET (istemci GetSocketCount: 1 düşük, 2 orta, 3 yüksek eşya)
 const stnSk=it=>{ const n=stnSockN(it), a=(it.sk||[]).slice(0,n); while(a.length<n) a.push(0); return a; };
 function stnLines(it){ if(!stnSockN(it)) return []; return stnSk(it).map(v=>v===STN_BROKEN?'<span style="color:#9a8e7a">◆ Kırık taş</span>':v&&STN[v]?`<span style="color:#8fd3ff">◆ ${STN[v].n}: ${stnTx(STN[v].k,STN[v].v)}</span>`:'<span style="color:#8a8a8a">◇ Boş taş yuvası</span>'); }
+/* Metin2 eşya bilgisi birebir (uitooltip.py AddItemData): başlık · Seviye · (5) saldırı/savunma · etkiler · efsunlar · (5) [ Giyilebilir ] + sınıflar · taş yuvaları */
+const M2TC={title:'#f2e7c1',spTitle:'#ffc800',norm:'#c2c2c2',dis:'#e57976',pos:'#8ab98e',sp1:'#b0dfb4',sp2:'#e1fae1'};
+/* Takı cevherleri birebir (item_proto USE_ADD_ACCESSORY_SOCKET / USE_PUT_INTO_ACCESSORY_SOCKET, root/constinfo.py GET_ACCESSORY_MATERIAL_VNUM, uitooltip __AppendAccessoryMetinSlotInfo):
+   Elmas bilezik/kolye/küpeye yuva açar (en çok 3); her takının kendi cevheri yuvaya konur; dolu yuva sayısına göre takının iki bonusu %10 / %20 / %40 artar (en az +1/+2/+3). */
+const JW_N={50621:"Elmas",50622:"Kehribar",50623:"Fosil Ağaç Gövdesi",50624:"Bakır",50625:"Gümüş",50626:"Altın",50627:"YeşimTaşı",50628:"Abanoz",50629:"İnci",50630:"Beyaz Altın",50631:"Kristal",50632:"Ametist",50633:"Cennetin Gözyaşı",50634:"Ruh Kristali",50635:"Yakut",50636:"Grena",50637:"Zümrüt",50638:"Safir"}, JW_LIST=[50623,50624,50625,50626,50627,50628,50629,50630,50631,50632,50633,50634,50635,50636,50637,50638], JW_INFO=[[50634,14420,16220,17220],[50635,14500,16500,17500],[50636,14520,16520,17520],[50637,14540,16540,17540],[50638,14560,16560,17560]];
+const JW_ADD=50, JW_PUT=[90,80,70];   // Elmas yuva açma %50 · cevher takma: 1. yuva %90, 2. %80, 3. %70 (başarısızlıkta cevher gider)
+for(const v in JW_N){ const id='m2i'+v; if(!ITEMS[id]) registerItem(id,{name:JW_N[v],icon:`m2/icon/${v}.webp`,slot:null,stack:true,price:1000,desc:''}); ITEMS[id].price=1000; ITEMS[id].jw=+v;
+  ITEMS[id].desc=+v===50621?'Bilezik, kolye ya da küpeye cevher yuvası açar (en çok 3). Takının üstüne sürükle; %50 ihtimalle yuva açılır.':`Kendi takısına (bilezik, kolye, küpe) konan cevher. Takının boş yuvasına sürükle; dolu yuva başına takının bonusları artar.`; }
+const jwSlot=it=>{ const A=it&&ARMOR_ITEMS[it.id]; return A&&A.m2&&['bracelet','necklace','earring'].includes(A.slot)?A:null; };
+function jwMat(A){ const v=A.vnum, c=A.slot==='bracelet'?1:A.slot==='necklace'?2:3, base=Math.floor(v/10)*10; for(const r of JW_INFO) if(r[c]===base) return r[0]; if(v>=16210&&v<=16219) return 50625;
+  const ret=v-(c===1?14000:c===2?16000:17000); let t=Math.floor(ret/20); if(t<0||t>=JW_LIST.length){ t=Math.floor((ret-170)/20); if(t<0||t>=JW_LIST.length) return 0; } return JW_LIST[t]; }
+const jwOf=it=>{ const j=it&&it.jw||[0,0]; return [Math.min(j[0]|0,3),Math.min(j[1]|0,3)]; };
+const jwList=v=>[0,Math.max(1,Math.floor(v*10/100)),Math.max(2,Math.floor(v*20/100)),Math.max(3,Math.floor(v*40/100))];
+const jwBonus=(A,it,k)=>{ const g=jwOf(it)[0]; if(!g) return 0; let t=0; for(let j=0;j<2;j++){ const ap=A.aps[j]; if(ap&&ap[0]===k) t+=jwList(ap[1][eU(it.u)])[g]; } return t; };
+function jwUse(a,b){ const J=slotAt(a), it=slotAt(b), v=+J.id.slice(3), A=jwSlot(it), d=it&&ITEMS[it.id]; if(!A) return;
+  if(b.k!=='inv'){ say('Kuşanılı takıya cevher konamaz; önce çıkar.','c-bad'); return; }
+  const [cur,mx]=jwOf(it);
+  if(v===50621){ if(mx>=3){ say(`${d.name} üzerinde zaten 3 cevher yuvası var.`,'c-bad'); return; } if(!takeItem(J.id,1)) return;
+    if(ri(1,100)<=JW_ADD){ it.jw=[cur,mx+1]; say(`${d.name} üzerinde yeni bir cevher yuvası açıldı.`,'c-xp'); SFX.refOk&&SFX.refOk(); } else { say('Yuva açılamadı, Elmas kırıldı.','c-bad'); SFX.refFail&&SFX.refFail(); } }
+  else { if(jwMat(A)!==v){ say(`${d.name} için ${JW_N[jwMat(A)]||'başka bir cevher'} gerekir.`,'c-bad'); return; } if(cur>=mx){ say(mx?`${d.name} üzerinde boş cevher yuvası yok.`:`${d.name} üzerinde cevher yuvası yok; önce Elmas ile yuva aç.`,'c-bad'); return; } if(!takeItem(J.id,1)) return;
+    if(ri(1,100)<=JW_PUT[cur]){ it.jw=[cur+1,mx]; say(`${JW_N[v]}, ${d.name} eşyasına yerleştirildi.`,'c-xp'); SFX.refOk&&SFX.refOk(); } else { say(`${JW_N[v]} yerleştirilemedi ve kırıldı.`,'c-bad'); SFX.refFail&&SFX.refFail(); } }
+  INVV++; saveGame(); renderMenu&&renderMenu(true); }
+const m2TipG=lines=>`<div class="mt"><div style="color:${M2TC.title}">${String(lines[0]||'').replace(/<[^>]+>/g,'')}</div>${lines.slice(1).filter(Boolean).map(l=>`<div class="ds">${l}</div>`).join('')}</div>`;   // diğer eşyalar: başlık + açıklama (AppendDescription)
+function m2Tip(it){ const L=LEGEND_WEAPONS[it.id], A=ARMOR_ITEMS[it.id], E=L&&L.m2?L:A&&A.m2?A:null; if(!E) return null; const u=eU(it.u), at=it.a||[], C=M2TC;
+  const ln=(t,c=C.norm)=>`<div style="color:${c}">${t}</div>`, sp='<div class="sp"></div>'; let h=ln(`${E.name}+${u}`,at.length?C.spTitle:C.title);
+  h+=sp+ln(`Seviye: ${E.reqLv}`,S.lvl>=E.reqLv?C.norm:C.dis);
+  if(L){ h+=sp+ln(`Saldırı değeri ${wRng(L.aR,u,L)}`,C.pos); if(L.mR&&L.mR[1]) h+=ln(`Büyülü saldırı değeri ${wRng(L.mR,u,L)}`,C.pos); if(L.aspd) h+=ln(`Saldırı Hızı +${L.aspd}%`,C.pos); }
+  else if(A.defs[u]){ h+=sp+ln(`Savunma ${A.defs[u]}`,C.pos); }
+  for(const t of m2ApLines(E,u)) h+=ln(t,C.pos);
+  [...at,...(L?adLines(it):[])].forEach((x,i)=>{ h+=ln(atLine(x),i>=5?C.sp2:C.sp1); });
+  h+=sp+ln('[ Giyilebilir ]')+ln(wClsList(E).split(', ').join(' '));
+  const sk=stnSk(it); if(sk.some(v=>v)) for(const v of sk){ const st=STN[v], br=v===STN_BROKEN, ic=v&&ITEMS['m2i'+v]?ITEMS['m2i'+v].icon:'';
+    h+=`<div class="ms"><i></i>${ic?`<img src="${ic}" alt="">`:''}<span>${v?ITEMS['m2i'+v].name:'Boş Yuva'}</span>${st?`<em>${stnTx(st.k,st.v)}</em>`:br?'<em>Etkisi yok</em>':''}</div>`; }
+  const J=jwSlot(it); if(J){ const [cur,mx]=jwOf(it), m=jwMat(J), L0=J.aps[0]&&jwList(J.aps[0][1][u]), L1=J.aps[1]&&jwList(J.aps[1][1][u]);
+    for(let p=0;p<mx;p++){ const f=p<cur; h+=`<div class="ms"><i></i>${f&&ITEMS['m2i'+m]?`<img src="${ITEMS['m2i'+m].icon}" alt="">`:''}<span>${f?JW_N[m]:'Boş Yuva'}</span>${f&&L0?`<em>${stnTx(J.aps[0][0],L0[p+1]-L0[p])}</em>`:''}${f&&L1?`<em>${stnTx(J.aps[1][0],L1[p+1]-L1[p])}</em>`:''}</div>`; } }
+  return `<div class="mt">${h}</div>`; }
 function stnAttach(a,b){ const A=slotAt(a), it=slotAt(b), sv=+A.id.slice(3), st=STN[sv]; if(!it||!st) return; const kind=stnKind(it), d=ITEMS[it.id];
   if(!kind){ say('Bu taş yalnız silaha ya da gövde zırhına takılır.','c-bad'); return; }
   if(kind!==st.w){ say(st.w==='w'?'Bu taş yalnız silaha takılır.':'Bu taş yalnız gövde zırhına takılır.','c-bad'); return; }
@@ -6330,8 +6403,8 @@ function openVend(n){ vClose(); closeWins(); VSH.npc=n; VSH.v=VEND[n.vend]; VSH.
 }
 function vClose(){ VSH.npc=null; VSH.sel=-1; $('vshop').classList.add('hidden'); $('vtip').classList.add('hidden'); }
 function vRender(){ const C=34,G=2,COLS=5; $('vsBuy').classList.toggle('on',VSH.mode==='buy'); $('vsSell').classList.toggle('on',VSH.mode==='sell'); const ml=isMall(); if(ml) VSH.mode='buy'; $('vsBt').style.display=ml?'none':''; $('vsMt').style.display=ml?'':'none'; if(ml) $('vsMt').innerHTML=MALL.map(t=>`<span data-mt="${t[0]}" class="${t[0]===MALLT?'on':''}">${t[1]}</span>`).join(''); $('vsCur').textContent=ml?'Ejderha Parası':'Yang'; $('vsYang').textContent=ml?fmt(S.ep|0)+' EP':fmt(S.yang);
-  $('vsUpg').classList.toggle('on',VSH.mode==='upg'); $('vsUpg').style.display=VSH.npc&&VSH.npc.vend==='han'?'':'none'; $('vsStn').classList.toggle('on',VSH.mode==='stn'); $('vsStn').style.display=VSH.npc&&VSH.npc.vend==='han'?'':'none';
-  let L; if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'){ const g=VSH.mode==='upg'?upgGoods():VSH.mode==='stn'?M2STONE.slice().sort((x,y)=>(x[2]>y[2]?-1:x[2]<y[2]?1:0)||x[0]%100-y[0]%100||x[0]-y[0]).map(r=>'m2i'+r[0]):VSH.v.goods; L=(typeof g==='function'?g():g).filter(id=>ITEMS[id]).map(id=>({id})); }
+  $('vsUpg').classList.toggle('on',VSH.mode==='upg'); $('vsUpg').style.display=VSH.npc&&VSH.npc.vend==='han'?'':'none'; $('vsStn').classList.toggle('on',VSH.mode==='stn'); $('vsStn').style.display=VSH.npc&&VSH.npc.vend==='han'?'':'none'; $('vsJw').classList.toggle('on',VSH.mode==='jw'); $('vsJw').style.display=VSH.npc&&VSH.npc.vend==='han'?'':'none';
+  let L; if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'||VSH.mode==='jw'){ const g=VSH.mode==='upg'?upgGoods():VSH.mode==='jw'?Object.keys(JW_N).map(v=>'m2i'+v):VSH.mode==='stn'?M2STONE.slice().sort((x,y)=>(x[2]>y[2]?-1:x[2]<y[2]?1:0)||x[0]%100-y[0]%100||x[0]-y[0]).map(r=>'m2i'+r[0]):VSH.v.goods; L=(typeof g==='function'?g():g).filter(id=>ITEMS[id]).map(id=>({id})); }
   else L=S.inv.map((it,i)=>it?{id:it.id,inv:i,it}:null).filter(x=>x&&ITEMS[x.id]&&!ITEMS[x.id].noSell);
   const occ=[], need=r=>{ while(occ.length<=r) occ.push(Array(COLS).fill(0)); }; let html='';
   for(const x of L){ const h=vTall(x.id); let pl=null; for(let r=0;!pl;r++){ need(r+h-1); for(let c=0;c<COLS&&!pl;c++){ let ok=true; for(let k=0;k<h;k++) if(occ[r+k][c]) ok=false; if(ok) pl=[r,c]; } }
@@ -6343,18 +6416,18 @@ function vRender(){ const C=34,G=2,COLS=5; $('vsBuy').classList.toggle('on',VSH.
   const gr=$('vsGrid'); gr.style.height=(rows*(C+G)-G)+'px'; gr.innerHTML=html; VSH.list=L; vTipShow(); }
 function vClsLine(cl){ const all=[['war','Savaşçı'],['nin','Ninja'],['sura','Sura'],['sam','Şaman']]; return all.map(([k,n])=>!cl||cl.includes(k)?n:`<s>${n}</s>`).join(' '); }
 function vTipHTML(x){ const id=x.id, d=ITEMS[id], L=LEGEND_WEAPONS[id], A=ARMOR_ITEMS[id], it=x.it, u=it&&(it.u|0)?'+'+(it.u|0):'';
-  const lv=r=>`<div class="${S.lvl<r?'bad':'w'}">Seviye: ${r}</div>`; let h=`<div class="n">${d.name}${u}</div>`;
-  if(L){ const uu=it?(it.u|0):0;
+  const lv=r=>`<div class="${S.lvl<r?'bad':'w'}">Seviye: ${r}</div>`; let h=`<div class="n">${d.name}${u}</div>`; const mt=(L&&L.m2)||(A&&A.m2)?m2Tip(it||{id,u:0}):null;
+  if(mt) h=mt; else if(L){ const uu=it?(it.u|0):0;
     h+=lv(L.reqLv)+`<div>Saldırı değeri ${wRng(L.aR,uu,L)}</div>${L.mR[1]?`<div>Büyülü saldırı değeri ${wRng(L.mR,uu,L)}</div>`:''}<div class="bn">Saldırı Hızı +${L.aspd}%</div>${m2ApLines(L,uu).map(x=>`<div class="bn">${x}</div>`).join('')}<div class="h">[ Giyilebilir ]</div><div class="cl">${vClsLine(Object.keys(CLS_BIT).filter(c=>L.cm&CLS_BIT[c]))}</div>`; }
   else if(A){ const uu=it?eU(it.u):0; h+=lv(A.reqLv)+(A.defs[uu]?`<div>Savunma ${A.defs[uu]}</div>`:'')+m2ApLines(A,uu).map(x=>`<div class="bn">${x}</div>`).join('')+`<div class="h">[ Giyilebilir ]</div><div class="cl">${vClsLine(Object.keys(CLS_BIT).filter(c=>A.cm&CLS_BIT[c]))}</div>`; }
   else if(MOUNT_ITEMS[id]){ const M=MOUNT_ITEMS[id]; h+=`<div class="bn">Maks. Can +${M.hp}</div><div class="bn">Yakın dövüş ve büyü saldırısı +%${M.atkPct}</div><div class="h">[ Binek yuvasına takılır · bonuslar yalnız binekteyken ]</div>`; }
   else if(id==='sword') h+=`<div>Saldırı değeri ${S.wr.a}</div><div>Büyülü saldırı değeri ${S.wr.m}</div><div class="bn">Saldırı Hızı +${SW_ASPD}%</div>`;
-  h+=adLines(it).map(x=>`<div class="at" style="color:#ffd76a">${atLine(x)}</div>`).join(''); if(it&&it.a&&it.a.length) h+=it.a.map(x=>`<div class="at">${atLine(x)}</div>`).join('');
+  if(!mt) h+=adLines(it).map(x=>`<div class="at" style="color:#ffd76a">${atLine(x)}</div>`).join(''); if(!mt&&it&&it.a&&it.a.length) h+=it.a.map(x=>`<div class="at">${atLine(x)}</div>`).join('');
   const ds=(L&&L.desc)||(A&&A.desc)||d.desc||''; if(ds){ let t=ds.split(/(?<=[.;])\s/)[0].replace(/;$/,'.'); if(t.length>110) t=t.slice(0,t.lastIndexOf(' ',106))+'…'; h+=`<div class="d">${t}</div>`; }
   h+='<hr>';
   if(VSH.mode==='upg'){ const u=Object.values(M2RFP).filter(r=>r.m.some(m=>'m2i'+m[0]===id)).length; if(u) h+=`<div class="bn">${u} yükseltme aşamasında istenir</div>`; }
   if(isMall()&&id.startsWith('ep_')) return h+'<div class="bad">TL ile EP yükleme yakında</div>';
-  if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'){ const pr=vPrice(id); if(!pr) return h+'<div class="bad">Satılmaz · canavarlardan düşer</div>';
+  if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'||VSH.mode==='jw'){ const pr=vPrice(id); if(!pr) return h+'<div class="bad">Satılmaz · canavarlardan düşer</div>';
     const stack=d.stack||d.cnt; h+=`<div class="p">Fiyat: ${fmt(pr)} ${vCur()}${stack?' / adet':''}</div>`;
     if(stack) h+=`<div class="q"><span data-vq="-1">−</span><em>${VSH.q}</em><span data-vq="1">+</span></div>`;
     const tot=pr*(stack?VSH.q:1); return h+`<span class="ok${vMoney()<tot?' off':''}" data-vok="1">${'Satın Al'+(stack?' · '+fmt(tot):'')}</span>`; }
@@ -6370,7 +6443,7 @@ function vTipShow(){ const tip=$('vtip'), x=VSH.list[VSH.sel]; if(!x||!ITEMS[x.i
 function vAct(){ const x=VSH.list[VSH.sel]; if(!x) return; const id=x.id, d=ITEMS[id];
   if(isMall()){ const pr=vPrice(id); if(!pr) return; const q=(d.stack||d.cnt)?VSH.q:1, tot=pr*q; if((S.ep|0)<tot){ say(`Yeterli Ejderha Paran yok (${tot} EP gerekli).`,'c-bad'); return; }
     if(!addItem(id,q)) return; S.ep=(S.ep|0)-tot; SFX.buy&&SFX.buy(); say(`${d.name} ×${q} aldın (−${tot} EP).`,'c-yang'); INVV++; saveGame(); vRender(); return; }
-  if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'){ const pr=vPrice(id); if(!pr) return; const stack=d.stack||d.cnt;
+  if(VSH.mode==='buy'||VSH.mode==='upg'||VSH.mode==='stn'||VSH.mode==='jw'){ const pr=vPrice(id); if(!pr) return; const stack=d.stack||d.cnt;
     if(LEGEND_WEAPONS[id]) buyLegend(id); else if(ARMOR_ITEMS[id]) buyArmor(id);
     else { const q=stack?VSH.q:1, tot=pr*q; if(S.yang<tot){ say(`Yeterli Yang yok (${fmt(tot)} gerekli).`,'c-bad'); return; }
       if(VPACK[id]){ if(!addItem(VPACK[id][0],VPACK[id][1]*q)) return; } else if(d.cnt){ S[id]+=q; } else if(!addItem(id,q)) return; S.yang-=tot; SFX.buy(); say(`${d.name} ×${q} satın aldın.`,'c-yang'); saveGame(); }
@@ -6381,7 +6454,7 @@ function vAct(){ const x=VSH.list[VSH.sel]; if(!x) return; const id=x.id, d=ITEM
 function vTick(){ if(isMall()){ const y=fmt(S.ep|0)+' EP'; if($('vsYang').textContent!==y) $('vsYang').textContent=y; return; } if(!npcMap()||Math.hypot(VSH.npc.pos.x-P.pos.x,VSH.npc.pos.z-P.pos.z)>8){ vClose(); return; } const y=fmt(S.yang); if($('vsYang').textContent!==y) $('vsYang').textContent=y; }
 $('vshop').addEventListener('click',e=>{ if(e.target.closest('#vsX')){ vClose(); return; } if(WDRAG.moved) return;
   const mt=e.target.closest('[data-mt]'); if(mt){ MALLT=mt.dataset.mt; VSH.sel=-1; VSH.q=1; vRender(); $('vsWrap').scrollTop=0; return; }
-  const b=e.target.closest('#vsBuy,#vsSell,#vsUpg,#vsStn'); if(b){ VSH.mode=b.id==='vsBuy'?'buy':b.id==='vsUpg'?'upg':b.id==='vsStn'?'stn':'sell'; VSH.sel=-1; VSH.q=1; vRender(); return; }
+  const b=e.target.closest('#vsBuy,#vsSell,#vsUpg,#vsStn,#vsJw'); if(b){ VSH.mode=b.id==='vsBuy'?'buy':b.id==='vsUpg'?'upg':b.id==='vsStn'?'stn':b.id==='vsJw'?'jw':'sell'; VSH.sel=-1; VSH.q=1; vRender(); return; }
   const c=e.target.closest('[data-vi]'); if(c){ const i=+c.dataset.vi; VSH.sel=VSH.sel===i?-1:i; VSH.q=1; vRender(); } });
 $('vtip').addEventListener('click',e=>{ const q=e.target.closest('[data-vq]'); if(q){ const x=VSH.list[VSH.sel], mx=VSH.mode==='sell'&&x&&x.it?vStackN(x.it):999; VSH.q=clamp(VSH.q+(+q.dataset.vq),1,Math.max(1,mx)); vTipShow(); return; }
   if(e.target.closest('[data-vok]')&&!e.target.closest('.off')) vAct(); });
@@ -6818,7 +6891,7 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
   const tip=document.createElement('div'); tip.id='itemTip'; document.body.appendChild(tip); let tipT=0;
   const hideTip=()=>{ tip.style.display='none'; };
   mwEl.addEventListener('click',e=>{ if(MTAB!=='inv'&&MTAB!=='cv'){ hideTip(); return; } const el=e.target.closest('.m2c.has,.m2s.has,.m5s.has'); if(!el||el.dataset.use!==undefined){ hideTip(); return; } const rf=refOf(el), it=rf&&slotAt(rf), d=itemOf(it); if(!d){ hideTip(); return; }
-    const lines=d.gear?gearInfo(it):d.info?d.info(it):[d.name+(d.badge?' '+d.badge():''),d.desc||'']; if(!d.gear&&it&&it.a&&it.a.length) lines.splice(Math.max(1,lines.length-1),0,...it.a.map(x=>`<span style="color:#a6e88a">${atLine(x)}</span>`)); { const sl=stnLines(it); if(sl.length) lines.push(...sl); } tip.innerHTML='<b>'+lines[0]+'</b>'+lines.slice(1).map(l=>'<div>'+l+'</div>').join('');
+    const lines=d.gear?gearInfo(it):d.info?d.info(it):[d.name+(d.badge?' '+d.badge():''),d.desc||'']; if(!d.gear&&it&&it.a&&it.a.length) lines.splice(Math.max(1,lines.length-1),0,...it.a.map(x=>`<span style="color:#a6e88a">${atLine(x)}</span>`)); { const sl=stnLines(it); if(sl.length) lines.push(...sl); } tip.innerHTML=m2Tip(it)||m2TipG(lines);
     if(d.slot==='weapon'){ const on=rf.k==='eq'&&rf.id==='w1'; tip.dataset.ref=JSON.stringify(rf); tip.innerHTML+=`<button class="btn" data-weq="${on?'off':'on'}" style="margin-top:6px;padding:3px 14px">${on?'Çıkar':'Kuşan'}</button>`; }
     if(d.gear){ const on=rf.k==='eq'; tip.dataset.ref=JSON.stringify(rf); tip.innerHTML+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center"><button class="btn" data-geq="${on?'off':'on'}" style="padding:3px 12px">${on?'Çıkar':'Kuşan'}</button>${(it.u|0)<GEAR_MAX&&!UPG.mul[d.slot]?'<button class="btn" data-gup="1" style="padding:3px 12px">Yükselt</button>':''}</div>`; }
     if(['cbody','cwpn','wing','boost'].includes(d.slot)){ const on=rf.k==='eq'; tip.dataset.ref=JSON.stringify(rf); tip.innerHTML+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center"><button class="btn" data-geq="${on?'off':'on'}" style="padding:3px 12px">${on?'Çıkar':'Kuşan'}</button>${d.kw&&(it.u|0)<KW_MAX?'<button class="btn" data-kwup="1" style="padding:3px 12px">Yükselt</button>':''}</div>`; }
