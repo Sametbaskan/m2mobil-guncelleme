@@ -57,6 +57,7 @@ export async function init() {
 /* Oturum değişimini dinle; ilk çağrıda mevcut oturum (varsa) bildirilir. */
 export const firstUser = () => new Promise(r => { const un = M.onAuthStateChanged(auth, u => { un(); r(u); }); });   // kalıcı oturum geri yüklenene kadar bekler
 export function onUser(cb) { return M.onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, email: u.email, verified: u.emailVerified } : null)); }
+export const idToken = async () => (auth && auth.currentUser ? auth.currentUser.getIdToken() : null);   // çevrimiçi sunucu girişi için Firebase ID belirteci (süresi dolmuşsa yenilenir)
 export const currentUser = () => auth && auth.currentUser ? { uid: auth.currentUser.uid, email: auth.currentUser.email } : null;
 
 const lc = s => String(s).trim().toLowerCase();
