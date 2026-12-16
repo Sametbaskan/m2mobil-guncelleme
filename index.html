@@ -1240,7 +1240,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797379883;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797380850;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -8379,11 +8379,12 @@ const _mfv=new THREE.Vector3(); let _mfx=0,_mfz=1;
 function setFlash(m){ const on=m.flash>0; for(const mt of m.mats){ if(mt.userData._fl!==on){ mt.userData._fl=on; mt.emissive.setHex(on?0xff3322:0); mt.emissiveIntensity=on?.9:0; } } }
 function tagOff(m){ if(m.tagOn!==false){ m.tag.style.display='none'; m.tagOn=false; } }
 /* iskelet atlama: bu karede animasyonu ilerlemeyen ve yerinden kıpırdamayan canavarın kemik matrisleri yeniden hesaplanmaz/yüklenmez (görüntü birebir aynı kalır) */
-function mobSkel(m,b,g,anim){ if(!b._sks){ b._sks=[]; b.g.traverse(o=>{ if(o.isSkinnedMesh&&o.skeleton&&!b._sks.includes(o.skeleton)) b._sks.push(o.skeleton); }); for(const k of b._sks) if(!k._pt){ const su=k.update; k.update=function(){ if(this._skip&&this.boneTexture) return; su.call(this); }; k._pt=1; } }
+function mobSkel(m,b,g,anim,fxOk){ if(!b._sks){ b._sks=[]; b.g.traverse(o=>{ if(o.isSkinnedMesh&&o.skeleton&&!b._sks.includes(o.skeleton)) b._sks.push(o.skeleton); }); for(const k of b._sks) if(!k._pt){ const su=k.update; k.update=function(){ if(this._skip&&this.boneTexture) return; su.call(this); }; k._pt=1; } }
   const p=g.position, r=g.rotation, L=m._skL||(m._skL=[NaN,0,0,0,0,0]), mv=L[0]!==p.x||L[1]!==p.y||L[2]!==p.z||L[3]!==r.x||L[4]!==r.y||L[5]!==r.z; if(mv){ L[0]=p.x; L[1]=p.y; L[2]=p.z; L[3]=r.x; L[4]=r.y; L[5]=r.z; }
-  const skip=!anim&&!mv&&!b.fx&&!m.dead; for(const k of b._sks) k._skip=skip; }
+  const skip=!anim&&!mv&&(fxOk||!b.fx)&&!m.dead; for(const k of b._sks) k._skip=skip; }
+let SKVIS=0, _skvN=0;   // önceki karede ekranda canlandırılan yakın canavar sayısı
 function updateMobs(dt){
-  updateBolts(dt);
+  updateBolts(dt); SKVIS=_skvN; _skvN=0;
   const pp=P.pos; camera.getWorldDirection(_mfv); _mfx=_mfv.x; _mfz=_mfv.z;
   for(const m of mobs){
     const g=m.group, T=m.T, b=m.b; const dPlayer=Math.hypot(g.position.x-pp.x,g.position.z-pp.z);
@@ -8452,12 +8453,15 @@ function updateMobs(dt){
       b.atk.setEffectiveWeight(aw+1e-4); b.walk.setEffectiveWeight((b.wk+.0001)*(1-aw)+1e-5); b.idle.setEffectiveWeight((1-b.wk+.0001)*(1-aw)+1e-5);
       { const ww=(b.wk+.0001)*(1-aw), wi=(1-b.wk+.0001)*(1-aw); b.walk.enabled=ww>.004; b.idle.enabled=wi>.004; b.atk.enabled=m.swing>0||aw>.004||m.dead; }   // görünmeyecek kadar küçük ağırlıklı klipler hesaplanmaz (kalabalıkta mixer maliyeti ~1/3)
       let anim=false;
-      if(dPlayer<(coarse?42:75)&&b.g.visible&&(dPlayer<9||onScr(m))){ m._adt=(m._adt||0)+dt; if(dPlayer<12||m===P.target||m._adt>=.03){ b.mixer.update(m._adt); m._adt=0; PERF.mx++; anim=true; if(aw<.05&&b.wk<.2){ const br=Math.sin(time*1.6+m.id)*.02; rotW(b.bn.Spine1,1,0,0,br,g); } } }   // 12 m içi her kare, ötesi ~30/sn (kalabalık kasmada CPU yarıya iner)
+      if(dPlayer<(coarse?42:75)&&b.g.visible&&(dPlayer<9||onScr(m))){ _skvN++; m._adt=(m._adt||0)+dt; if(dPlayer<12||m===P.target||m._adt>=(SKVIS>28?.066:.03)){ b.mixer.update(m._adt); m._adt=0; PERF.mx++; anim=true; if(aw<.05&&b.wk<.2){ const br=Math.sin(time*1.6+m.id)*.02; rotW(b.bn.Spine1,1,0,0,br,g); } } }   // 12 m içi her kare, ötesi ~30/sn (kalabalık kasmada CPU yarıya iner)
       else if(b.g.visible){ m._adt=(m._adt||0)+dt; if(m._adt>(dPlayer<(coarse?42:75)?.066:.1)){ b.mixer.update(m._adt); m._adt=0; PERF.mx++; anim=true; } }   // uzakta ~10, yakında ama ekran dışında ~15 kez/sn
       mobSkel(m,b,g,anim);
       setFlash(m);
     }
-    if(b.fx){ if(dPlayer<(coarse?36:55)&&b.g.visible&&(dPlayer<9||onScr(m))){ b.fx.mixer.update(dt+(m._fdt||0)); m._fdt=0; if(b.fx.post) b.fx.post(m,dt); } else if(b.g.visible){ m._fdt=(m._fdt||0)+dt; if(m._fdt>.1){ b.fx.mixer.update(m._fdt); m._fdt=0; } } setFlash(m); }
+    if(b.fx){ let anim=false;
+      if(dPlayer<(coarse?36:55)&&b.g.visible&&(dPlayer<9||onScr(m))){ _skvN++; m._fdt=(m._fdt||0)+dt; if(dPlayer<12||m===P.target||m.dead||m._fdt>=(SKVIS>28?.066:.03)){ const fd=m._fdt; b.fx.mixer.update(fd); m._fdt=0; anim=true; if(b.fx.post) b.fx.post(m,fd); } }   // 12 m içi her kare, ötesi ~30/sn (kalabalıkta ~15/sn)
+      else if(b.g.visible){ m._fdt=(m._fdt||0)+dt; if(m._fdt>.1){ b.fx.mixer.update(m._fdt); m._fdt=0; anim=true; } }
+      if(!b.fx.post&&b.fx.kind!=='croc') mobSkel(m,b,g,anim,true); setFlash(m); }
     const sw=Math.sin(m.phase)*.8*(mv>0?1:0);
     if(b.legs.length===4){ b.legs[0].rotation.x=sw; b.legs[3].rotation.x=sw; b.legs[1].rotation.x=-sw; b.legs[2].rotation.x=-sw; if(b.tail) b.tail.rotation.z=Math.sin(time*5+m.id)*.4; }
     else if(b.legs.length===2){ b.legs[0].rotation.x=sw; b.legs[1].rotation.x=-sw; if(b.arms[0]) b.arms[0].rotation.x=-sw*.6; }
@@ -8484,10 +8488,13 @@ const tagVec=new THREE.Vector3();
 /* etiket yazımı yalnız değiştiğinde (her karede stil yazmak telefonda her karede stil hesaplaması tetikliyordu) */
 function tagSet(t,s){ const st=t.style; if(!s){ if(t._on!==false){ st.display='none'; t._on=false; } return; } if(t._on!==true){ st.display='block'; st.left='0'; st.top='0'; t._on=true; }
   const tr=`translate(${Math.round(s.x)}px,${Math.round(s.y)}px) translate(-50%,-100%)`; if(t._t!==tr){ st.transform=tr; t._t=tr; } }
+const TAGMAX=10, _tagC=[];   // kalabalıkta yalnız en yakın 10 canavarın (ve hedefin) adı: üst üste binen onlarca büyük gölgeli yazı telefonda her karede yeniden çiziliyordu
 function updateTags(){
+  _tagC.length=0; for(const m of mobs){ if(!m.group.visible||m.dead) continue; const d=Math.hypot(m.group.position.x-P.pos.x,m.group.position.z-P.pos.z); m._td=d; if(d<=26) _tagC.push(m); }
+  let lim=Infinity; if(_tagC.length>TAGMAX){ _tagC.sort((x,y)=>x._td-y._td); lim=_tagC[TAGMAX-1]._td; }
   for(const m of mobs){
     if(!m.group.visible||m.dead){ tagOff(m); continue; }
-    const d=Math.hypot(m.group.position.x-P.pos.x,m.group.position.z-P.pos.z); if(d>26){ tagOff(m); continue; }
+    const d=m._td; if(d>26||(d>lim&&m!==P.target)){ tagOff(m); continue; }
     tagVec.copy(m.group.position); tagVec.y+=m.b.h*m.T.scale+.45; const s=toScreen(tagVec); if(!s.ok){ tagOff(m); continue; }
     const tg=m.tag, st=tg.style, diff=m.lvl-S.lvl, col=diff>=5?'#ff4a3a':diff>=2?'#ffa24a':diff>=-2?'#fff4c8':'#a8d890';
     if(tg._c!==col){ st.color=col; tg._c=col; }
