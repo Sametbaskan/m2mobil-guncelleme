@@ -243,6 +243,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
       state.name = (p && p.username) || state.pending || state.user.email; state.chars = chars;
     } catch (err) { card.innerHTML = `<div class="abody"><div class="amsg" style="display:block">${esc(A.explain(err))}</div><button class="abtn" type="button" id="a_retry"><i>Tekrar Dene</i></button></div><div class="alinks"><a href="#" id="a_out">Çıkış Yap</a></div>`; card.querySelector('#a_retry').onclick = showChars; card.querySelector('#a_out').onclick = e => { e.preventDefault(); out(); }; return; }
     if (!state.chars.length) { showCreate(true); return; } if (false) { return; }
+    { const h = HM(), sc = h && h.flag('selch'); if (sc) { h.flag('selch', null); const si = state.chars.findIndex(c => c.id === sc); if (si >= 0) state.keep = si; } }   // oyun içi Karakter Değişikliği: seçim ekranına o karakter seçili döner
     { const h = HM(), kc = h && h.flag('keepch'), ac = h && h.flag('autoch'); if (kc) h.flag('keepch', null); if (ac) h.flag('autoch', null);
       const ki = kc ? state.chars.findIndex(c => c.id === kc) : -1, ai = ac ? state.chars.findIndex(c => c.id === ac) : -1;
       if (ki >= 0) { state.keep = ki; state.notice = 'Karakter oluşturuldu. “Başla” ile oyuna girebilirsin.'; }
@@ -262,7 +263,7 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   }
   card.innerHTML = '<div class="aload">Bağlanılıyor…</div>';
   try { await A.init();
-    const h0 = HM(), resume = h0 && (h0.flag('keepch') || h0.flag('autoch'));
+    const h0 = HM(), resume = h0 && (h0.flag('keepch') || h0.flag('autoch') || h0.flag('selch'));
     if (!resume && await A.firstUser()) await A.logout().catch(() => {});   // oyun açılınca hesaba kendiliğinden girilmez
   } catch (err) { card.innerHTML = `<div class="amsg" style="display:block">${esc(A.explain(err))}</div><button class="abtn" type="button" onclick="location.reload()">Tekrar Dene</button>`; return; }
   A.onUser(async u => {

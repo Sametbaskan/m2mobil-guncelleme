@@ -1,0 +1,8 @@
+Emerald Rush: made by Rigmatik.
+
+You may use it in your games and other projects, commercial ones included, and change it as you like.
+You may pass these files on as part of your game. Please do not sell or re-host them on their own as an asset pack.
+
+Rigmatik's own effects; pictures made for Rigmatik by the owner (ChatGPT), publishing approved 2026-12-15; Rigmatik's own production (MCP): Emerald Rush (2026-12-15) over a UAL2 Sword_Dash base (CC0); Spinning Kick and Thunder Descent (2026-12-16) keyed from the owner's own pose sheets read by NVIDIA GEM-X (NVIDIA Open Model License), no base clip
+
+Full terms: https://rigmatik.com/credits
