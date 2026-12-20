@@ -1323,7 +1323,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797785293;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1797789912;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2619,22 +2619,31 @@ function chatNet(ch,text){ if(NET.on&&(ch==='normal'||ch==='shout')){ if(NET.gm&
 const NET_URL='';   // yayın sunucusu adresi (ör. wss://sunucu.example.com/ws) — boşken çevrimdışı
 const NET_MAXVIS=25;
 const NET={visT:0,ws:null,on:false,id:0,gm:false,url:'',tok:'',want:false,retry:0,retryT:0,map:'',sendT:0,lookT:0,last:null,look:'',pl:new Map(),err:'',told:false,count:0};
-function netUrl(){ let u=NET_URL; try{ const q=new URLSearchParams(location.search).get('srv'); if(q) u=q; else u=localStorage.getItem('drakon.srv')||u; }catch(e){} return u; }
+let NET_CFG=null;   // sunucu.json: {"url":"wss://…/ws"} — adres değişince yalnız bu dosya oyun içi güncellemeyle gider, yeni APK gerekmez
+async function netCfg(){ if(NET_CFG) return NET_CFG; try{ const r=await fetch('sunucu.json',{cache:'no-store'}); NET_CFG=r.ok?await r.json():{}; }catch(e){ NET_CFG={}; } return NET_CFG; }
+function netUrl(){ let u=(NET_CFG&&NET_CFG.url)||NET_URL; try{ const q=new URLSearchParams(location.search).get('srv'); if(q) u=q; else u=localStorage.getItem('drakon.srv')||u; }catch(e){} return u; }
 async function netToken(){ try{ const d=new URLSearchParams(location.search).get('dev')||localStorage.getItem('drakon.dev'); if(d) return 'dev:'+d; }catch(e){}   // dev: yalnız test sunucusunda (DEV_AUTH=1) geçerli; gerçek sunucu reddeder
   if(CLOUD.uid){ const A=await cloudMod(); if(A.idToken) return await A.idToken(); } return null; }
 const netEq=()=>{ const o={}; for(const k of ['armor1','w1','cbody','cwpn']){ const it=S.eq&&S.eq[k]; if(it&&it.id) o[k]=it.id; } return o; };
 function netAnim(){ if(S.dead) return 3; if(P.atk) return 2; return P.anim==='jog'?1:0; }
+/* çevrimiçi kayıt: değişiklik varsa en geç ~20 sn'de bir sunucuya; sunucu doğrular, reddederse son geçerli kaydı geri yollar */
+let NSV={last:-1e9,wait:false};
+function netSave(force){ if(!started||!NET.on||!NET.ws||NET.ws.readyState!==1) return; if(!force&&(!CLOUD.dirty||performance.now()-NSV.last<20000)) return;
+  const d=safe(()=>localStorage.getItem(SAVEKEY)); if(!d) return; CLOUD.dirty=false; NSV.last=performance.now(); netSend({t:'save',d}); }
+function netSaveRej(m){ console.warn('[Çevrimiçi]',m.m); say(m.m,'c-bad');
+  if(m.d){ safe(()=>localStorage.setItem(SAVEKEY,m.d)); try{ loadGame(); INVV++; refreshPlate(true); renderMenu&&renderMenu(true); }catch(e){} CLOUD.dirty=false; }
+  else { safe(()=>localStorage.removeItem(SAVEKEY)); setTimeout(()=>location.reload(),1500); } }
 function netSend(o){ if(NET.ws&&NET.ws.readyState===1) NET.ws.send(JSON.stringify(o)); }
-async function netStart(){ if(NET.want) return; const url=netUrl(); if(!url||!S.name||!MAP) return; NET.want=true; NET.url=url; netConnect(); }
+async function netStart(){ if(NET.want) return; await netCfg(); if(NET.want) return; const url=netUrl(); if(!url||!S.name||!MAP) return; NET.want=true; NET.url=url; netConnect(); }
 async function netConnect(){ if(!NET.want) return; let tok=null; try{ tok=await netToken(); }catch(e){} if(!tok){ NET.want=false; console.info('[Çevrimiçi] giriş yok, tek oyunculu.'); return; }
   let ws; try{ ws=new WebSocket(NET.url); }catch(e){ netRetry(); return; } NET.ws=ws;
-  ws.onopen=()=>{ netSend({t:'hello',v:1,tok,n:S.name,c:HERO_PICK,s:/kad|nink|samk|surak/.test(HERO_PICK)?1:0,lv:S.lvl,k:S.king|0,map:curMapId(),x:P.pos.x,z:P.pos.z,y:P.yaw,eq:netEq()}); };
+  ws.onopen=()=>{ netSend({t:'hello',v:1,tok,cid:CLOUD.cid||'',n:S.name,c:HERO_PICK,s:/kad|nink|samk|surak/.test(HERO_PICK)?1:0,lv:S.lvl,k:S.king|0,map:curMapId(),x:P.pos.x,z:P.pos.z,y:P.yaw,eq:netEq()}); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(x){ return; } try{ netMsg(m); }catch(x){ console.warn('[Çevrimiçi]',x); } };
-  ws.onclose=e=>{ const was=NET.on; NET.on=false; NET.ws=null; netClear(); if([4001,4002,4004].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
+  ws.onclose=e=>{ const was=NET.on; NET.on=false; NET.ws=null; netClear(); if([4001,4002,4004,4007,4008].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
   ws.onerror=()=>{}; }
 function netRetry(){ if(!NET.want) return; NET.retry=Math.min(6,NET.retry+1); clearTimeout(NET.retryT); NET.retryT=setTimeout(netConnect,[0,3,5,10,20,30,60][NET.retry]*1000); }
 function netMsg(m){ switch(m.t){
-  case 'hi': NET.on=true; NET.id=m.id; NET.gm=!!m.gm; NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`Sunucuya bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık (/duyuru metin)':''}`,'c-xp'); return;
+  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; NET.id=m.id; NET.gm=!!m.gm; NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`Sunucuya bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık (/duyuru metin)':''}`,'c-xp'); return;
   case 'snap': netClear(); for(const p of m.l) netAdd(p); return;
   case 'add': netAdd(m.p); return;
   case 'rm': netDel(m.id); return;
@@ -2643,7 +2652,9 @@ function netMsg(m){ switch(m.t){
   case 'gm': banner('[GM] '+m.m); chatLine('sys','[GM] '+m.m,'c-gm'); bannerT=6; return;
   case 'sys': say(m.m,'c-bad'); return;
   case 'on': NET.count=m.n; return;
-  case 'err': say(m.m,'c-bad'); return; } }
+  case 'saved': CLOUD.ok=true; CLOUD.lastOk=Date.now(); return;
+  case 'saveRej': netSaveRej(m); return;
+  case 'err': say(m.m,'c-bad'); if(ONLINE&&['ban','cid','dup'].includes(m.e)){ started=false; setTimeout(()=>{ alert(m.m); location.reload(); },300); } return; } }
 /* uzak oyuncu: seçim ekranının sınıf modeli (pvJson + buildBrute) + giydirme (pvDress); klipler sınıf başına bir kez yüklenir */
 const RPC={};
 function rpClips(c){ return RPC[c]||(RPC[c]=pvJson(c).then(async J=>{ if(!J) return null; const get=f=>fetch(`models/${c}/${f}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -2669,7 +2680,7 @@ function netDel(id){ const r=NET.pl.get(id); if(!r) return; if(r.m) scene.remove
 function netClear(){ for(const id of [...NET.pl.keys()]) netDel(id); }
 function netBub(r,t){ if(!r.bub){ r.bub=document.createElement('div'); r.bub.className='pbub'; popsEl.appendChild(r.bub); } r.bub.textContent=t; r.bubT=time+6; }
 const _rpv=new THREE.Vector3();
-function netUpdate(dt){ if(!NET.want){ if(!NET.told&&S&&S.name&&MAP){ NET.told=true; if(netUrl()) netStart(); } return; }   // adres yalnız bir kez okunur (her karede localStorage okumamak için)
+function netUpdate(dt){ if(!NET.want){ if(!NET.told&&S&&S.name&&MAP){ NET.told=true; netCfg().then(()=>{ if(netUrl()) netStart(); }); } return; }   // adres yalnız bir kez okunur (her karede localStorage okumamak için)
   if(NET.on){ const id=curMapId(); if(id!==NET.map){ NET.map=id; netClear(); netSend({t:'map',map:id,x:P.pos.x,z:P.pos.z,y:P.yaw}); NET.last=null; }
     NET.sendT-=dt; if(NET.sendT<=0){ NET.sendT=.1; const a=netAnim(), L=NET.last; if(!L||Math.abs(L[0]-P.pos.x)>.02||Math.abs(L[1]-P.pos.z)>.02||Math.abs(L[2]-P.yaw)>.02||L[3]!==a){ NET.last=[P.pos.x,P.pos.z,P.yaw,a]; netSend({t:'mv',x:P.pos.x,z:P.pos.z,y:P.yaw,a}); } }
     NET.lookT-=dt; if(NET.lookT<=0){ NET.lookT=1; const k=JSON.stringify([netEq(),S.lvl]); if(k!==NET.look){ NET.look=k; netSend({t:'look',eq:netEq(),lv:S.lvl}); } } }
@@ -3143,14 +3154,26 @@ function resetStats(){ let refund=0; const B=baseStat(); for(const k in BASESTAT
    Girişte buluttaki ile telefondaki karşılaştırılır; zamanı (t) yeni olan kullanılır. Karakter modeli de kayıtla taşınır. */
 const CLOUD={A:null,uid:null,cid:null,dirty:false,last:-1e9,busy:false,ok:null,err:'',told:false,lastOk:0};
 async function cloudMod(){ if(!CLOUD.A) CLOUD.A=await import('./auth/auth-service.js'); return CLOUD.A; }
+let ONLINE=false;   // sunucu.json'da adres varsa: yalnız çevrimiçi; kayıt sunucudadır (telefondaki yalnız kopya), hediye/deneme eşyaları verilmez
 window.__cloudPre=async(uid,cid)=>{ const key='valkor.v1.'+uid+'.'+cid;
+  await netCfg(); const su=netUrl();
+  if(su){ ONLINE=true; const blk=m=>Object.assign(new Error(m),{block:1});
+    let tok=null; try{ const d=new URLSearchParams(location.search).get('dev')||localStorage.getItem('drakon.dev'); if(d) tok='dev:'+d; }catch(e){}
+    if(!tok){ try{ const A=await cloudMod(); tok=A.idToken?await A.idToken():null; }catch(e){} }
+    if(!tok) throw blk('Sunucu girişi yapılamadı. Çıkış yapıp tekrar giriş yap.');
+    const hu=su.replace(/^ws/,'http').replace(/\/ws\/?$/,'')+'/kayit'; let r, j;
+    try{ r=await Promise.race([fetch(hu,{method:'POST',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({cid})}),new Promise((_,no)=>setTimeout(()=>no(new Error('zaman aşımı')),10000))]); j=await r.json(); }
+    catch(e){ throw blk('Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.'); }
+    if(!r.ok) throw blk(j&&j.m||'Sunucu girişi reddetti.');
+    try{ if(j.d){ JSON.parse(j.d); localStorage.setItem(key,j.d); } else localStorage.removeItem(key); }catch(e){ throw blk('Kayıt okunamadı.'); }
+    CLOUD.ok=true; return true; }
   try{ const A=await cloudMod(); const r=await Promise.race([A.loadSave(uid,cid),new Promise((_,no)=>setTimeout(()=>no(new Error('zaman aşımı')),8000))]);
     const loc=safe(()=>JSON.parse(localStorage.getItem(key)||'null')), lt=(loc&&+loc.t)||0;
     if(r&&typeof r.d==='string'&&(+r.t||0)>lt){ JSON.parse(r.d); localStorage.setItem(key,r.d); console.info('[Bulut] buluttaki kayıt daha yeni, o yüklendi.'); }
     if(r&&r.model&&window.__heroModels){ const h=window.__heroModels; if(((+r.t||0)>=lt||!h.of(cid))&&h.list.some(x=>x[0]===r.model&&!x[2])) h.set(cid,r.model); }   // model: bulut yeniyse ya da bu cihazda kayıtlı model yoksa
     CLOUD.ok=true; return true; }
   catch(e){ CLOUD.ok=false; CLOUD.err=e&&(e.code||e.message)||'?'; console.warn('[Bulut] kayıt okunamadı (telefondaki kayıt kullanılıyor):',CLOUD.err); return false; } };
-function cloudPush(force){ if(!CLOUD.uid||!CLOUD.A||CLOUD.busy) return; if(!force&&(!CLOUD.dirty||performance.now()-CLOUD.last<40000)) return;
+function cloudPush(force){ if(ONLINE){ netSave(force); return; } if(!CLOUD.uid||!CLOUD.A||CLOUD.busy) return; if(!force&&(!CLOUD.dirty||performance.now()-CLOUD.last<40000)) return;
   const d=safe(()=>localStorage.getItem(SAVEKEY)); if(!d) return; let t=Date.now(); try{ t=JSON.parse(d).t||t; }catch(e){}
   CLOUD.busy=true; CLOUD.dirty=false; CLOUD.last=performance.now();
   CLOUD.A.writeSave(CLOUD.uid,CLOUD.cid,{d,t,model:HERO_PICK}).then(()=>{ CLOUD.ok=true; CLOUD.lastOk=Date.now(); if(!CLOUD.told){ CLOUD.told=true; say('Kayıt hesabına (bulut) eşitlendi.','c-sys'); } })
@@ -3183,7 +3206,7 @@ function m2StatMigrate(){ if(S.m2st===1) return; const B=baseStat(), L=clamp(S.l
   S.hp=maxHP(); S.sp=maxSP(); if(L>1) later(2,()=>say(`Metin2 statü sistemine geçildi: ${S.pts} statü puanın iade edildi. Dağıtmak için Karakter penceresi (V).`,'c-xp')); saveGame(); }
 function loadGame(){ try{ initInv(); }catch(e){} const d=safe(()=>JSON.parse(localStorage.getItem(SAVEKEY)||'null')); LOC_LIVE=false; LASTSAFE=null; LOCSAVED=(d&&d.loc&&typeof d.loc==='object')?d.loc:null; if(d&&typeof d==='object'){ for(const k of Object.keys(d)) if(k!=='sk'&&k!=='skm'&&k!=='skg'&&k!=='skp'&&k in S && typeof d[k]===typeof S[k]) S[k]=d[k]; if(isWar()&&(d.skv|0)<2){ sanitizeSkills({},{}); S.skv=2; setTimeout(()=>say('Savaşçı becerileri yenilendi: harcadığın beceri puanları iade edildi, yeniden dağıtabilirsin.','c-xp'),4000); } else sanitizeSkills(d.sk,d); S.skv=2; initInv(); for(const k in BASESTAT) S[k]=Math.max(BASESTAT[k],Math.min(STATCAP,Math.floor(S[k])||BASESTAT[k])); S.pts=Math.max(0,Math.floor(S.pts)||0); if(d.qd===undefined) S.qd=qOf(); S.qd=Math.max(0,Math.min(3,S.qd|0)); S.rp=(typeof d.rp==='number'&&isFinite(d.rp)&&d.rk===rankSum(d.rp))?Math.max(RANK_MIN,Math.min(RANK_MAX,Math.round(d.rp))):0; S.guild=typeof d.guild==='string'?d.guild.slice(0,16):''; fixWeapon(); return true; } fixWeapon(); return false; }
 /* bir kerelik temizlik (rs1): deneme eşyaları dahil envanter ve kuşanılanlar silinir; yalnız başlangıç silahı kuşanılı kalır, +500.000.000 Yang. Depo, binek, evcil hayvan, seviye ve beceriler korunur. */
-function m2Reset1(){ if(S.rs1) return; S.rs1=1; if(Array.isArray(S.inv)) S.inv=S.inv.map(()=>null); S.eq={w1:{id:M2W_START[heroCls()]||'m2w10',n:1,u:0}}; S.yang=(S.yang||0)+500000000; S.weap=0; INVV++; saveGame();
+function m2Reset1(){ if(S.rs1) return; S.rs1=1; if(Array.isArray(S.inv)) S.inv=S.inv.map(()=>null); S.eq={w1:{id:M2W_START[heroCls()]||'m2w10',n:1,u:0}}; S.weap=0; INVV++; if(ONLINE){ saveGame(); return; } S.yang=(S.yang||0)+500000000; saveGame();
   setTimeout(()=>{ say('Envanter sıfırlandı: deneme eşyaları kaldırıldı, başlangıç silahın kuşanılı. Hediye: 500.000.000 Yang.','c-xp'); banner('+500.000.000 Yang'); },4000); }
 /* bir kerelik seviye sıfırlama (rs2): Sv. 1, deneyim 0; statü ve beceri puanları (doktrin dahil) sıfırlanır. Eşyalar, Yang, depo, binek ve evcil hayvan korunur. */
 function m2Reset2(){ if(S.rs2) return; S.rs2=1; if((S.lvl|0)<=1&&!S.exp){ saveGame(); return; }   // yeni karakter: sıfırlanacak bir şey yok
@@ -9308,7 +9331,7 @@ async function enterLoadHide(){ const el=$('enterLoad'); if(!el||el.style.displa
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const left=Math.max(0,600-(performance.now()-ENTL.t0)); if(left) await wait(left); el.classList.add('off'); await wait(350); el.style.display='none'; }
 function enterGame({uid,username,character}){ enterLoadShow(); try{ $("heroPick").remove(); }catch(e){}
   charPreview(false,true);
-  SAVEKEY='valkor.v1.'+uid+'.'+character.id; loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları try{ const gk='valkor.gift.kp1m.'+SAVEKEY; if(!localStorage.getItem(gk)){ localStorage.setItem(gk,'1'); S.kp=(S.kp|0)+1000000; saveGame(); setTimeout(()=>say('Hediye: 1.000.000 canavar puanı hesabına eklendi. Avcı\'dan kanat ve kostüm alabilirsin.','c-xp'),2500); } }catch(_){} try{ const gk='valkor.gift.sash20.'+SAVEKEY; if(character.name==='HHeroNN'&&!localStorage.getItem(gk)&&addItem('m2i85018',1)){ const it=S.inv.find(x=>x&&x.id==='m2i85018'&&!x.abs); if(it) it.abs=20; localStorage.setItem(gk,'1'); saveGame(); setTimeout(()=>say('Test: emiş oranı %20 olan Prens Kuşağı (Nadir) envanterine eklendi.','c-xp'),3000); } }catch(_){}   // kuşak parlaması (%19+) denemesi için tek seferlik
+  SAVEKEY='valkor.v1.'+uid+'.'+character.id; loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları if(!ONLINE) try{ const gk='valkor.gift.kp1m.'+SAVEKEY; if(!localStorage.getItem(gk)){ localStorage.setItem(gk,'1'); S.kp=(S.kp|0)+1000000; saveGame(); setTimeout(()=>say('Hediye: 1.000.000 canavar puanı hesabına eklendi. Avcı\'dan kanat ve kostüm alabilirsin.','c-xp'),2500); } }catch(_){} if(!ONLINE) try{ const gk='valkor.gift.sash20.'+SAVEKEY; if(character.name==='HHeroNN'&&!localStorage.getItem(gk)&&addItem('m2i85018',1)){ const it=S.inv.find(x=>x&&x.id==='m2i85018'&&!x.abs); if(it) it.abs=20; localStorage.setItem(gk,'1'); saveGame(); setTimeout(()=>say('Test: emiş oranı %20 olan Prens Kuşağı (Nadir) envanterine eklendi.','c-xp'),3000); } }catch(_){}   // kuşak parlaması (%19+) denemesi için tek seferlik
   CLOUD.uid=uid; CLOUD.cid=character.id; cloudMod().then(()=>cloudPush(true)).catch(()=>{}); S.name=character.name; S.king=character.king|0; S.acct=username; m2StatMigrate(); if(hasBr()) m2SkMigrate(); m2fxLoad('com'); { const cp={sav:'war',kad:'war',nin:'nin',nink:'nin',sura:'sura',surak:'sura',sam:'sam',samk:'sam'}[HERO_PICK]; if(cp) m2fxLoad(cp); }   // Metin2 efekt paketleri önceden
   initAudio(); S.hp=Math.max(S.hp,maxHP()); S.hp=maxHP(); S.sp=maxSP(); P.pos.set(0,0,7); P.yaw=Math.PI;
   const startLoc=pickStartLoc();

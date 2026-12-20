@@ -159,7 +159,9 @@ export async function mountAuth({ root, onEnter, preview = () => {}, info = () =
   }
   let entering = false;
   async function enter(c) { if (entering) return; entering = true;
-    try { if (window.__cloudPre) { S$('c_msg').textContent = 'Kayıt buluttan alınıyor…'; await window.__cloudPre(state.user.uid, c.id); } } catch (e) {} finally { entering = false; }   // buluttaki kayıt daha yeniyse önce o yazılır (model dahil)
+    try { if (window.__cloudPre) { S$('c_msg').textContent = 'Kayıt alınıyor…'; await window.__cloudPre(state.user.uid, c.id); } }
+    catch (e) { if (e && e.block) { S$('c_msg').textContent = e.message; entering = false; return; } }   // çevrimiçi: sunucuya ulaşılamazsa / reddederse oyuna girilmez
+    finally { entering = false; }   // buluttaki kayıt daha yeniyse önce o yazılır (model dahil)
     const h = HM(), m = h && h.of(c.id); if (m && m !== h.cur()) { h.apply(m); h.flag('autoch', c.id); location.reload(); return; }   // karakterin modeli farklı: modeli yükleyip otomatik gir
     root.classList.add('gone'); onEnter({ uid: state.user.uid, username: state.name, character: c }); }
 
