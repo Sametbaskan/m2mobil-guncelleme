@@ -204,3 +204,4 @@
 #auth.vlogin .acard:not(.v-login) .alinks{margin-top:calc(var(--lp)*6)!important}
 #auth.vlogin:not(.vin) .afoot{display:none!important}
 #auth.vin:not(.sel) .asaved{top:auto;bottom:max(26px,8vh);transform:none}
+#auth .abanner:has(.aload) .rgbd{visibility:hidden}   /* "Bağlanılıyor…" sırasında boş giriş paneli görünmesin */
