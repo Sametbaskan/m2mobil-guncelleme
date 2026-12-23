@@ -503,7 +503,7 @@ img[data-ui=close],img[data-ui=plus],.mmring{image-rendering:pixelated}
 #vshop .t i:active,#upgw .t i:active,#depoW .t i:active{background-image:url(m2/ui/close3.webp)}
 #shop.win #shopMain h2{font:700 13px var(--body)!important;color:#f2dfb0!important;margin:10px 0 4px!important;height:auto!important;background:none!important;border:0!important;justify-content:flex-start!important;padding:0!important}
 /* düğmeler: Metin2 large/xlarge button (normal / üstünde / basılı) */
-.btn,#shop .btn,#vshop .bt span,#upgw .bt span,#dpBody .btn2,#vtip .ok,#vtip .q span,.m2tabs button,.m2btns button,.ipgs button,.m3tabs button,.m4up,.m4rs,.m4tab,#auth .cbtn{
+.btn,#shop .btn,#vshop .bt span,#upgw .bt span,#vtip .ok,#vtip .q span,.m2tabs button,.m2btns button,.ipgs button,.m3tabs button,.m4up,.m4rs,.m4tab,#auth .cbtn{
   border:0!important;border-radius:0!important;border-image:url(m2/ui/btn1.webp) 0 14 fill/0 9px stretch!important;background:none!important;box-shadow:none!important;color:#f4efe2!important;text-shadow:0 1px 1px #000;font-family:var(--body)!important}
 .btn:hover,#vshop .bt span:hover,#upgw .bt span:hover,.m2btns button:hover,.m4up:hover,#auth .cbtn:hover:not(:disabled){border-image-source:url(m2/ui/btn2.webp)!important;filter:none!important}
 .btn:active,#vshop .bt span:active,#upgw .bt span:active,.m2btns button:active,.m4up:active,.m4rs:active,#auth .cbtn:active:not(:disabled){border-image-source:url(m2/ui/btn3.webp)!important;filter:none!important}
@@ -1206,6 +1206,97 @@ body.qsedit #slots .slot{outline-offset:0}
 #sbw .sbpk button{width:34px;height:34px;border:1px solid #4a3d2e;background:radial-gradient(#2c2219,#140f0b)}
 #sbw .sbpk img{max-width:32px;max-height:32px}
 #sbw .sbpk p{margin:4px}
+/* orijinal Metin2 envanteri (sağda) */
+:root{--iu:.7}
+#mw.m5{position:fixed!important;left:auto!important;right:max(2px,env(safe-area-inset-right))!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:calc(var(--iu)*176px)!important;height:calc(var(--iu)*565px)!important;border:0!important;border-image:none!important;background:url(m2/inv/window.webp) 0 0/100% 100%!important;box-shadow:0 6px 18px rgba(0,0,0,.6)!important}
+#mw.m5 #pg-inv{display:block;margin:0;position:absolute;inset:0;overflow:visible}
+.m5tt{position:absolute;left:calc(var(--iu)*45px);top:calc(var(--iu)*10px);width:calc(var(--iu)*80px);text-align:center;font:700 calc(var(--iu)*13px)/calc(var(--iu)*18px) Tahoma,var(--body);color:#ffe3ad;text-shadow:0 1px 2px #000;pointer-events:none}
+.m5x{position:absolute;left:calc(var(--iu)*143px);top:calc(var(--iu)*6px);width:calc(var(--iu)*28px);height:calc(var(--iu)*26px);padding:0;border:0;background:none;cursor:pointer}
+.m5eq .m5s,.m5cw .m5s{position:absolute;width:calc(var(--iu)*32px);height:calc(var(--iu)*32px);display:grid;place-items:center;background:none!important;cursor:pointer;pointer-events:auto}
+.m5eq .m5s.tall,.m5cw .m5s.tall{height:calc(var(--iu)*64px)}.m5eq .m5s.tall3,.m5cw .m5s.tall3{height:calc(var(--iu)*96px)}
+.m5eq .m5s img,.m5cw .m5s img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px #000)}
+.m5eq .m5s small,.m5cw .m5s small{display:none}
+.m5eq .m5s .n,.m5cw .m5s .n{position:absolute;right:2%;bottom:1%;font:700 calc(var(--iu)*10px) var(--body);color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
+.m5b{position:absolute;width:calc(var(--iu)*32px);height:calc(var(--iu)*32px);padding:0;border:0;cursor:pointer;background:center/100% 100% no-repeat}
+.m5b.cos{background-image:url(m2/inv/cos1.webp)}.m5b.cos.on{background-image:url(m2/inv/cos2.webp)}.m5b.mall{background-image:url(m2/inv/mall1.webp)}#dsBtn{display:none!important}.m5b.mall:active{background-image:url(m2/inv/mall2.webp)}
+.m5b.dss{width:calc(var(--iu)*38px);height:calc(var(--iu)*34px);background-image:url(m2/inv/dss1.webp)}.m5b.dss:active{background-image:url(m2/inv/dss2.webp)}
+.m5tab{position:absolute;width:calc(var(--iu)*39px);height:calc(var(--iu)*19px);padding:0;border:0;cursor:pointer;background:url(m2/inv/tabl1.webp) 0 0/100% 100%;font:700 calc(var(--iu)*11px)/calc(var(--iu)*19px) Tahoma,var(--body);color:#d9cbb0;text-shadow:0 1px 1px #000;text-align:center}
+.m5tab.on{background-image:url(m2/inv/tabl3.webp);color:#fff}
+#mw.m5 .m2grid{position:absolute;left:calc(var(--iu)*8px);top:calc(var(--iu)*246px);margin:0;width:calc(var(--iu)*160px);height:calc(var(--iu)*288px);display:grid;grid-template-columns:repeat(5,calc(var(--iu)*32px));grid-template-rows:repeat(9,calc(var(--iu)*32px));gap:0;background:none}
+#mw.m5 .m2c .n{font-size:calc(var(--iu)*10px)}
+#mw.m5 .m2c.aon{box-shadow:inset 0 0 0 1px #ffd27a,inset 0 0 8px rgba(255,190,90,.6)}
+.m5yang{position:absolute;left:calc(var(--iu)*31px);top:calc(var(--iu)*537px);width:calc(var(--iu)*127px);height:calc(var(--iu)*18px);text-align:right;font:700 calc(var(--iu)*11.5px)/calc(var(--iu)*18px) Tahoma,var(--body);color:#fff;pointer-events:none}
+#mw.m5 .beltp{right:calc(100% + 2px);top:calc(var(--iu)*40px)}#mw.m5 .beltx{right:calc(100% + 2px)}
+.m5cw{position:absolute;right:calc(100% + 4px);top:0;width:calc(var(--iu)*140px);height:calc(var(--iu)*214px);background:url(m2/inv/costume.webp) 0 0/100% 100%;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.m5ct{position:absolute;left:calc(var(--iu)*6px);top:calc(var(--iu)*9px);width:calc(var(--iu)*112px);text-align:center;font:700 calc(var(--iu)*13px)/calc(var(--iu)*18px) Tahoma,var(--body);color:#ffe3ad;text-shadow:0 1px 2px #000;pointer-events:none}
+.m5cx{position:absolute;right:calc(var(--iu)*2px);top:calc(var(--iu)*4px);width:calc(var(--iu)*28px);height:calc(var(--iu)*26px);padding:0;border:0;background:none;cursor:pointer}
+/* güçlendirici simge sırası */
+#buffs{position:absolute!important;left:var(--sl,8px);top:calc(env(safe-area-inset-top,0px) + 64px);display:flex;flex-wrap:wrap;align-items:center;gap:2px!important;max-width:min(230px,36vw)!important;margin:0!important;z-index:6;pointer-events:none}
+#buffs .bfic,#buffs .bftg{pointer-events:auto;padding:0;border:0;cursor:pointer;flex:none}
+#buffs .bfic{width:24px;height:24px;background:#000}#buffs .bfic img{display:block;width:24px;height:24px}
+#buffs .bftg{width:12px;height:26px;background:url(m2/ui/belt/btn_minimize_normal.webp) 0 0/100% 100%}
+#buffs .bftg.off{background-image:url(m2/ui/belt/btn_expand_normal.webp)}
+/* orijinal Metin2 depo */
+#safew{position:fixed;z-index:33;--du:var(--iu);color:#fff;background:0 0/100% 100% no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.6);font:calc(var(--du)*12px)/calc(var(--du)*18px) Tahoma,var(--body)}
+#safew.box{width:calc(var(--du)*176px);height:calc(var(--du)*418px);right:calc(max(2px,env(safe-area-inset-right)) + var(--iu)*176px + 4px);top:50%;transform:translateY(-50%);background-image:url(m2/inv/safebox.webp)}
+#safew.pw,#safew.chg{--du:1;left:50%;top:45%;transform:translate(-50%,-50%);width:250px;height:150px;background-image:url(m2/inv/pwd.webp)}
+#safew.chg{width:220px;height:137px;background-image:url(m2/inv/chgpw.webp)}
+#safew>*{position:absolute;margin:0;box-sizing:border-box}
+#safew .dpt{width:100%;text-align:center;text-shadow:1px 1px 0 #000;white-space:nowrap;pointer-events:none;color:#e6d9c0}
+#safew .dpt.l{width:auto;text-align:left}
+#safew .dpt.ttl{left:0!important;width:calc(100% - var(--du)*10px);color:#ffe3ad;font-weight:700}
+#safew .dpin{width:calc(var(--du)*61px);height:calc(var(--du)*26px);padding:0 3px;border:0;background:none;color:#fff;font:inherit;outline:none}
+#safew button{padding:0;border:0;cursor:pointer;color:#e6d9c0;font:inherit;text-align:center;text-shadow:1px 1px 0 #000;background:center/100% 100% no-repeat}
+#safew .mbtn{width:calc(var(--du)*61px);height:calc(var(--du)*21px);background-image:url(m2/inv/mbtn1.webp)}#safew .mbtn:active{background-image:url(m2/inv/mbtn3.webp)}
+#safew .lbtn{width:calc(var(--du)*88px);height:calc(var(--du)*21px);background-image:url(m2/inv/lbtn1.webp)}#safew .lbtn:active{background-image:url(m2/inv/lbtn3.webp)}
+#safew .dpx{width:calc(var(--du)*26px);height:calc(var(--du)*24px)}
+#safew .tabm{width:calc(var(--du)*52px);height:calc(var(--du)*19px);text-align:center;line-height:calc(var(--du)*19px);background:url(m2/inv/tabm3.webp) 0 0/100% 100%}
+#safew .c{width:calc(var(--du)*32px);height:calc(var(--du)*32px);display:grid;place-items:center;cursor:pointer}
+#safew .c img{max-width:100%;max-height:100%;pointer-events:none}
+#safew .c b,#safew .c i{position:absolute;right:1px;bottom:0;font:700 calc(var(--du)*10px) var(--body);font-style:normal;text-shadow:0 1px 2px #000;line-height:1.1}
+#safew .c i{left:1px;right:auto;top:0;bottom:auto;color:#ffe3ad}
+#safew.hidden{display:none}
+/* ---- orijinal Metin2 pencere parçaları (m2/inv/: board, titlebar, düğmeler, thinboard) ---- */
+#dsw .dsgb{color:#e6d9c0;font:700 9px/18px Tahoma,sans-serif;text-align:center;text-shadow:1px 1px 0 #000}
+#dsw .dsbt{color:#e6d9c0;text-shadow:1px 1px 0 #000}#dsw .dsbt.on{color:#ffe3ad}
+#dsw .dsttl{color:#ffe3ad}#dsw .dsgn{color:#e6d9c0}#dsw .dsfee{color:#e6d9c0}
+#dsw .dsx{background:none;right:6px;top:8px;width:22px;height:21px}
+#dsw .dstip{background:rgba(0,0,0,.92);border:1px solid #6e5a42;color:#fff}
+#sashw{border:0!important;border-image:none!important;background:none!important;box-shadow:0 6px 18px rgba(0,0,0,.6)!important;padding:0!important}
+#sashw .swz{height:292px;color:#e6d9c0;background:0 0/215px 292px no-repeat}#sashw .swz.cmb{background-image:url(m2/inv/sash_combine.webp)}#sashw .swz.abs{background-image:url(m2/inv/sash_absorb.webp)}
+#sashw .swt{top:10px;color:#ffe3ad;font-weight:700}
+#sashw .swx{right:8px;top:8px;width:21px;height:21px;background:none}
+#sashw .swtab{left:53px;top:34px;gap:5px}#sashw .swtab button{width:52px;height:19px;padding:0;border:0;color:#d9cbb0;background:url(m2/inv/tabm1.webp) 0 0/100% 100%}#sashw .swtab button.on{color:#fff;background-image:url(m2/inv/tabm3.webp)}
+#sashw .swb{border:0;border-image:none;background:url(m2/inv/mbtn1.webp) 0 0/100% 100%;color:#e6d9c0}#sashw .swb:active{background-image:url(m2/inv/mbtn3.webp)}
+#sashw .swpk{background:none;border:6px solid transparent;border-image:url(m2/inv/thin9.webp) 16 fill/16px/0 round}#sashw .swpk button{border:0;background:url(m2/inv/safebox.webp) -8px -35px/176px 418px}
+#upgw{border:10px solid transparent!important;border-image:url(m2/inv/board9.webp) 32 fill/32px/0 round!important;box-shadow:none!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));color:#e6d9c0!important;font:12px/16px Tahoma,var(--body)!important;text-shadow:1px 1px 0 #000}
+#upgw.m2u{width:264px!important}
+#upgw .t{height:32px!important;margin:-3px -3px 0!important;padding:0 26px!important;border:0 solid transparent!important;border-width:0 32px!important;border-image:url(m2/inv/tbar.webp) 0 32 fill/0 32px stretch!important;background:none!important;display:block!important;text-align:center!important;line-height:23px!important;color:#ffe3ad!important;font:700 12px/23px Tahoma,var(--body)!important}
+#upgw .t{padding:0!important}#upgw .t::after{display:none!important}
+#upgw .t i{position:absolute!important;right:-28px!important;top:0!important;width:24px!important;height:23px!important;background:none!important;color:transparent!important;border:0!important}
+#upgw #upBody{max-height:calc(100vh - 92px);overflow-y:auto;padding:0 4px;text-align:center}
+#upgw .bt{display:flex;justify-content:center;gap:9px;padding:5px 0 0;margin:0}
+#upgw .bt span{width:61px;height:21px;line-height:21px;padding:0!important;margin:0!important;flex:none!important;border:0!important;border-image:none!important;background:url(m2/inv/mbtn1.webp) 0 0/100% 100%!important;color:#e6d9c0!important;font:12px/21px Tahoma,var(--body)!important;text-align:center;box-shadow:none!important}
+#upgw .bt span:active{background-image:url(m2/inv/mbtn3.webp)!important}#upgw .bt span.off{opacity:.45}
+#upgw .rfTop{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+#upgw .rfIc{position:relative;flex:none;width:32px}#upgw .rfIc i{display:block;width:32px;height:32px;background:url(m2/inv/safebox.webp) -8px -35px/176px 418px}#upgw .rfIc img{position:absolute;inset:0;margin:auto;max-width:32px;max-height:100%}
+#upgw .rfTip{flex:1;min-width:0;display:flex;flex-direction:column;padding:2px 6px;background:rgba(0,0,0,.6);text-align:center;font-size:11px;line-height:14px}#upgw .rfTip b{color:#ffe3ad}#upgw .rfTip em{font-style:normal;color:#9dff9a}
+#upgw .rfM{display:flex;align-items:center;gap:3px;margin:2px 0}#upgw .rfS{flex:none;width:32px;height:32px;display:grid;place-items:center;background:url(m2/inv/safebox.webp) -8px -35px/176px 418px}#upgw .rfS img{max-width:32px;max-height:32px}
+#upgw .rfN{flex:1;min-width:0;text-align:left;padding:1px 6px;border:4px solid transparent;border-image:url(m2/inv/thin9.webp) 16 fill/8px/0 round;font-size:11px;line-height:13px}
+#upgw .good{color:#9dff9a}#upgw .bad{color:#ff7a66}#upgw .gold{color:#ffd76a}#upgw .sm{font-size:11px}
+#mkw{width:min(720px,92vw)!important;height:min(360px,94vh)!important;border:10px solid transparent!important;border-image:url(m2/inv/board9.webp) 32 fill/32px/0 round!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#mkw .mkt{background:none;border-bottom:1px solid #000;padding:2px 2px 6px;gap:6px}#mkw .mkbal{min-width:84px}#mkw .mkbal img{width:28px;height:28px}
+#mkw .mknav{gap:3px}
+#mkw .mknav button,#mkw .mkside button,#mkw .mkc .by,#mkw .mkdeal .bt button,#mkw .mknew button.tr,#mkw .mknew button.by2,#mktry button{border:0!important;border-radius:0!important;box-shadow:none!important;background:url(m2/inv/lbtn1.webp) 0 0/100% 100%!important;color:#e6d9c0!important;text-shadow:1px 1px 0 #000}
+#mkw .mknav button{height:24px;padding:0 9px;font-size:11px}#mkw .mknav button svg{width:13px;height:13px;fill:#e6d9c0}
+#mkw .mknav button.on,#mkw .mknav button.g,#mkw .mkside button.on,#mkw .mknav button:active,#mkw .mkc .by:active,#mkw .mkdeal .bt button:active{background-image:url(m2/inv/lbtn3.webp)!important;color:#ffe3ad!important}
+#mkw .mkc .by.off{opacity:.5}
+#mkw .mkside{width:122px;background:none;border-right:1px solid #000;padding:6px 6px 6px 0;gap:4px}#mkw .mkside button{justify-content:center;height:22px;flex:none}
+#mkw .mkdeal,#mkw .mknew .nc,#mkw .mkc,#mkw .mkn{border:6px solid transparent!important;border-image:url(m2/inv/thin9.webp) 16 fill/16px/0 round!important;background:none;box-shadow:none}
+#mkw .mkc.prem{box-shadow:inset 0 0 12px rgba(140,20,28,.5)}
+#mkw #mkQ{width:96px;height:22px;background:#000;border:1px solid;border-color:#3a3226 #8a7a62 #8a7a62 #3a3226}
+#mkw .mkx{width:21px;height:21px;border:0;border-radius:0;font-size:0;background:url(m2/inv/close1.webp) 0 0/100% 100%}#mkw .mkx:active{background-image:url(m2/inv/close3.webp)}
+#mkw .mkh{color:#ffe3ad!important}
 </style>
 
 <canvas id="view" tabindex="0"></canvas>
@@ -1223,7 +1314,7 @@ body.qsedit #slots .slot{outline-offset:0}
       <div class="plb xp"><i id="plXp"></i><span id="plXpT"></span></div>
     </div>
     <div id="fpsInfo" style="font:600 9px var(--body);color:#9fb;opacity:.7"></div>
-    <div id="buffs"></div><div id="stfx"></div>
+    <div id="stfx"></div>
   </div>
 
   <div id="tgt" class="panel hidden"><div class="nm" id="tgtName"></div><div class="bar hpbar"><i id="tgtHp"></i><b id="tgtHpT"></b></div></div>
@@ -1353,7 +1444,7 @@ body.qsedit #slots .slot{outline-offset:0}
 
 <div id="vshop" class="hidden"><div class="t"><span id="vsTitle"></span><i id="vsX">✕</i></div><div id="vsWrap"><div id="vsGrid"></div></div><div class="y"><span id="vsCur">Yang</span><b id="vsYang"></b></div><div class="bt" id="vsBt"><span id="vsBuy" class="on">Satın Al</span><span id="vsUpg">Yükseltme</span><span id="vsStn">Taşlar</span><span id="vsJw">Cevher</span><span id="vsSell">Sat</span></div><div class="bt" id="vsMt" style="display:none"></div></div>
 <div id="vtip" class="hidden"></div>
-<div id="depoW" class="hidden"><div class="t">Depo<i id="dpX">✕</i></div><div id="dpBody"></div></div>
+<div id="safew" class="hidden"></div>
 <div id="upgw" class="hidden"><div class="t">Yükseltme<i id="upX">✕</i></div><div id="upBody"></div><div class="bt"><span id="upOk">Tamam</span><span id="upNo">İptal</span></div></div>
 <div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d3ad62" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 19h2"/></svg>Telefonu yatay çevir</div></div>
 <div id="loading" class="screen">
@@ -1370,7 +1461,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1797975856;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798012845;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -4542,6 +4633,18 @@ let CVT='eq';
 const EQ5={eq:[['w1','helmet','armor1','shield','boots','brace'],['ear','neck','belt','arrow','uq1','uq2']],cos:[['cbody','cwpn'],['wing','boost']]};
 const EQ5LB={w1:'Silah',helmet:'Kask',armor1:'Zırh',shield:'Kalkan',boots:'Ayakkabı',brace:'Bilezik',ear:'Küpe',neck:'Kolye',belt:'Kemer',arrow:'Ok',uq1:'Özel',uq2:'Özel',cbody:'Kostüm Zırhı',cwpn:'Kostüm Silahı',shw:'Silah Parlaması',sha:'Zırh Parlaması',wing:'Kanat',boost:'Güçlendirici'};
 const CLSN={war:'Savaşçı',nin:'Ninja',sura:'Sura',sam:'Şaman'};
+/* Metin2 tarzı küçük güçlendirici simgeleri (sol üst); ok düğmesiyle açılıp kapanır, dokununca adı ve kalan süresi yazar. Simgeler: istemcinin affect simgeleri (uiaffectshower.py), karşılığı yoksa eşyanın kendi simgesi */
+const AFF_IC={bs_atk:'att_bonus',bs_def:'def_bonus',bs_crit:'critical',39002:'exp_bonus',70005:'exp_bonus',70043:'item_bonus'};
+let BUFFOFF=false; try{ BUFFOFF=localStorage.getItem('m2.buffoff')==='1'; }catch(e){}
+let BUFFH='';
+function buffList(){ return Object.keys(S.uq||{}).filter(v=>uqOn(v)&&M2X[v]).map(v=>({k:'u'+v,ic:AFF_IC[v]?`m2/affect/${AFF_IC[v]}.webp`:`m2/icon/${v}.webp`,nm:M2X[v][0],t:S.uq[v]}))
+  .concat(Object.keys(S.bst||{}).filter(id=>S.bst[id]>Date.now()&&ITEMS[id]).map(id=>({k:'b'+id,ic:AFF_IC[id]?`m2/affect/${AFF_IC[id]}.webp`:ITEMS[id].icon,nm:ITEMS[id].name,t:S.bst[id]}))); }
+function buffIcons(txt){ const el=$('buffs'), L=buffList();
+  const h=(L.length?`<button class="bftg${BUFFOFF?' off':''}" data-bftg="1" aria-label="Güçlendirici simgelerini ${BUFFOFF?'göster':'gizle'}"></button>`:'')+(BUFFOFF?'':L.map(b=>`<button class="bfic" data-bf="${b.k}" aria-label="${b.nm}"><img src="${b.ic}" alt=""></button>`).join(''))+txt;
+  if(h!==BUFFH){ BUFFH=h; el.innerHTML=h; } }
+{ const el=document.createElement('div'); el.id='buffs'; document.getElementById('me').after(el);
+  el.addEventListener('click',e=>{ e.stopPropagation(); if(e.target.closest('[data-bftg]')){ BUFFOFF=!BUFFOFF; try{ localStorage.setItem('m2.buffoff',BUFFOFF?'1':'0'); }catch(_){} buffIcons(''); return; }
+    const b=e.target.closest('[data-bf]'); if(!b) return; const x=buffList().find(v=>v.k===b.dataset.bf); if(x) say(`${x.nm}: ${m2Wait(x.t-Date.now())} kaldı.`,'c-xp'); }); }
 function eq5Slot(id){ const it=S.eq[id], d=itemOf(it), off=id==='cwpn'&&d&&!cosLook();
   return `<div class="m5s${d?' has':''}${d&&d.leg?' leg':''}${off?' off':''}" data-eq="${id}" title="${d?d.name:EQ5LB[id]}">${d?`<img src="${d.icon||UIIMG[d.img]||''}" alt=""><span class="n">${d.badge?d.badge():d.gear&&it.u?'+'+it.u:''}</span>`:`<small>${EQ5LB[id]}</small>`}</div>`; }
 /* Reigns envanter penceresi: ekipman yuvaları equipment_bg.tga üzerindeki gerçek yuva yerlerinde (piksel ölçümü; uiscript inventorywindowex.py sırası),
@@ -4554,13 +4657,22 @@ rgFit(); addEventListener('resize',rgFit); addEventListener('orientationchange',
 function rgSlot([id,x,y,h]){ const pos=`left:calc(var(--ru)*${x}px);top:calc(var(--ru)*${y}px)`, cl=h===3?' tall3':h===2?' tall':'';
   if(id==='hair') return `<div class="m5s hair" style="${pos}" title="Saç kostümü (bu oyunda yok)"></div>`;
   return eq5Slot(id).replace('<div class="m5s',`<div style="${pos}" class="m5s${cl}`); }
+/* Orijinal Metin2 envanter penceresi (uiscript inventorywindow.py, 176×565; parçalar istemciden: m2/inv/) — ölçek --iu */
+const M5EQ={w1:[3,3,3],helmet:[39,2,1],armor1:[39,37,2],boots:[39,145,1],brace:[75,67,1],neck:[114,67,1],ear:[114,35,1],uq1:[2,145,1],uq2:[75,145,1],arrow:[114,2,1],shield:[75,35,1],belt:[39,106,1]};
+const m5Pos=(x,y)=>`left:calc(var(--iu)*${x}px);top:calc(var(--iu)*${y}px)`;
+function m5Fit(){ document.documentElement.style.setProperty('--iu',Math.max(.55,Math.min((innerHeight-4)/565,1)).toFixed(3)); }
+m5Fit(); addEventListener('resize',m5Fit); addEventListener('orientationchange',()=>setTimeout(m5Fit,300));
 function renderInv5(cells,pg){
-  return `<div class="rgT"><b>Envanter</b><i></i><button class="rgX" data-close="mw" aria-label="Kapat"></button></div>
-    <div class="rgIB"><div class="rgL"><div class="rgEQ">${RGEQ.map(rgSlot).join('')}<button class="rgQB cos${COSOPEN?' on':''}" data-cos="1" aria-label="Kostüm penceresi" title="Kostüm"></button><button class="rgQB mall" data-mall="1" aria-label="Nesne Market" title="Nesne Market"></button></div>
-      <div class="rgY"><img src="m2/ui/yang.webp" alt=""><span>Yang</span><b>${fmt(S.yang)}</b></div></div>
-      <div class="rgR"><div class="rgTabs">${['I','II','III','IV'].map((r,i)=>`<button data-ipg="${i}" class="${i===pg?'on':''}" style="left:calc(var(--ru)*${6+38*i}px)">${r}</button>`).join('')}</div>
-      <div class="m2grid">${cells}</div></div></div>
-    ${COSOPEN?`<div class="rgCW rgB"><div class="rgT"><b>Kostüm</b><i></i><button class="rgX" data-cos="0" aria-label="Kostüm penceresini kapat"></button></div><div class="rgCS">${RGCS.map(rgSlot).join('')}</div></div>`:beltPanel()}`; }
+  const eq=Object.entries(M5EQ).map(([id,[x,y,h]])=>eq5Slot(id).replace('<div class="m5s',`<div style="${m5Pos(13+x,36+y)}" class="m5s${h===3?' tall3':h===2?' tall':''}`)).join('');
+  return `<b class="m5tt">Envanter</b><button class="m5x" data-close="mw" aria-label="Kapat"></button>
+    <div class="m5eq">${eq}
+      <button class="m5b cos${COSOPEN?' on':''}" style="${m5Pos(88,38)}" data-cos="1" aria-label="Kostüm penceresi" title="Kostüm"></button>
+      <button class="m5b dss" style="${m5Pos(124,140)}" data-dss="1" aria-label="Simya" title="Simya"></button>
+      <button class="m5b mall" style="${m5Pos(128,181)}" data-depo="1" aria-label="Depo" title="Depo"></button></div>
+    ${['I','II','III','IV'].map((r,i)=>`<button class="m5tab${i===pg?' on':''}" data-ipg="${i}" style="${m5Pos(10+39*i,224)}">${r}</button>`).join('')}
+    <div class="m2grid">${cells}</div>
+    <div class="m5yang">${fmt(S.yang)}</div>
+    ${COSOPEN?`<div class="m5cw"><b class="m5ct">Kostüm</b><button class="m5cx" data-cos="0" aria-label="Kostüm penceresini kapat"></button>${Object.entries({cwpn:[17,17,3],sha:[65,13,1],cbody:[65,49,2],shw:[9,133,1],sash:[41,133,1],wing:[73,133,1]}).map(([id,[x,y,h]])=>eq5Slot(id).replace('<div class="m5s',`<div style="${m5Pos(13+x,38+y)}" class="m5s${h===3?' tall3':h===2?' tall':''}`)).join('')}</div>`:beltPanel()}`; }
 function beltPanel(){ if(!S.eq||!S.eq.belt) return '';   // Metin2 kemer envanteri: envanterin solunda açılır/kapanır panel
   if(!BELTOPEN) return `<button class="beltx" data-belt="1" aria-label="Kemer envanterini aç"></button>`;
   let c=''; for(let i=0;i<BELTN;i++){ const it=S.inv[BELT0+i], d=itemOf(it), op=beltOpen(i);
@@ -4642,7 +4754,7 @@ function cubeRender(){ const w=$('cubew'); if(!w) return; const L=CUBEUI.list||c
     h+=`<b class="crn" style="left:86px;top:${top+4}px">${cubeNm(rid,ru)}</b>`;
     R[1].forEach(([id,u,n],j)=>{ const x=86+j*40, hv=cubeGear(id)?CUBEG[ri].reduce((a,i)=>a+cubeHave(id,CUBEC[i][1][j][1]),0):cubeHave(id,u); h+=`<button class="cmat" style="${cubePx(x,top+20,34,44)}" data-cmi="${id}|${u}">${cubeIco(id,u,cubePx(1,0,32,44))}${cubeGear(id)&&CUBEG[ri].length>1?`<i class="cgc">+${Math.min(...CUBEG[ri].map(i=>CUBEC[i][1][j][1]))}…${Math.max(...CUBEG[ri].map(i=>CUBEC[i][1][j][1]))}</i>`:cubeGear(id)?`<i class="cgc">+${u}</i>`:''}</button><i class="cn ${hv>=n?'ok':'no'}" style="left:${x-4}px;top:${top+66}px;width:42px">${Math.min(hv,9999)}/${n}</i>`; });
     h+=`<i class="cpct${ok?' ok':''}" style="left:86px;top:${top+81}px">${cubePct(ri)} · ${fmt(R[3])} Yang</i>`; }
-  const n=L.length, th=Math.max(24,310*3/n), ty=38+(310-th)*(n>3?off/(n-3):0);
+  const n=L.length, th=Math.min(310,Math.max(24,310*3/n)), ty=38+(310-th)*(n>3?off/(n-3):0);
   h+=`<button class="csb" style="${cubePx(252,38,16,155)}" data-cscr="-1" aria-label="Yukarı"></button><button class="csb" style="${cubePx(252,193,16,155)}" data-cscr="1" aria-label="Aşağı"></button><i class="cth" style="${cubePx(257,ty,6,th)}"></i><i class="cpg">${off+1}-${Math.min(n,off+3)} / ${n}</i>`;
   const seen=new Set(), G=[]; for(const R of CUBEC) for(const [id,u] of R[1]){ const k=id+'|'+u; if(seen.has(k)) continue; seen.add(k); const c=cubeHave(id,u); if(c>0) G.push([id,u,c]); }
   G.slice(0,24).forEach(([id,u,c],i)=>{ const x=15+(i%8)*32, y=363+Math.floor(i/8)*32; h+=`<button class="cmat" style="${cubePx(x,y,32,32)}" data-cmi="${id}|${u}">${cubeIco(id,u,cubePx(0,0,32,32))}<i class="cgc">${cubeGear(id)?'+'+u:c}</i></button>`; });
@@ -4743,29 +4855,30 @@ function dsAp(k){ const D=dsDeck(), sig=JSON.stringify(D.map(x=>x&&[x.id,x.u|0])
   if(sig!==DSSIG){ DSSIG=sig; DSSUM={}; if(S.lvl>=DS_LV&&S.dsOn) for(const it of D){ const o=it&&dsOf(it.id); if(!o||!Array.isArray(it.dsa)) continue; for(const [kk,b] of it.dsa) DSSUM[kk]=(DSSUM[kk]||0)+dsVal(b,o.g,o.s,it.u); } }
   return DSSUM[k]||0; };
 function dsOpen(){ closeWins(); if(S.lvl<DS_LV){ say(`Simya ${DS_LV}. seviyede açılır. Ejderha Taşı Parçaları bu seviyeden sonra canavarlardan düşer.`,'c-bad'); return; } dsMigrate(); dsRender(); $('dsw').classList.remove('hidden'); dsFit(); };
-function dsFit(){ const w=$('dsw'); if(!w) return; const W=DSUI.rf?582:287, k=Math.min(1.6,(innerHeight-10)/525,(innerWidth-10)/W); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(W*k)+'px'; w.style.height=(525*k)+'px'; }
+const m2Iu=()=>+document.documentElement.style.getPropertyValue('--iu')||.7;
+function dsFit(){ const w=$('dsw'); if(!w) return; const W=DSUI.rf?582:287, k=Math.min(m2Iu()*1.05,(innerHeight-6)/525,(innerWidth-10)/W); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(W*k)+'px'; w.style.height=(525*k)+'px'; }
 addEventListener('resize',()=>{ const w=$('dsw'); if(w&&!w.classList.contains('hidden')) dsFit(); });
 const dsSlotImg=it=>it?`<img src="${ITEMS[it.id].icon}" alt="">`:'';
 const dsPx=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
 function dsRender(){ const w=$('dsw'); if(!w||S.lvl<DS_LV) return; const E=dsEqArr(), d=S.dsd?6:0, P=dsInvP(DS_T[DSUI.t][0],DSUI.g), rf=DSUI.rf;
-  let h=`<div class="dsb0" style="${dsPx(0,0,287,525)}"><img class="dsbg" src="m2/rg/ds/dragon_soul_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Simyası</b><button class="dsx" data-dsclose="1" aria-label="Kapat"></button>`;
+  let h=`<div class="dsb0" style="${dsPx(0,0,287,525)}"><img class="dsbg" src="m2/ds/dragon_soul_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Simyası</b><button class="dsx" data-dsclose="1" aria-label="Kapat"></button>`;
   DSEQ_XY.forEach(([x,y],i)=>{ h+=`<button class="dsq" style="${dsPx(x,y,32,32)}" data-dseq="${i}">${dsSlotImg(E[d+i])}</button>`; });
-  h+=`<button class="dsdk" style="${dsPx(21,230,32,32)};background-image:url(m2/rg/ds/deck1_${S.dsd?1:3}.webp)" data-dsdeck="0" aria-label="Deste 1"></button><button class="dsdk" style="${dsPx(234,230,32,32)};background-image:url(m2/rg/ds/deck2_${S.dsd?3:1}.webp)" data-dsdeck="1" aria-label="Deste 2"></button>`;
-  h+=`<img src="m2/rg/ds/tap0${DSUI.t+1}.webp" alt="" style="position:absolute;${dsPx(10,279,267,36)}">`; for(let i=0;i<6;i++) h+=`<button class="dsh" style="${dsPx(14+i*38,281,36,32)}" data-dstab="${i}" aria-label="${DS_T[i][2]}"></button>`;
-  for(let i=0;i<6;i++) h+=`<button class="dsgb" style="${dsPx(DSG_X[i],331,41,21)};background-image:url(m2/rg/ds/btn_soul_0${i+1}_${DSUI.g===i?3:1}.webp)" data-dsg="${i}"${i>4?' disabled':''} aria-label="${DS_G[i]||'Mitsel'}"></button>`;
+  h+=`<button class="dsdk" style="${dsPx(21,230,32,32)};background-image:url(m2/ds/deck1_${S.dsd?1:3}.webp)" data-dsdeck="0" aria-label="Deste 1"></button><button class="dsdk" style="${dsPx(234,230,32,32)};background-image:url(m2/ds/deck2_${S.dsd?3:1}.webp)" data-dsdeck="1" aria-label="Deste 2"></button>`;
+  h+=`<img src="m2/ds/tap0${DSUI.t+1}.webp" alt="" style="position:absolute;${dsPx(10,279,267,36)}">`; for(let i=0;i<6;i++) h+=`<button class="dsh" style="${dsPx(14+i*38,281,36,32)}" data-dstab="${i}" aria-label="${DS_T[i][2]}"></button>`;
+  for(let i=0;i<5;i++) h+=`<button class="dsgb" style="${dsPx(16+51*i,332,50,18)};background-image:url(m2/ds/s_button0${DSUI.g===i?3:1}.webp)" data-dsg="${i}">${DS_G[i]}</button>`;
   h+=`<b class="dsgn" style="${dsPx(15,314,256,16)}">${DS_G[DSUI.g]} Ejderha ${DS_T[DSUI.t][1]}</b>`;
   const used=new Set(rf?rf.mat.filter(Boolean).map(m=>m.k+'#'+m.i):[]), key=DS_T[DSUI.t][0]+':'+DSUI.g;
   for(let i=0;i<32;i++){ const it=P[i], x=15+(i%8)*32, y=355+Math.floor(i/8)*32; h+=`<button class="dsq${used.has(key+'#'+i)?' dsu':''}" style="${dsPx(x,y,32,32)}" data-dsi="${i}">${dsSlotImg(it)}${it&&(it.u|0)?`<i>+${it.u|0}</i>`:''}</button>`; }
-  h+=`<button class="dsbt" style="${dsPx(14,492,61,21)};background-image:url(m2/rg/ds/m_button01.webp)" data-dsrfo="1">Arıtma</button><button class="dsbt" style="${dsPx(79,492,61,21)};background-image:url(m2/rg/ds/m_button01.webp)" data-dstr="1">Takas</button>`;
-  h+=`<button class="dsbt${S.dsOn?' on':''}" style="${dsPx(216,492,61,21)};background-image:url(m2/rg/ds/m_button0${S.dsOn?3:1}.webp)" data-dsact="1">${S.dsOn?'Kapat':'Etkinleştir'}</button></div>`;
+  h+=`<button class="dsbt" style="${dsPx(14,492,61,21)};background-image:url(m2/ds/m_button01.webp)" data-dsrfo="1">Arıtma</button><button class="dsbt" style="${dsPx(79,492,61,21)};background-image:url(m2/ds/m_button01.webp)" data-dstr="1">Takas</button>`;
+  h+=`<button class="dsbt${S.dsOn?' on':''}" style="${dsPx(216,492,61,21)};background-image:url(m2/ds/m_button0${S.dsOn?3:1}.webp)" data-dsact="1">${S.dsOn?'Kapat':'Etkinleştir'}</button></div>`;
   if(rf) h+=dsRefHTML();
   h+=DSUI.tip||''; w.innerHTML='<div class="dsz">'+h+'</div>'; };
-function dsRefHTML(){ const rf=DSUI.rf, R=dsRefCalc(); let h=`<div class="dsb1" style="${dsPx(295,0,287,232)}"><img class="dsbg" src="m2/rg/ds/dragon_soul_refine_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Arıtma</b><button class="dsx" data-dsrfc="1" aria-label="Kapat"></button>`;
+function dsRefHTML(){ const rf=DSUI.rf, R=dsRefCalc(); let h=`<div class="dsb1" style="${dsPx(295,0,287,232)}"><img class="dsbg" src="m2/ds/dragon_soul_refine_bg.webp" alt=""><b class="dsttl">Ejderha Taşı Arıtma</b><button class="dsx" data-dsrfc="1" aria-label="Kapat"></button>`;
   for(let i=0;i<15;i++){ const m=rf.mat[i], it=m&&dsInvP(...m.k.split(':').map(Number))[m.i], x=15+(i%5)*32, y=40+Math.floor(i/5)*32; h+=`<button class="dsq" style="${dsPx(x,y,32,32)}" data-dsm="${i}">${dsSlotImg(it)}${it&&(it.u|0)?`<i>+${it.u|0}</i>`:''}</button>`; }
   if(rf.mode==='u'){ const b=DS_RSTR[rf.bean||0][0]; h+=`<button class="dsq dsbean" style="${dsPx(47,40,32,32)}" data-dsbean="1"><img src="${ITEMS[b].icon}" alt=""><i>${itemCount(b)}</i></button>`; }
   for(let i=0;i<6;i++){ const x=207+(i%2)*32, y=40+Math.floor(i/2)*32; h+=`<span class="dsq" style="${dsPx(x,y,32,32)}">${i===0&&rf.res?dsSlotImg(rf.res)+((rf.res.u|0)?`<i>+${rf.res.u|0}</i>`:''):''}</span>`; }
-  [['g','Derece'],['s','Kademe'],['u','Güç']].forEach(([m,n],i)=>{ h+=`<button class="dsbt${rf.mode===m?' on':''}" style="${dsPx([35,117,197][i],148,78,21)};background-image:url(m2/rg/ds/button_0${rf.mode===m?3:1}.webp)" data-dsrm="${m}">${n}</button>`; });
-  h+=`<span class="dsfee" style="${dsPx(40,176,232,16)}">${R.txt}</span><button class="dsbt" style="${dsPx(188,200,88,21)};background-image:url(m2/rg/ds/l_button0${R.ok?1:3}.webp)" data-dsrun="1">Arıt</button></div>`; return h; }
+  [['g','Derece'],['s','Kademe'],['u','Güç']].forEach(([m,n],i)=>{ h+=`<button class="dsbt${rf.mode===m?' on':''}" style="${dsPx([35,117,197][i],148,78,21)};background-image:url(m2/ds/button_0${rf.mode===m?3:1}.webp)" data-dsrm="${m}">${n}</button>`; });
+  h+=`<span class="dsfee" style="${dsPx(40,176,232,16)}">${R.txt}</span><button class="dsbt" style="${dsPx(188,200,88,21)};background-image:url(m2/ds/l_button0${R.ok?1:3}.webp)" data-dsrun="1">Arıt</button></div>`; return h; }
 function dsRefCalc(){ const rf=DSUI.rf, its=rf.mat.filter(Boolean).map(m=>({m,it:dsInvP(...m.k.split(':').map(Number))[m.i]})).filter(x=>x.it), n=its.length;
   if(!n) return {ok:false,txt:{g:'Aynı tür ve derecedeki taşları yerleştir',s:'Aynı tür, derece ve kademedeki taşları yerleştir',u:'Gücünü artıracağın taşı yerleştir'}[rf.mode]};
   const o=dsOf(its[0].it.id);
@@ -4814,7 +4927,7 @@ function dsRefRun(){ const rf=DSUI.rf, R=dsRefCalc(); if(!R.ok){ say(R.txt,'c-ba
 /* ===== Nesne Market (Metin2 item shop): Ejderha Parası (S.ep) ile =====
    EP yükleme (gerçek para) için ödeme sistemi henüz yok: paketler gösterilir, satın alma kapalı. */
 const MALL=[
-  ['y','Yükseltme',[['m2i25041',50],['m2i71084',15],['m2i71085',30],['m2i70024',60]]],
+  ['y','Yükseltme',[['m2i25041',50]]],
   ['g','Güçlendirme',[['bs_hp',20],['bs_atk',20],['bs_int',20],['bs_def',20],['bs_crit',30],['bs_pen',30],['m2i27102',10],['m2i27105',10]]],
   ['d','Yardımcı',[['m2i70005',25],['m2i70043',25],['m2i70012',20],['m2i70048',20],['m2i70038',10],['m2i70014',30],['m2i70037',40],['m2i70058',100],['bossring',150],['m2i72726',40],['m2i72730',40]]],
   ['e','EP Yükle',null]];
@@ -4966,7 +5079,8 @@ function wkMobPage(v){ const W=wkBuild(), d=M2MOB[v], L=W.mob[v]||[], rk=(mobP('
   let h=`<div class="wkhd">${wkMobIco(v)}<div><b>${d.n}</b><small>${['Seviye '+d.lv,wkMobKind(v)||WK_RK[Math.min(3,rk)]].join(' · ')}</small><small>${wkMaps(v).join(', ')||'Haritada doğmaz (çağrılır)'}</small></div></div><p class="wknote">Şanslar: oyuncu ile canavar aynı seviyedeyken, düşme oranı x${DROP_RATE}.</p>`;
   const ex=[]; if(d.b||rk>=4){ ex.push(wkRow(wkIco('m2i70250'),ITEMS.m2i70250?ITEMS.m2i70250.name:'Ot Sandığı','','Kesin','i:m2i70250')); }
   if(d.st||d.b||rk>=4) ex.push(wkRow(wkIco('m2bk'+Object.keys(M2SKD)[0]),'Beceri kitabı (rastgele)','',d.st?'%35':'Kesin',''));
-  if(d.b||rk>=4) ex.push(wkRow(wkIco('m2i70024'),ITEMS.m2i70024.name,'','%10','i:m2i70024'));
+  if(d.b||rk>=4) ex.push(wkRow(wkIco('m2i70024'),ITEMS.m2i70024.name,'Demircide de üretilir','%30','i:m2i70024'));
+  if(d.st||d.b||rk>=4) for(const [id,n,,a,b] of EFP){ const r=d.st?a:b; ex.push(wkRow(wkIco(id),`${n} ×${r[0]}–${r[1]}`,'Demircide üretim','Kesin','i:'+id)); }
   if(d.st||d.b||rk>=4) for(const v of ['71001','71094']) ex.push(wkRow(wkIco('m2i'+v),ITEMS['m2i'+v].name,'',d.st?'%15':'%40','i:m2i'+v));
   if(d.st&&rtMetin(d.lv)&&ITEMS.m2rt) ex.push(wkRow(wkIco('m2rt'),ITEMS.m2rt.name,'','%10','i:m2rt'));
   if(d.st){ const sl=stnDropLv(d.lv), sid='m2i'+(28030+sl*100); if(ITEMS[sid]) ex.push(wkRow(wkIco(sid),`Silah/zırh taşı +${sl} (14 türden biri)`,'','%30','i:'+sid)); }
@@ -5530,9 +5644,10 @@ function killMob(m){ try{ dsKillDrop(m); }catch(e){} mobLoopStop(m); if(m.smkI) 
   if(M2PURE){ kr.drops=kr.drops.filter(d=>d.kind==='yang'||(d.kind==='it'&&d.amount.id==='kw_tuy')); for(const x of m2Drops(m)) if(!M2CHEST[x.id.slice(3)]) kr.drops.push({kind:'it',amount:x}); }
   { const bc=M2BOSSCHEST[m.type.startsWith('m2_')?m.type.slice(3):'']; if(bc) kr.drops.push({kind:'it',amount:{id:'m2i'+bc,u:0,n:1}}); }   // patron sandığı: %100
   { const pb=pcDrop(m); if(pb) kr.drops.push({kind:'it',amount:{id:pb,u:0,n:1}}); }   // Plechito kostüm sandığı (rütbeli, oyuncunun sınıfı)
-  if(!isStoneM(m)&&(m.T.boss||(mobP(m.type,m.lvl)||{}).rk>=4)){ kr.drops.push({kind:'it',amount:{id:'m2i70250',u:0,n:1}}); if(ri(1,100)<=10) kr.drops.push({kind:'it',amount:{id:'m2i70024',u:0,n:1}}); }
+  if(!isStoneM(m)&&(m.T.boss||(mobP(m.type,m.lvl)||{}).rk>=4)){ kr.drops.push({kind:'it',amount:{id:'m2i70250',u:0,n:1}}); if(ri(1,100)<=30) kr.drops.push({kind:'it',amount:{id:'m2i70024',u:0,n:1}}); }
   if(isStoneM(m)&&rtMetin((mobP(m.type,m.lvl)||{}).lv|0)&&ri(1,100)<=RT_METIN.p) kr.drops.push({kind:'it',amount:{id:'m2rt',u:0,n:1}});   // Sv. 40–90 Metin taşları: Ruh Taşı
   { const p=isStoneM(m)?BOOK_DROP.st:(m.T.boss||(mobP(m.type,m.lvl)||{}).rk>=4)?BOOK_DROP.b:0; if(p&&ri(1,100)<=p) kr.drops.push({kind:'it',amount:{id:rndBook(),u:0,n:1}}); }   // beceri kitabı
+  { const st=isStoneM(m); if(st||m.T.boss||(mobP(m.type,m.lvl)||{}).rk>=4) for(const [id,,,a,b] of EFP){ const r=st?a:b; kr.drops.push({kind:'it',amount:{id,u:0,n:ri(r[0],r[1])}}); } }   // üretim parçaları
   { const p=isStoneM(m)?SKAID_DROP.st:(m.T.boss||(mobP(m.type,m.lvl)||{}).rk>=4)?SKAID_DROP.b:0; if(p) for(const v of ['71001','71094']) if(ri(1,100)<=p) kr.drops.push({kind:'it',amount:{id:'m2i'+v,u:0,n:1}}); }
   { const rk=(mobP(m.type,m.lvl)||{}).rk|0, p=isStoneM(m)?SASH_DROP.st:(m.T.boss||rk>=4)?SASH_DROP.b:0; if(p&&ri(1,100)<=p) kr.drops.push({kind:'it',amount:{id:'m2i'+SASH_FAM[ri(0,3)][0],u:0,n:1}}); }   // kuşak (kademe 1): Metin taşı %2, patron %10
   if(isStoneM(m)&&ri(1,100)<=STN_DROP.p){ const lv=(mobP(m.type,m.lvl)||{}).lv|0; kr.drops.push({kind:'it',amount:{id:'m2i'+(28030+stnDropLv(lv)*100+ri(0,13)),u:0,n:1}}); }   // her Metin taşından silah/zırh taşı: seviyeye göre +0…+4, 14 türden biri   // Ot Sandığı: her patrondan 1
@@ -5596,6 +5711,13 @@ function pickAll(){ if(S.dead) return; const near=drops.filter(d=>d.age>.4&&Math
   let y=null; for(const d of near){ if(d.kind!=='yang'){ pickup(d); continue; } if(!y){ y=d; continue; } y.amount+=d.amount; if(d.fx) d.fx.stop=true; scene.remove(d.g); drops.splice(drops.indexOf(d),1); dropHits.splice(dropHits.indexOf(d.hit),1); }
   if(y) pickup(y); dropTags(); }
 $('pickBtn').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); initAudio(); pickAll(); });
+function pickPlace(){ const b=$('pickBtn'); if(!b||!b.offsetWidth) return;
+  const R=[...document.querySelectorAll('#slots .slot'),$('atkBtn'),$('joyBase')].filter(e=>e&&e.offsetWidth).map(e=>e.getBoundingClientRect());
+  const free=()=>{ const r=b.getBoundingClientRect(); return r.left>=0&&r.top>=0&&!R.some(o=>r.left<o.right+6&&r.right>o.left-6&&r.top<o.bottom+6&&r.bottom>o.top-6); };
+  b.style.right=b.style.bottom=''; if(free()) return;
+  for(const y of [0,1.35,2.7,4]) for(let x=1.8;x<9;x+=.4){ b.style.right=`calc(var(--ar) + var(--u)*${x.toFixed(1)})`; b.style.bottom=`calc(var(--pb) + var(--u)*${y})`; if(free()) return; }
+  b.style.right=b.style.bottom=''; }
+setInterval(pickPlace,700);
 function pickup(d){
   if(d.kind==='yang'){ S.yang+=d.amount; say(`${fmt(d.amount)} Yang buldun.`,'c-yang'); popup(`+${fmt(d.amount)} Yang`,P.pos.clone().setY(P.pos.y+2.2),'yang'); }
   else if(d.kind==='dozu'){ if(!addItem('dozu',d.amount)) return; say(`Dönüşüm Özü x${d.amount} aldın.`,'c-xp'); popup(`+${d.amount} Dönüşüm Özü`,P.pos.clone().setY(P.pos.y+2.2),'yang'); }
@@ -5956,24 +6078,34 @@ setInterval(()=>{ if(started) buffBar(); },250);
    Eşyalar karakter kaydında (S.depo) saklanır. Depoya koymak: envanterde eşyaya dokun → "Depoya koy" · almak: depoda eşyaya dokun */
 const DEPON=45; let DEPO_OK=false;
 function depoInit(){ if(!Array.isArray(S.depo)) S.depo=[]; S.depo.length=DEPON; for(let i=0;i<DEPON;i++){ const it=S.depo[i]; S.depo[i]=(it&&ITEMS[it.id])?cpIt(it):null; } if(typeof S.depoPw!=='string'||!/^\d{6}$/.test(S.depoPw)) S.depoPw='000000'; }
-const depoOpen=()=>!$('depoW').classList.contains('hidden');
-function openDepo(){ depoInit(); $('depoW').classList.remove('hidden'); depoRender(); }
-function closeDepo(){ $('depoW').classList.add('hidden'); }
-function depoRender(mode){ const b=$('dpBody');
-  if(!DEPO_OK){ b.innerHTML=`<div>Depo şifresini gir</div><input id="dpPw" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div><span class="btn2" data-dp="pw">Aç</span></div><div class="dim" style="margin-top:4px;color:#9a8a70">Varsayılan şifre: 000000</div>`; return; }
-  if(mode==='chg'){ b.innerHTML=`<div>Yeni şifre (6 rakam)</div><input id="dpNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div><span class="btn2" data-dp="save">Kaydet</span><span class="btn2" data-dp="back">Geri</span></div>`; return; }
-  let h='<div class="g">'; for(let i=0;i<DEPON;i++){ const it=S.depo[i], d=it&&ITEMS[it.id]; h+=`<div class="c" data-di="${i}">${d?`<img src="${d.icon||UIIMG[d.img]||''}" alt="">${it.n>1?`<b>${it.n}</b>`:''}${it.u?`<i>+${it.u}</i>`:''}`:''}</div>`; }
-  b.innerHTML=h+`</div><div style="margin-top:4px;color:#9a8a70">Almak için eşyaya dokun</div><span class="btn2" data-dp="chg">Şifre değiştir</span>`; }
+const depoOpen=()=>!$('safew').classList.contains('hidden');
+function openDepo(){ depoInit(); $('safew').classList.remove('hidden'); depoRender(); }
+function closeDepo(){ $('safew').classList.add('hidden'); }
+/* Orijinal Metin2 depo pencereleri (uiscript safeboxwindow / passworddialog / changepassworddialog; parçalar istemciden: m2/inv/) */
+const dpP=(x,y)=>`style="left:calc(var(--du)*${x}px);top:calc(var(--du)*${y}px)"`;
+const dpT=(x,y,t,c='')=>`<span class="dpt${c}" ${dpP(x,y)}>${t}</span>`;
+const dpIn=(id,x,y)=>`<input id="${id}" class="dpin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" ${dpP(x,y-4)}>`;
+const dpB=(k,x,y,t,c)=>`<button class="${c}" data-dp="${k}" ${dpP(x,y)}>${t}</button>`;
+function depoRender(mode){ const w=$('safew'); let h;
+  if(!DEPO_OK){ w.className='pw';
+    h=dpT(0,11,'Şifre Kaydetme',' ttl')+dpT(0,30,'Depoyu açmak için,')+dpT(0,42,'şifreyi gir.')+dpIn('dpPw',95,56)+dpT(0,80,'Şifreni değiştirdin mi?')+dpT(0,92,'Değiştirmediysen şifren şudur: "000000".')+dpT(0,104,'Şifreni depoda değiştir.')+dpB('pw',59,120,'Tamam','mbtn')+dpB('x',130,120,'İptal','mbtn')+dpB('x',219,9,'','dpx'); }
+  else if(mode==='chg'){ w.className='chg';
+    h=dpT(0,11,'Şifre Değiştir',' ttl')+dpT(25,37,'Eski şifre',' l')+dpT(25,62,'Yeni şifre',' l')+dpT(25,82,'Yeni şifreyi tekrarla',' l')+dpIn('dpOld',135,34)+dpIn('dpNew',135,59)+dpIn('dpNew2',135,79)+dpB('save',45,103,'Tamam','mbtn')+dpB('back',115,103,'İptal','mbtn')+dpB('back',189,9,'','dpx'); }
+  else { w.className='box';
+    h=dpT(0,10,'Depo',' ttl');
+    for(let i=0;i<DEPON;i++){ const it=S.depo[i], d=it&&ITEMS[it.id]; h+=`<div class="c" data-di="${i}" ${dpP(8+32*(i%5),35+32*(i/5|0))}>${d?`<img src="${d.icon||UIIMG[d.img]||''}" alt="">${it.n>1?`<b>${it.n}</b>`:''}${it.u?`<i>+${it.u}</i>`:''}`:''}</div>`; }
+    h+=`<span class="tabm" ${dpP(62,333)}>I</span>`+dpB('chg',44,360,'Şifre Değiştir','lbtn')+dpB('x',44,381,'Kapat','lbtn')+dpB('x',143,6,'','dpx'); }
+  w.innerHTML=h; }
 function depoPut(rf){ const it=slotAt(rf); if(!it) return; if(rf.k==='eq'){ say('Önce eşyayı çıkar.','c-bad'); return; }
   const d=ITEMS[it.id]; if(d.stack&&!d.cnt){ const j=S.depo.findIndex(x=>x&&x.id===it.id&&!x.u); if(j>=0){ S.depo[j].n+=it.n; slotPut(rf,null); fin(); depoRender(); return; } }
   const f=S.depo.findIndex(x=>!x); if(f<0){ say('Depo dolu.','c-bad'); return; } S.depo[f]=it; slotPut(rf,null); fin(); depoRender(); }
 function depoTake(i){ const it=S.depo[i]; if(!it) return; const f=firstEmpty(-1,iSz(it)); if(f<0){ say('Envanter dolu.','c-bad'); return; } S.inv[f]=it; S.depo[i]=null; fin(); depoRender(); }
-$('dpX').addEventListener('click',closeDepo);
-$('depoW').addEventListener('pointerdown',e=>e.stopPropagation());
-$('dpBody').addEventListener('click',e=>{ const c=e.target.closest('[data-di]'); if(c){ depoTake(+c.dataset.di); return; } const a=e.target.closest('[data-dp]'); if(!a) return; const k=a.dataset.dp;
-  if(k==='pw'){ const v=($('dpPw').value||'').trim(); if(v===S.depoPw){ DEPO_OK=true; SFX.ui&&SFX.ui('open'); depoRender(); } else say('Depo şifresi yanlış.','c-bad'); }
+$('safew').addEventListener('pointerdown',e=>e.stopPropagation());
+$('safew').addEventListener('click',e=>{ e.stopPropagation(); const c=e.target.closest('[data-di]'); if(c){ depoTake(+c.dataset.di); return; } const a=e.target.closest('[data-dp]'); if(!a) return; const k=a.dataset.dp, V=id=>($(id).value||'').trim();
+  if(k==='x') closeDepo();
+  else if(k==='pw'){ if(V('dpPw')===S.depoPw){ DEPO_OK=true; SFX.ui&&SFX.ui('open'); depoRender(); } else say('Depo şifresi yanlış.','c-bad'); }
   else if(k==='chg') depoRender('chg'); else if(k==='back') depoRender();
-  else if(k==='save'){ const v=($('dpNew').value||'').trim(); if(!/^\d{6}$/.test(v)){ say('Şifre 6 rakam olmalı.','c-bad'); return; } S.depoPw=v; saveGame(); say('Depo şifresi değişti.','c-sys'); depoRender(); } });
+  else if(k==='save'){ const v=V('dpNew'); if(V('dpOld')!==S.depoPw){ say('Eski şifre yanlış.','c-bad'); return; } if(!/^\d{6}$/.test(v)){ say('Şifre 6 rakam olmalı.','c-bad'); return; } if(v!==V('dpNew2')){ say('Yeni şifreler aynı değil.','c-bad'); return; } S.depoPw=v; saveGame(); say('Depo şifresi değişti.','c-sys'); depoRender(); } });
 /* ===================== METİN2 +9 YÜKSELTMESİ (Demirci; item_proto REFINE · refine_proto 501/610/530; char_item.cpp RefineItem: efsunlar yeni eşyaya geçer, sonuç +0)
    M2TRF: +0 taban vnum → [hedef taban vnum, set] — yalnız dosyadaki 22 zincir */
 const M2TRF={140:[270,'A'],150:[280,'A'],200:[470,'B'],240:[200,'A'],270:[460,'B'],280:[470,'B'],1100:[4040,'A'],2140:[2160,'A'],2160:[2370,'B'],3150:[3190,'B'],4040:[1340,'B'],5100:[5330,'A'],5330:[5340,'B'],7140:[7190,'A'],7190:[7370,'B'],11290:[12010,'C'],11490:[12020,'C'],11690:[12030,'C'],11890:[12040,'C'],15160:[15370,'C'],15180:[15390,'C'],15200:[15410,'C'],15220:[15430,'C']};
@@ -6194,12 +6326,21 @@ const atLine=([k,v])=>{ const d=M2ATN[k]||AP_NAME[k]||[k,'']; return d[1]===''&&
 for(const [k] of Object.values(PCK).flatMap(x=>[...x.pvm,...x.pvp,...x.base('E')])) if(!M2ATN[k]) M2ATN[k]=M2AP[k]||BIO_AP[k]||[k,""];   // kostüm efsunlarının adları (Maks. HP, sınıflara karşı güç / savunma, beceri ve ortalama zarara dayanıklılık)
 let ATSUM=null, ATSIG='';
 function m2At(k){ const sig=INVV+'|'+JSON.stringify(S.eq?Object.values(S.eq).map(x=>x&&[x.a,x.ad,x.sk,x.abs,x.av,x.sa]):0); if(sig!==ATSIG){ ATSIG=sig; ATSUM={}; for(const id in (S.eq||{})){ const it=S.eq[id]; if(!it||!it.a) continue; if(ARMOR_ITEMS[it.id]&&!armorOk(ARMOR_ITEMS[it.id])) continue; for(const [kk,v] of it.a) ATSUM[kk]=(ATSUM[kk]||0)+v; } for(const id in (S.eq||{})){ const it=S.eq[id]; if(!it||!it.sk) continue; if(ARMOR_ITEMS[it.id]&&!armorOk(ARMOR_ITEMS[it.id])) continue; for(const v of stnSk(it)) if(STN[v]) ATSUM[STN[v].k]=(ATSUM[STN[v].k]||0)+STN[v].v; } if(S.eq&&S.eq.sash&&sashOf(S.eq.sash)) for(const [kk,v] of sashBon(S.eq.sash)) ATSUM[kk]=(ATSUM[kk]||0)+v; for(const id in (S.eq||{})){ const it=S.eq[id]; if(it&&Array.isArray(it.ad)&&isAddon(it)&&wpnOk(LEGEND_WEAPONS[it.id])){ ATSUM.NORMAL_HIT_DAMAGE_BONUS=(ATSUM.NORMAL_HIT_DAMAGE_BONUS||0)+it.ad[0]; ATSUM.SKILL_DAMAGE_BONUS=(ATSUM.SKILL_DAMAGE_BONUS||0)+it.ad[1]; } } } return (ATSUM[k]||0)+rideAp(k)+POTAP(k)+dsAp(k); }   // + binek / evcil hayvan bonusu
-registerItem('m2i71084',{name:'Efsun Nesnesi',icon:'m2/icon/71084.webp',slot:null,stack:true,price:100000,desc:'Bir eşyanın efsunlarını yeniden dağıtır (sayısı aynı kalır). Eşyanın üzerine sürükle.'});
+registerItem('m2i71084',{name:'Efsun Nesnesi',icon:'m2/icon/71084.webp',slot:null,stack:true,price:0,desc:'Bir eşyanın efsunlarını yeniden dağıtır (sayısı aynı kalır). Eşyanın üzerine sürükle.'});
 registerItem('pk71084',{name:'Efsun Nesnesi ×200',icon:'m2/icon/71084.webp',slot:null,stack:false,price:200,desc:'200 adet Efsun Nesnesi (deneme paketi). Satın alınca envantere 200 adet eklenir.'});
 registerItem('pk71085',{name:'Efsun Ekleme ×200',icon:'m2/icon/71085.webp',slot:null,stack:false,price:200,desc:'200 adet Efsun Ekleme (deneme paketi). Satın alınca envantere 200 adet eklenir.'});
-registerItem('m2i70024',{name:'Kutsama Küresi',icon:'m2/icon/70024.webp',slot:null,stack:true,price:100000,desc:'4 efsunlu eşyaya 5. efsunu ekler. Şans %30; başarısız olsa da küre harcanır. Eşyanın üzerine sürükle.'});
+registerItem('m2i70024',{name:'Kutsama Küresi',icon:'m2/icon/70024.webp',slot:null,stack:true,price:0,desc:'4 efsunlu eşyaya 5. efsunu ekler. Şans %30; başarısız olsa da küre harcanır. Eşyanın üzerine sürükle.'});
+/* Efsun üretimi: Metin/patron → Efsun Parçası → Demirci Kaan'da Efsun Nesnesi / Efsun Ekleme. Hazır nesne satılmaz. */
+const EFP=[['efp_d','Efsun Nesnesi Parçası','parca_degistirme',[3,6],[15,25]],['efp_e','Efsun Ekleme Parçası','parca_ekleme',[3,5],[10,18]],['efp_k','Kutsama Küresi Parçası','parca_kure',[2,4],[8,15]]];   // kimlik, ad, simge, metin adedi, patron adedi
+for(const [id,name,ic] of EFP) registerItem(id,{name,icon:`m2/icon/${ic}.webp`,slot:null,stack:true,price:0,desc:'Metin taşlarından ve patronlardan düşer. Demirci Kaan bunlardan üretim yapar.'});
+const EF_REC=[{id:'m2i71084',p:'efp_d',parca:3,yang:2000,ad:'Efsun değiştirme'},{id:'m2i71085',p:'efp_e',parca:10,yang:10000,ad:'Efsun ekleme'},{id:'m2i70024',p:'efp_k',parca:25,yang:50000,ad:'5. efsun'}];
+function efMake(r,q){ const P=r.parca*q, Y=r.yang*q; if(itemCount(r.p)<P){ say(`Demirci: ${P} ${ITEMS[r.p].name} gerekiyor.`,'c-bad'); return false; } if(S.yang<Y){ say(`Demirci: ${fmt(Y)} Yang gerekiyor.`,'c-bad'); return false; }
+  if(!addItem(r.id,q)) return false; takeItem(r.p,P); S.yang-=Y; INVV++; saveGame(); return true; }
+/* Demirci'ye dokun → Jae-Seon Kim'in Küp penceresi (aynı tasarım), tarifler EF_REC'ten */
+const EFCUBE=EF_REC.map(r=>[[r.id,0,1],[[r.p,0,r.parca]],100,r.yang]);
+function openEfsunUret(){ vClose(); cubeOpen(EFCUBE,'Demirci Kaan'); }
 const VPACK={pk71084:['m2i71084',200],pk71085:['m2i71085',200]};   // satıcı paketleri: alınınca içindeki eşya adediyle envantere girer
-registerItem('m2i71085',{name:'Efsun Ekleme',icon:'m2/icon/71085.webp',slot:null,stack:true,price:100000,desc:'Bir eşyaya yeni efsun ekler (en fazla 4). Başarısız olabilir. Eşyanın üzerine sürükle.'});
+registerItem('m2i71085',{name:'Efsun Ekleme',icon:'m2/icon/71085.webp',slot:null,stack:true,price:0,desc:'Bir eşyaya yeni efsun ekler (en fazla 4). Başarısız olabilir. Eşyanın üzerine sürükle.'});
 function atUse(scroll,it,quiet){ const set=atSet(it), d=ITEMS[it.id];
   if(set<0){ say(`${d.name} efsunlanamaz.`,'c-bad'); return false; }
   if(scroll.id==='m2i71084'){ if(!(it.a&&it.a.length)&&!isAddon(it)){ say('Bu eşyada değiştirilecek efsun yok.','c-bad'); return false; } atChange(it); if(!quiet) say(`${d.name}: efsunlar değişti.`,'c-xp'); }
@@ -6326,7 +6467,7 @@ function updateSash(dt){ const it=VE('sash'), s=sashOf(it), hb=bones&&bones.Spin
 const SW={mode:'c',sl:[null,null],pick:-1,ask:false};
 const SW_POS={c:[[78,7,1],[78,60,1],[78,115,1]],a:[[26,41,1],[125,8,3],[75,126,1]]};
 function sashOpen(m){ closeWins(); SW.mode=m||SW.mode||'c'; SW.sl=[null,null]; SW.pick=-1; SW.ask=false; sashRender(); $('sashw').classList.remove('hidden'); sashFit(); SFX.ui&&SFX.ui('open'); }
-function sashFit(){ const w=$('sashw'); if(!w) return; const k=Math.min(1.5,(innerHeight-44)/270,(innerWidth-44)/215); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(215*k)+'px'; w.style.height=(270*k)+'px'; }
+function sashFit(){ const w=$('sashw'); if(!w) return; const k=Math.min(.85,m2Iu()*1.15,(innerHeight-8)/292); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(215*k)+'px'; w.style.height=(292*k)+'px'; }
 addEventListener('resize',()=>{ const w=$('sashw'); if(w&&!w.classList.contains('hidden')) sashFit(); });
 const swIt=i=>{ const r=SW.sl[i]; return r!==null&&r!==undefined?S.inv[r]:null; };
 function swResult(){ const a=swIt(0), b=swIt(1); if(!a||!b) return null; const s=sashOf(a);
@@ -6342,16 +6483,16 @@ const swPx=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
 function sashRender(){ const w=$('sashw'); if(!w) return; const M=SW.mode, P=SW_POS[M], R=swResult();
   let h=`<b class="swt">${M==='c'?'Birleştirme':'Bonus Emme'}</b><button class="swx" data-swclose="1" aria-label="Kapat"></button>`;
   h+=`<div class="swtab"><button class="${M==='c'?'on':''}" data-swm="c">Birleştir</button><button class="${M==='a'?'on':''}" data-swm="a">Emiş</button></div>`;
-  h+=`<img class="swbg" src="m2/ui/${M==='c'?'acce_combine':'acce_absorb'}.webp" alt="" style="left:9px;top:35px">`;
-  P.forEach(([x,y,t],i)=>{ const it=i<2?swIt(i):(R?{id:R.id}:null), X=9+3+x, Y=35+3+y; h+=`<button class="sws${SW.pick===i?' on':''}" style="${swPx(X,Y,32,32*t)}" data-sws="${i}">${it&&ITEMS[it.id]?`<img src="${ITEMS[it.id].icon}" alt="">`:''}</button>`; });
-  if(M==='c') [['Kuşak 1',85,43],['Kuşak 2',85,98],['Sonuç',85,155]].forEach(([t,x,y])=>{ h+=`<i class="swl" style="left:${9+12+x}px;top:${35+y}px">${t}</i>`; });
+  
+  P.forEach(([x,y,t],i)=>{ const it=i<2?swIt(i):(R?{id:R.id}:null), X=9+3+x, Y=56+3+y; h+=`<button class="sws${SW.pick===i?' on':''}" style="${swPx(X,Y,32,32*t)}" data-sws="${i}">${it&&ITEMS[it.id]?`<img src="${ITEMS[it.id].icon}" alt="">`:''}</button>`; });
+  if(M==='c') [['Kuşak 1',85,43],['Kuşak 2',85,98],['Sonuç',85,155]].forEach(([t,x,y])=>{ h+=`<i class="swl" style="left:${9+12+x}px;top:${56+y}px">${t}</i>`; });
   let info=''; if(R) info=R.lo===R.hi?`Emiş oranı: %${R.lo}`:`Emiş oranı: %${R.lo} ~ %${R.hi}`;
   if(M==='c'&&R) info+=` · ${fmt(SASH_PRICE[R.g-1])} Yang`;
   if(SW.ask) info=M==='a'?'Emilen eşya yok olacak. Onaylamak için Tamam\'a yeniden bas.':'Birleştirme başarısız olursa 2. kuşak yok olur. Tamam\'a yeniden bas.';
-  h+=`<i class="swm" style="left:0;top:${SW.ask?205:215}px;width:215px">${info}</i>`;
-  h+=`<button class="swb" style="${swPx(40,235,61,21)}" data-swok="1">Tamam</button><button class="swb" style="${swPx(114,235,61,21)}" data-swclose="1">İptal</button>`;
+  h+=`<i class="swm" style="left:0;top:${SW.ask?233:240}px;width:215px">${info}</i>`;
+  h+=`<button class="swb" style="${swPx(40,263,61,21)}" data-swok="1">Tamam</button><button class="swb" style="${swPx(114,263,61,21)}" data-swclose="1">İptal</button>`;
   if(SW.pick>=0&&SW.pick<2){ const L=swEligible(SW.pick); h+=`<div class="swpk">${L.length?L.map(k=>`<button data-swp="${k}"><img src="${ITEMS[S.inv[k].id].icon}" alt=""></button>`).join(''):'<p>Uygun eşya yok</p>'}</div>`; }
-  w.innerHTML='<div class="swz">'+h+'</div>'; }
+  w.innerHTML=`<div class="swz ${M==='c'?'cmb':'abs'}">`+h+'</div>'; }
 function sashAct(e){ const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
   if(D.swclose){ $('sashw').classList.add('hidden'); return; }
   if(D.swm){ SW.mode=D.swm; SW.sl=[null,null]; SW.pick=-1; SW.ask=false; sashRender(); return; }
@@ -6368,7 +6509,7 @@ function sashAct(e){ const b=e.target.closest('button'); if(!b) return; const D=
 /* ===== Efsun Botu — "Switchbot by Mijago v2.2.1" (switchbot.py) birebir: BoardWithTitleBar 520 geniş (boşken 177, eşyayla 397 yüksek), en çok 7 yuva (64 geniş, 9 aralık),
    yuva başına 5 efsun satırı (Efsun N · açılır liste 330×20 · değer 80×20), "Efsunla (N) başlat" XLarge düğmesi, Öneriler listesi, Satın alma onay kutusu, hız kaydırıcısı (35 + konum×120 kare).
    Her turda yuvadaki eşyanın efsunları seçilenlerle karşılaştırılır (GetProb); hepsi tutunca "Bitti", tutmazsa envanterdeki bir Efsun Nesnesi (71084) harcanır.
-   Nesne bitince satın alma açıksa Genel Mağaza fiyatından alınır, Yang yetmezse durur. 6/7 efsun satırları oyunda 6./7. efsun olmadığından yok. */
+   Nesne bitince üretme açıksa Efsun Nesnesi Parçası + Yang ile üretilir, yetmezse durur. 6/7 efsun satırları oyunda 6./7. efsun olmadığından yok. */
 const SB_MAX=7, SB_W=64, SB_D=9, SB_VN='m2i71084', SB_MIN=35, SB_APP=120;
 const SB_C={bg:'rgba(0,0,0,.5)',off:'rgba(255,0,0,.2)',on:'rgba(255,153,25,.2)',fin:'rgba(0,255,0,.2)',cbN:'rgba(255,77,0,.1)',cbY:'rgba(77,255,255,.3)'};
 const SB_PROP={ 'PVP (Bedensel)':[['CAST_SPEED',10],['CRITICAL_PCT',10],['ATTBONUS_HUMAN',10],['PENETRATE_PCT',10],['STR',8],['CON',8]],
@@ -6400,9 +6541,9 @@ function sbRender(){ const w=$('sbw'); if(!w) return; const H=SB.tabs.length?397
       h+=`<div class="sbv" style="${sbPx(410,y,80,20)}"><input type="number" inputmode="numeric" min="0" value="${v|0}" data-sbv="${r-1}"></div>`;
     }
     h+=`<button class="sbxl${t.st==='on'?' dn':''}" style="${sbPx(160,140,180,25)}" data-sbgo="1">${t.st==='on'?`Efsunla (${t.idx+1}) durdur`:`Efsunla (${t.idx+1}) başlat`}</button>`;
-    h+=`<div class="sbcb" style="${sbPx(10,210,20,20)};background:${SB.rebuy?SB_C.cbY:SB_C.cbN}" data-sbrb="1">${SB.rebuy?'X':''}</div><i class="sbl" style="left:35px;top:212px" data-sbrb="1">Satın almayı etkinleştir</i>`;
+    h+=`<div class="sbcb" style="${sbPx(10,210,20,20)};background:${SB.rebuy?SB_C.cbY:SB_C.cbN}" data-sbrb="1">${SB.rebuy?'X':''}</div><i class="sbl" style="left:35px;top:212px" data-sbrb="1">Parçadan üretmeyi etkinleştir</i>`;
     h+=`<button class="sbdd" style="${sbPx(380,210,120,20)}" data-sbpr="1">Öneriler</button>`;
-    if(SB.help) h+=`<i class="sbhp" style="left:15px;top:190px">Bot, Efsun Nesnesi bitince Genel Mağaza fiyatından satın alsın mı?</i><i class="sbhp" style="left:${190+SB.speed*120}px;top:240px">Botu yavaşlatır.</i>`;
+    if(SB.help) h+=`<i class="sbhp" style="left:15px;top:190px">Bot, Efsun Nesnesi bitince 3 parça + 2.000 Yang ile yenisini üretsin mi?</i><i class="sbhp" style="left:${190+SB.speed*120}px;top:240px">Botu yavaşlatır.</i>`;
     if(bl) h+=`<div class="sbblk" style="${sbPx(0,5,500,202)}"><i>${bl}</i></div>`;
     h+=`</div><div class="sbsl" style="${sbPx(172,360,175,12)}" data-sbsl="1"><span style="left:${(SB.speed*(175-53)).toFixed(1)}px"></span></div>`;
     if(SB.dd!==null){ const L=SB.dd==='pr'?['Boş',...(LEGEND_WEAPONS[t.it.id]?Object.keys(SB_PROP):[])]:['',...opts], y=SB.dd==='pr'?151+231:151+10+25*SB.dd+21, x=SB.dd==='pr'?390:80, wd=SB.dd==='pr'?120:330;
@@ -6416,8 +6557,8 @@ function sbTick(){ if(!SB.tabs.length) return; let ch=false, tr=false;
   for(const t of SB.tabs){ if(t.st!=='on') continue; const bl=sbBlocked(t); if(bl){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — ${bl}`); ch=tr=true; continue; }
     t.prob=sbProb(t); if(t.prob>=90){ t.st='fin'; say(`Yuva ${t.idx+1}: efsunlama bitti!`,'c-xp'); SFX.refOk&&SFX.refOk(); ch=tr=true; continue; }
     let k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN);
-    if(k<0&&SB.rebuy){ const pr=ITEMS[SB_VN].price; if(S.yang>=pr&&addItem(SB_VN,1)){ S.yang-=pr; k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN); } }
-    if(k<0){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — Efsun Nesnesi kalmadı${SB.rebuy?' ve Yang yetmiyor':''}.`); ch=tr=true; continue; }
+    if(k<0&&SB.rebuy&&itemCount(EF_REC[0].p)>=EF_REC[0].parca&&S.yang>=EF_REC[0].yang&&efMake(EF_REC[0],1)) k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN);
+    if(k<0){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — Efsun Nesnesi kalmadı${SB.rebuy?', parça ya da Yang yetmiyor':''}.`); ch=tr=true; continue; }
     const sc=S.inv[k], r=atUse(sc,t.it,true); if(r==='gone') S.inv[k]=null; t.prob=sbProb(t); INVV++; ch=true; }
   if(ch){ saveGame(); const mw=$('mw'); if(mw&&!mw.classList.contains('hidden')) renderMenu&&renderMenu(true); const w=$('sbw'); if(tr&&w&&!w.classList.contains('hidden')&&SB.dd===null&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sbv)) sbRender(); else sbLight(); } }
 let SB_T=0; setInterval(()=>{ if(!SB.tabs.some(q=>q.st==='on')) return; SB_T+=100; if(SB_T>=(SB_MIN+SB.speed*SB_APP)/60*1000){ SB_T=0; try{ sbTick(); }catch(e){ console.warn('[Efsun botu]',e); } } },100);
@@ -7276,7 +7417,7 @@ const VGOODS=['p27001','p27002','p27003','p27004','p27005','p27006',...VALKOR_GO
 const M2SHOP={w:[20,40,60,80,1040,2010,2030,2050,2070,3010,3030,3050,3070,4000,4010,4020,5010,5030,7010,7030,7050].map(v=>'m2w'+v).concat(['m2w8000']),
   a:[11200,11220,11230,11400,11420,11430,11600,11620,11630,11800,11820,11830,12200,12340,12480,12620,13000].map(v=>'m2e'+v),
   han:[...[14000,15000,16000,17000].map(v=>'m2e'+v),'p27001','p27002','p27003','p27004','p27005','p27006']};
-const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2i70038','m2e18000','m2e18010','m2i27102','m2i27105','m2i72723','m2i72724','m2i72725','m2i72727','m2i72728','m2i72729',...VALKOR_GOODS,'m2i71084','m2i71085','pk71084','pk71085',...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
+const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2i70038','m2e18000','m2e18010','m2i27102','m2i27105','m2i72723','m2i72724','m2i72725','m2i72727','m2i72728','m2i72729',...VALKOR_GOODS,...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
   w:{title:'Silah Satıcısı',goods:M2SHOP.w},a:{title:'Zırh Satıcısı',goods:M2SHOP.a}};
 const VSH={npc:null,v:null,mode:'buy',sel:-1,q:1,list:[]};
 /* Genel Mağaza · Yükseltme sekmesi: demircide + basarken (refine_proto) ve +9 dönüşümünde istenen bütün malzemeler, Yang ile.
@@ -7434,17 +7575,16 @@ const upgProb=rf=>{ const sc=UPGW.sc?UPG_SC.find(x=>x[0]===UPGW.sc):null; return
 function m2UpgRender(){ const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk'), W=$('upgw'); W.classList.add('m2u');   // sade, yatay düzen: solda eşya, sağda şans/malzeme/bedel (ekrana sığar)
   if(!it||(R&&R.gone)){ b.innerHTML=(R?`<div class="res no">BAŞARISIZ</div><div class="gone">EŞYA YOK OLDU</div><div class="dim" style="margin:4px 0">${R.name} +${R.from} parçalandı.</div>`:''); ok.classList.add('off'); return; }
   const d=ITEMS[it.id], u=it.u|0, rf=m2RefOf(it), cur=upgStats(it,u), nx=rf?upgStats(it,u+1):null; const SC=UPG_SC.find(x=>x[0]===UPGW.sc);
-  let L=`<div class="uqi"><img src="${vIco(it.id)}" alt=""></div><div class="n">${d.name}${u?' +'+u:''}</div>`+(d.reqLv?`<div class="${S.lvl<d.reqLv?'bad':'dim'}">Seviye ${d.reqLv}</div>`:'');
-  L+=cur.map((r,i)=>`<div class="st">${r[0]} ${r[1]}${nx&&nx[i]?` <span class="bn">→ ${nx[i][1]}</span>`:''}</div>`).join('');
-  if(!rf){ b.innerHTML=`<div class="uq"><div class="uqL">${L}</div><div class="uqR"><div class="good">Bu eşya daha fazla yükseltilemez.</div></div></div>`; ok.classList.add('off'); return; }
-  let all=S.yang>=rf.cost, P=upgProb(rf);
-  let Rh=`<div class="w">+${u} → <b style="color:#ffd76a">+${u+1}</b> · <b style="color:${P>=70?'#9f9':P>=40?'#ffd76a':'#ff8a6a'}">%${P}</b></div><div class="dim sm">${SC?'<span class="good">'+SC[1]+': '+SC[4]+'</span>':'Başarısız olursa eşya yok olur.'}</div><div class="uqm">`;
-  const chip=(id,c,have)=>`<span class="mc" title="${ITEMS[id]?ITEMS[id].name:''}"><img src="${ITEMS[id]?ITEMS[id].icon:''}" alt=""><b style="color:${have>=c?'#9f9':'#ff6a5a'}">${have}/${c}</b></span>`;
-  for(const [v,c] of rf.m){ const id='m2i'+v, have=itemCount(id); if(have<c) all=false; Rh+=chip(id,c,have); }
-  if(SC){ const n=itemCount('m2i'+SC[0]); if(n<1) all=false; Rh+=chip('m2i'+SC[0],1,n); }
-  Rh+=`</div><div class="p">${fmt(rf.cost)} Yang</div>`;
-  if(UPGW.busy) Rh+='<div class="res busy">Yükseltiliyor…</div>'; else if(R&&R.ok) Rh+='<div class="res ok">Başarılı</div>'; else if(R&&R.down) Rh+=`<div class="res no">BAŞARISIZ</div><div class="good sm">${R.by} eşyayı korudu: +${R.from} → +${R.to}</div>`;
-  b.innerHTML=`<div class="uq"><div class="uqL">${L}</div><div class="uqR">${Rh}</div></div>`; ok.classList.toggle('off',!all||UPGW.busy); }
+  const sz=Math.max(1,Math.min(3,iSz(it)));
+  let h=`<div class="rfTop"><div class="rfIc" style="height:${32*sz}px">${'<i></i>'.repeat(sz)}<img src="${vIco(it.id)}" alt=""></div><div class="rfTip"><b>${d.name}${u?' +'+u:''}</b>`+(d.reqLv?`<span class="${S.lvl<d.reqLv?'bad':'dim'}">Seviye: ${d.reqLv}</span>`:'')+cur.map((r,i)=>`<span>${r[0]} ${r[1]}${nx&&nx[i]?` <em>→ ${nx[i][1]}</em>`:''}</span>`).join('')+'</div></div>';
+  if(!rf){ b.innerHTML=h+'<div class="good">Bu eşya daha fazla yükseltilemez.</div>'; ok.classList.add('off'); return; }
+  let all=S.yang>=rf.cost; const P=upgProb(rf);
+  const row=(id,c,have)=>{ if(have<c) all=false; return `<div class="rfM"><span class="rfS">${ITEMS[id]?`<img src="${ITEMS[id].icon}" alt="">`:''}</span><span class="rfN">${ITEMS[id]?ITEMS[id].name:''} x ${String(c).padStart(2,'0')} <b class="${have>=c?'good':'bad'}">(${have})</b></span></div>`; };
+  for(const [v,c] of rf.m) h+=row('m2i'+v,c,itemCount('m2i'+v));
+  if(SC) h+=row('m2i'+SC[0],1,itemCount('m2i'+SC[0]));
+  h+=`<div>Yükseltme ücreti: <b class="${S.yang>=rf.cost?'gold':'bad'}">${fmt(rf.cost)} Yang</b></div><div>Başarı ihtimali: <b class="${P>=70?'good':P>=40?'gold':'bad'}">%${P}</b></div><div class="${SC?'good':'bad'} sm">${SC?SC[1]+': '+SC[4]:'Başarısız olursa eşya yok olur.'}</div>`;
+  if(UPGW.busy) h+='<div class="res busy">Yükseltiliyor…</div>'; else if(R&&R.ok) h+='<div class="res ok">Başarılı</div>'; else if(R&&R.down) h+=`<div class="res no">BAŞARISIZ</div><div class="good sm">${R.by} eşyayı korudu: +${R.from} → +${R.to}</div>`;
+  b.innerHTML=h; ok.classList.toggle('off',!all||UPGW.busy); }
 function m2UpgGo(){ if(UPGW.busy) return; const ref=UPGW.ref, it=UPGW.it; if(!ref||!it||slotAt(ref)!==it){ upgClose(); return; } const rf=m2RefOf(it); if(!rf) return; const u=it.u|0;
   if(S.yang<rf.cost){ say('Yükseltme için yeterli Yang yok.','c-bad'); return; } for(const [v,c] of rf.m) if(itemCount('m2i'+v)<c){ say('Yükseltme için malzemeler eksik.','c-bad'); return; }
   UPGW.busy=true; UPGW.res=null; m2UpgRender(); SFX.hit&&SFX.hit();
@@ -7759,7 +7899,7 @@ function plTxt(id,t){ t=String(t); if(HPLC[id+'t']===t) return; HPLC[id+'t']=t; 
     $('mktB').addEventListener('click',e=>{ e.stopPropagation(); const id=$('mktB').dataset.mb; mkTryEnd(true); mkBuy(id); }); }
   $('mkQ').addEventListener('input',()=>{ MK.qs=$('mkQ').value; mkRender(); });
   $('mkQ').addEventListener('keydown',e=>e.stopPropagation());
-  $('mw').addEventListener('click',e=>{ { const c=e.target.closest('[data-cos]'); if(c){ COSOPEN=c.dataset.cos==='1'&&!(COSOPEN&&c.classList.contains('cos')); renderMenu(true); return; } const m=e.target.closest('[data-mall]'); if(m){ closeWins(); $('mallBtn').click(); return; } }   // Reigns: kostüm penceresi, nesne market
+  $('mw').addEventListener('click',e=>{ { const c=e.target.closest('[data-cos]'); if(c){ COSOPEN=c.dataset.cos==='1'&&!(COSOPEN&&c.classList.contains('cos')); renderMenu(true); return; } const m=e.target.closest('[data-mall]'); if(m){ closeWins(); $('mallBtn').click(); return; } if(e.target.closest('[data-dss]')){ closeDepo(); dsOpen(); return; } if(e.target.closest('[data-depo]')){ if(depoOpen()) closeDepo(); else { $('dsw').classList.add('hidden'); openDepo(); } return; } }   // Reigns: kostüm penceresi, nesne market
   const t=e.target.closest('[data-cvt]'); if(t){ CVT=t.dataset.cvt; renderMenu(true); return; } const c=e.target.closest('[data-cv]'); if(c){ const k=c.dataset.cv; if(k==='l') CV.yaw-=.5; else if(k==='r') CV.yaw+=.5; else if(k==='i') CV.zoom=Math.min(1.9,CV.zoom*1.2); else CV.zoom=Math.max(.75,CV.zoom/1.2); } });
   $('mw').addEventListener('pointerdown',e=>{ const b=e.target.closest('#cvBox'); if(!b||e.target.closest('button')) return; e.stopPropagation(); CV.drag={x:e.clientX,id:e.pointerId}; try{ b.setPointerCapture(e.pointerId); }catch(_){} },true);
   addEventListener('pointermove',e=>{ if(CV.drag&&e.pointerId===CV.drag.id){ CV.yaw+=(e.clientX-CV.drag.x)*.012; CV.drag.x=e.clientX; } });
@@ -8212,7 +8352,7 @@ function m2Npcs(D){
     if(o.deg!==undefined&&o.k){ n.obs=[]; const ax=Math.cos(g.rotation.y), az=-Math.sin(g.rotation.y); for(let t=-5.25;t<=5.3;t+=1.5){ const ob={x:x+ax*t,z:z+az*t,r:1}; obstacles.push(ob); n.obs.push(ob); } } else addObstacle(x,z,.6);   // zindan kapısı: 11 m genişlikte engel
     if(!ro.vend&&!ro.tp&&!ro.smith&&!ro.talk&&!ro.depo&&!ro.fn&&!o.k) n.talk='Merhaba yolcu. Yongan Köyü\'ne hoş geldin.';
     if(ro.depo) n.depo=1;
-    if(ro.smith){ smithNPC=n; n.talk='Yükseltmek istediğin eşyayı üzerime sürükle.'; }
+    if(ro.smith){ smithNPC=n; n.fn=openEfsunUret; }
     const mx=new THREE.AnimationMixer(m), A={}; for(const c of gl.animations) A[c.name]=mx.clipAction(c);
     const w=A.wait||Object.values(A)[0]; if(w){ w.play(); w.time=Math.random()*w.getClip().duration; }
     if(A.wait&&A.wait1){ A.wait1.setLoop(THREE.LoopOnce,1); mx.addEventListener('loop',e=>{ if(e.action===A.wait&&Math.random()<.35){ A.wait1.reset().play(); A.wait.crossFadeTo(A.wait1,.25,false); } });
@@ -9286,7 +9426,7 @@ function updateHUD(){ autoPotTick(); sdTick(); dtTick(); ndTick(); skTick(); dcT
   { const t=[]; if(PST.pz>time) t.push(['pz','Zehir',PST.pz]); if(PST.st>time) t.push(['st','Sersem',PST.st]); if(PST.sl>time) t.push(['sl','Yavaş',PST.sl]); const h=t.map(x=>`<span class="${x[0]}">${x[1]} ${Math.ceil(x[2]-time)}</span>`).join(''); if(HPLC.stfx!==h){ HPLC.stfx=h; $('stfx').innerHTML=h; } }
   plSet('plHp',S.hp/maxHP()); plSet('plSp',S.sp/maxSP()); plTxt('plHpT',`${Math.ceil(S.hp)} / ${maxHP()}`); plTxt('plSpT',`${Math.ceil(S.sp)} / ${maxSP()}`);
   { const xpp=(S.lvl>=MAXLV?100:S.exp/expNeed(S.lvl)*100); plSet('plXp',xpp/100); plTxt('plXpT',xpp.toFixed(1)+'%'); plTxt('plLv',S.lvl); { const f='m2/ui/face_'+(({war:'warrior',nin:'assassin',sura:'sura',sam:'shaman'})[heroCls()]||'warrior')+'.webp', im=$('plFace'); if(im.getAttribute('src')!==f) im.src=f; } $('xpFill').style.width=xpp+'%'; $('lvmed').style.setProperty('--xp',xpp.toFixed(1)+'%'); $('lvNum').textContent=S.lvl; $('lvmed').title=`Tecrübe ${fmt(S.exp)} / ${fmt(expNeed(S.lvl))}`; }
-  { const mb=$('mountBtn'), on=!!(mntSeal()||P.mounted); if(mb.style.display!==(on?'':'none')) mb.style.display=on?'':'none'; } $('buffs').innerHTML=Object.keys(S.uq||{}).filter(v=>uqOn(v)&&M2X[v]).map(v=>`<span>${M2X[v][0]} ${m2Wait(S.uq[v]-Date.now())}</span>`).join('')+Object.keys(S.bst||{}).filter(id=>S.bst[id]>Date.now()&&ITEMS[id]).map(id=>`<span>${ITEMS[id].name} ${m2Wait(S.bst[id]-Date.now())}</span>`).join('')+(S.buff>0?`<span>Demir İrade ${Math.ceil(S.buff)}sn</span>`:'')+(S.shieldT>0&&S.shield>0?`<span class="ice">Buz Kalkanı ${Math.ceil(S.shield)}</span>`:'')+(S.haste>0?`<span>Hız ${Math.ceil(S.haste)}sn</span>`:'')+(S.auraT>0?`<span>Kılıç Aurası ${Math.ceil(S.auraT)}sn</span>`:'')+(S.mswT>0?`<span>Sihirli Kılıç ${Math.ceil(S.mswT)}sn</span>`:'')+(S.fsT>0?`<span>Kalkan Alevi ${Math.ceil(S.fsT)}sn</span>`:'')+(S.rageT>0?`<span>Öfke ${Math.ceil(S.rageT)}sn</span>`:'')+(S.regenT>0?`<span class="gr">Yenilenme</span>`:'');
+  { const mb=$('mountBtn'), on=!!(mntSeal()||P.mounted); if(mb.style.display!==(on?'':'none')) mb.style.display=on?'':'none'; } buffIcons((S.buff>0?`<span>Demir İrade ${Math.ceil(S.buff)}sn</span>`:'')+(S.shieldT>0&&S.shield>0?`<span class="ice">Buz Kalkanı ${Math.ceil(S.shield)}</span>`:'')+(S.haste>0?`<span>Hız ${Math.ceil(S.haste)}sn</span>`:'')+(S.auraT>0?`<span>Kılıç Aurası ${Math.ceil(S.auraT)}sn</span>`:'')+(S.mswT>0?`<span>Sihirli Kılıç ${Math.ceil(S.mswT)}sn</span>`:'')+(S.fsT>0?`<span>Kalkan Alevi ${Math.ceil(S.fsT)}sn</span>`:'')+(S.rageT>0?`<span>Öfke ${Math.ceil(S.rageT)}sn</span>`:'')+(S.regenT>0?`<span class="gr">Yenilenme</span>`:''));
   const t=P.target; const tg=$('tgt'); if(t&&!t.dead&&OPT.tgt){ tg.classList.remove('hidden'); $('tgtName').textContent=`Sv.${t.lvl} ${t.T.name}`; $('tgtHp').style.width=(clamp(t.hp/t.maxHp,0,1)*100)+'%'; $('tgtHpT').textContent=`${Math.max(0,Math.ceil(t.hp))} / ${t.maxHp}`; } else tg.classList.add('hidden');
   slotEls.forEach((el,i)=>{ const q=QSC[i]; if(!q) return; if(q.startsWith('i:')){ const n=itemCount(q.slice(2)); el.querySelector('.n').textContent=n; el.classList.toggle('off',n<=0); el.querySelector('.cd').style.transform='scaleY(0)'; el.querySelector('.cd').textContent=''; return; } const pot=q==='red'||q==='blue', u=q==='red'?4:5, cdv=pot?POTCD[u]:cds[i], max=pot?POT_CD:CD[i], sk=SK[i], c=el.querySelector('.cd'); c.style.transform=`scaleY(${cdv>0?cdv/max:0})`; c.textContent=cdv>0.05?Math.ceil(cdv):''; if(pot){ const n=potN(u); el.querySelector('.n').textContent=n; el.classList.toggle('off',n<=0); } else el.classList.toggle('off',!!(sk&&S.sp<sk.sp)); if(el._cd>0&&cdv<=0&&sk){ el.classList.remove('rdy'); void el.offsetWidth; el.classList.add('rdy'); } el._cd=cdv; if(sk){ const lv=el.querySelector('.lv'), tx=skN(sk.id)>0?skLab(sk.id):''; if(lv.textContent!==tx){ lv.textContent=tx; lv.classList.toggle('p',skTier(sk.id)>=1); } el.classList.toggle('lock',S.lvl<SKUNLOCK||(isWar()&&skN(sk.id)<=0)); } });
   { const dd=Math.hypot(P.pos.x,P.pos.z); $('zone').textContent=MAP.name+' · '+zoneAt(P.pos.x,P.pos.z).name+(zoneAt(P.pos.x,P.pos.z).type?` (Sv. ${zoneAt(P.pos.x,P.pos.z).l0}-${zoneAt(P.pos.x,P.pos.z).l1})`:''); fitZone(); } $('xy').textContent=`${Math.round(P.pos.x+HALF)}, ${Math.round(P.pos.z+HALF)}`;
