@@ -1461,7 +1461,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798012845;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798044765;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3404,7 +3404,11 @@ const hCls=()=>({sav:'warrior',kad:'warrior',sura:'sura',surak:'sura',nin:'assas
 function hPx(){ const c=hCls(); if(c==='warrior') return WSET.cur==='t'?'t':'s'; if(c==='assassin') return DAGSET.on?'d':BOWSET.on?'b':'s'; if(c==='shaman') return WSET.cur==='c'?'c':'f'; return 's'; }
 const hOn=()=>!!(P.mounted&&actions.hidle&&MOUNT.g);
 function hMap(n){ if(!hOn()) return n; if(n==='idle'||n==='cidle') return 'hidle'; if(n==='jog') return 'hjog'; if(n==='dmg') return actions.hdmg?'hdmg':n; if(/^c[1-4]$/.test(n)){ const r='h'+hPx()+n; return actions[r]?r:n; } return n; }
-const segT=()=>hOn()&&HSEG[hCls()+'_'+hPx()]&&actions['h'+hPx()+'c1']?HSEG[hCls()+'_'+hPx()]:DAGSET.on?DSEG:WSET.cur&&WSEG[WSET.cur]?WSEG[WSET.cur]:M2SEG;
+/* şaman yelpaze (shaman/fan combo_01..04 .msa) */
+const FSEG=[{n:'c1',hit:[.533,.687],din:.749,link:.08,acc:90.6,md:1.333},{n:'c2',hit:[.236,.379],din:.487,link:.08,acc:90.6,md:1},{n:'c3',hit:[.2,.392],din:.515,link:.08,acc:90.6,md:1.167},{n:'c4',hit:[.171,.745],din:1.167,link:.08,acc:103.6,md:1.167}];
+/* sura tek el kılıç (sura/onehand_sword combo_01..04 .msa) */
+const SSEG=[{n:'c1',hit:[.238,.351],din:.667,link:.08,acc:126,md:1},{n:'c2',hit:[.213,.313],din:.541,link:.08,acc:80.1,md:1},{n:'c3',hit:[.233,.338],din:.479,link:.08,acc:133.6,md:1.167},{n:'c4',hit:[.546,.65],din:1.167,link:.08,acc:115.8,md:1.167}];
+const segT=()=>hOn()&&HSEG[hCls()+'_'+hPx()]&&actions['h'+hPx()+'c1']?HSEG[hCls()+'_'+hPx()]:DAGSET.on?DSEG:WSET.cur&&WSEG[WSET.cur]?WSEG[WSET.cur]:hCls()==='shaman'?FSEG:hCls()==='sura'?SSEG:M2SEG;
 let M2_TS=1;
 function m2Seg(k,free){ const s=segT()[k], a=actions[hMap(s.n)]; if(!a) return false; const ts=M2_TS=Math.max(.6,aspd()), dur=a.getClip().duration/ts;
   P.lastAtk=time; S.combat=Math.max(S.combat,5);
@@ -3464,6 +3468,9 @@ function styleMesh(mesh){
 function parseClipU(j){ const c=THREE.AnimationClip.parse(j); if(!c.uuid) c.uuid=THREE.MathUtils.generateUUID(); return c; }   // uuid'siz klipler (KinemIQ) mixer önbelleğinde birbirinin eylemini ezmesin
 function lockRootXZ(clip){   // root motion'ı at: Hips X/Z ilk kareye sabitlenir (konumu oyun hareket sistemi yönetir), Y (çömelme/düşme) kalır
   for(const tr of clip.tracks) if(/Hips\.position$/.test(tr.name)){ const v=tr.values; for(let i=0;i<tr.times.length;i++){ v[i*3]=v[0]; v[i*3+2]=v[2]; } }
+}
+function keepSway(clip){   // bekleme döngüsü: kalçanın salınımı korunur (kilitlenirse ayaklar yerde kayar); yalnız döngü sonu kayması silinir
+  for(const tr of clip.tracks) if(/Hips\.position$/.test(tr.name)){ const v=tr.values, t=tr.times, n=t.length, T=(t[n-1]-t[0])||1; for(const j of [0,2]){ const d=v[(n-1)*3+j]-v[j]; for(let i=0;i<n;i++) v[i*3+j]-=d*(t[i]-t[0])/T; } }
 }
 function stripRootMotion(clip, removeZRamp){
   for(const tr of clip.tracks){
@@ -4005,7 +4012,7 @@ function setupPlayer(fbxA, cj){ M2ARM.key=null; M2ARM.mesh=[];   // yeni gövde:
   SOCK={}; if(model.userData.sock) for(const n in model.userData.sock){ const b=bones[n], d=model.userData.sock[n]; if(!b) continue; const o=new THREE.Object3D(); o.name='sock_'+n; o.quaternion.fromArray(d.q); o.position.fromArray(d.p); b.add(o); SOCK[n]=o; }
   for(const k in bones) REST[k]=bones[k].quaternion.clone();   // bağlama (T) duruşu: binicilik bacak pozu bunun üstüne mutlak kurulur
   mixer=new THREE.AnimationMixer(model);
-  const idleC=parseClipU(cj.clip); idleC.name='idle'; lockRootXZ(idleC);
+  const idleC=parseClipU(cj.clip); idleC.name='idle'; keepSway(idleC);
   const miss=idleC.tracks.filter(tr=>!bones[tr.name.split('.')[0].replace(/^mixamorig:?/,'')]).map(tr=>tr.name);
   if(miss.length) console.warn('[Anim] bekleme: eşleşmeyen kanal '+miss.length+': '+miss.slice(0,6).join(', ')); else console.info('[Anim] bekleme: '+idleC.tracks.length+' kanalın tamamı eşleşti, süre '+idleC.duration.toFixed(2)+' sn');
   let walkC=idleC.clone(); walkC.name='jog';   // koşu klibi yoksa: hareket ederken geçici olarak bekleme klibi oynar
@@ -4020,18 +4027,18 @@ function setupPlayer(fbxA, cj){ M2ARM.key=null; M2ARM.mesh=[];   // yeni gövde:
   if(cj.cut){ try{ const cc2=parseClipU(cj.cut); cc2.name='cut'; lockRootXZ(cc2); const a=mixer.clipAction(cc2); a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; actions.cut=a; }catch(e){ console.error('[Anim] Güçlü Vuruş klibi işlenemedi:',e); } }
   if(cj.powerup){ try{ const pc2=parseClipU(cj.powerup); pc2.name='powerup'; const a=mixer.clipAction(pc2); a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; actions.powerup=a; console.info('[Anim] güç artırma: '+pc2.tracks.length+' kanal, süre '+pc2.duration.toFixed(2)+' sn'); }catch(e){ console.error('[Anim] güç artırma klibi işlenemedi:',e); } }
   if(cj.heal){ try{ const hc=parseClipU(cj.heal); hc.name='heal'; lockRootXZ(hc); const a=mixer.clipAction(hc); a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; actions.heal=a; console.info('[Anim] iyileştirme (Strong_Gesture): '+hc.tracks.length+' kanal, süre '+hc.duration.toFixed(2)+' sn'); }catch(e){ console.error('[Anim] iyileştirme klibi işlenemedi:',e); } }
-  DAGSET.on=false; if(cj.dwait&&cj.drun){ try{ const wc=parseClipU(cj.dwait); wc.name='didle'; lockRootXZ(wc); const rc=parseClipU(cj.drun); rc.name='djog';
+  DAGSET.on=false; if(cj.dwait&&cj.drun){ try{ const wc=parseClipU(cj.dwait); wc.name='didle'; keepSway(wc); const rc=parseClipU(cj.drun); rc.name='djog';
       const ht=rc.tracks.find(t=>/Hips\.position$/.test(t.name)), n=ht.times.length, ds=Math.abs(ht.values[(n-1)*3+2]-ht.values[2])*MSCALE/rc.duration||RUN_SPEED; stripRootMotion(rc,true);
       actions.didle=mixer.clipAction(wc); actions.djog=mixer.clipAction(rc); for(const k of ['didle','djog']) actions[k].setLoop(THREE.LoopRepeat,Infinity); DAGSET.rcs=ds*RUN_STEP_K;
       console.info('[Anim] Metin2 hançer seti: bekleme '+wc.duration.toFixed(2)+' sn, koşu '+rc.duration.toFixed(2)+' sn ('+ds.toFixed(2)+' m/sn)'); }catch(e){ console.error('[Anim] hançer klipleri kurulamadı:',e); } }
-  if(cj.bwait&&cj.brun&&cj.battack){ try{ const wc=parseClipU(cj.bwait); wc.name='bidle'; lockRootXZ(wc); const rc=parseClipU(cj.brun); rc.name='bjog';
+  if(cj.bwait&&cj.brun&&cj.battack){ try{ const wc=parseClipU(cj.bwait); wc.name='bidle'; keepSway(wc); const rc=parseClipU(cj.brun); rc.name='bjog';
       const ht=rc.tracks.find(t=>/Hips\.position$/.test(t.name)), n=ht.times.length, bs=Math.abs(ht.values[(n-1)*3+2]-ht.values[2])*MSCALE/rc.duration||RUN_SPEED; stripRootMotion(rc,true);
       const ac=parseClipU(cj.battack); ac.name='bcombo'; lockRootXZ(ac);
       actions.bidle=mixer.clipAction(wc); actions.bjog=mixer.clipAction(rc); for(const k of ['bidle','bjog']) actions[k].setLoop(THREE.LoopRepeat,Infinity);
       const a=mixer.clipAction(ac); a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; actions.bcombo=a; BOWSET.on=false; BOWSET.rcs=bs*RUN_STEP_K; BOWSET.clip=ac;
       console.info('[Anim] Metin2 yay seti: bekleme '+wc.duration.toFixed(2)+' sn, koşu '+rc.duration.toFixed(2)+' sn ('+bs.toFixed(2)+' m/sn), atış '+ac.duration.toFixed(2)+' sn'); }catch(e){ console.error('[Anim] yay klipleri kurulamadı:',e); } }
   WSET.cur=null; for(const px of ['t','o','c']) if(cj[px+'wait']&&cj[px+'run']){ try{   // Metin2 silah türü hareket seti: <px>idle/<px>jog döngü, <px>c1..c4 ve <px>combo tek seferlik
-      const wc=parseClipU(cj[px+'wait']); wc.name=px+'idle'; lockRootXZ(wc); const rc=parseClipU(cj[px+'run']); rc.name=px+'jog';
+      const wc=parseClipU(cj[px+'wait']); wc.name=px+'idle'; keepSway(wc); const rc=parseClipU(cj[px+'run']); rc.name=px+'jog';
       const ht=rc.tracks.find(t=>/Hips\.position$/.test(t.name)), n=ht.times.length, sp=Math.abs(ht.values[(n-1)*3+2]-ht.values[2])*MSCALE/rc.duration||RUN_SPEED; stripRootMotion(rc,true);
       actions[px+'idle']=mixer.clipAction(wc); actions[px+'jog']=mixer.clipAction(rc); for(const k of ['idle','jog']) actions[px+k].setLoop(THREE.LoopRepeat,Infinity); WSET.rcs[px]=sp*RUN_STEP_K;
       for(const k of ['c1','c2','c3','c4','combo']) if(cj[px+k]){ const c=parseClipU(cj[px+k]); c.name=px+k; lockRootXZ(c); const a=mixer.clipAction(c); a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; actions[px+k]=a; }
@@ -4854,7 +4861,7 @@ const dsDeck=()=>{ const E=dsEqArr(), d=S.dsd?6:0; return E.slice(d,d+6); };
 function dsAp(k){ const D=dsDeck(), sig=JSON.stringify(D.map(x=>x&&[x.id,x.u|0]))+'|'+(S.lvl>=DS_LV&&!!S.dsOn);
   if(sig!==DSSIG){ DSSIG=sig; DSSUM={}; if(S.lvl>=DS_LV&&S.dsOn) for(const it of D){ const o=it&&dsOf(it.id); if(!o||!Array.isArray(it.dsa)) continue; for(const [kk,b] of it.dsa) DSSUM[kk]=(DSSUM[kk]||0)+dsVal(b,o.g,o.s,it.u); } }
   return DSSUM[k]||0; };
-function dsOpen(){ closeWins(); if(S.lvl<DS_LV){ say(`Simya ${DS_LV}. seviyede açılır. Ejderha Taşı Parçaları bu seviyeden sonra canavarlardan düşer.`,'c-bad'); return; } dsMigrate(); dsRender(); $('dsw').classList.remove('hidden'); dsFit(); };
+function dsOpen(){ if(S.lvl<DS_LV){ banner(`Simya ${DS_LV}. seviyede açılır`); say(`Simya ${DS_LV}. seviyede açılır. Ejderha Taşı Parçaları bu seviyeden sonra canavarlardan düşer.`,'c-bad'); return; } closeWins(); dsMigrate(); dsRender(); $('dsw').classList.remove('hidden'); dsFit(); };
 const m2Iu=()=>+document.documentElement.style.getPropertyValue('--iu')||.7;
 function dsFit(){ const w=$('dsw'); if(!w) return; const W=DSUI.rf?582:287, k=Math.min(m2Iu()*1.05,(innerHeight-6)/525,(innerWidth-10)/W); w.style.setProperty('--k',k.toFixed(3)); w.style.width=(W*k)+'px'; w.style.height=(525*k)+'px'; }
 addEventListener('resize',()=>{ const w=$('dsw'); if(w&&!w.classList.contains('hidden')) dsFit(); });
@@ -8307,12 +8314,12 @@ function buildM2Map(id){
   // nesneler: aynı model + aynı 128 m karesi → tek InstancedMesh (çizim çağrısı az, kamera kırpması kare kare)
   M2OBJ.length=0; const bk=new Map(), _m=new THREE.Matrix4(), _q=new THREE.Quaternion(), _e=new THREE.Euler(), _v=new THREE.Vector3(), _s=new THREE.Vector3(1,1,1); let nObj=0;
   for(const [nm,x,y,z,rx,ry,rz] of M.objs){ if(!D.models[nm]) continue; const wx=x-c.ox, wz=z-c.oz, key=nm+'|'+Math.floor((wx+c.ox)/M2BK)+','+Math.floor((wz+c.oz)/M2BK);
-    _e.set(0,THREE.MathUtils.degToRad(rz),0); _m.compose(_v.set(wx,y,wz),_q.setFromEuler(_e),_s); if(!bk.has(key)) bk.set(key,{nm,l:[]}); bk.get(key).l.push(_m.clone()); nObj++; }
+    _e.set(0,THREE.MathUtils.degToRad(rz-(/DGLB04/i.test(nm)?33.3:0)),0); _m.compose(_v.set(wx,y,wz),_q.setFromEuler(_e),_s); if(!bk.has(key)) bk.set(key,{nm,l:[]}); bk.get(key).l.push(_m.clone()); nObj++; }
   for(const {nm,l} of bk.values()) for(const pt of D.models[nm]){ const im=new THREE.InstancedMesh(pt.geo,pt.mat,l.length); l.forEach((mw,i)=>{ _m.multiplyMatrices(mw,pt.mw); im.setMatrixAt(i,_m); });
     im.instanceMatrix.needsUpdate=true; im.computeBoundingSphere(); im.castShadow=false; im.receiveShadow=true; im.matrixAutoUpdate=false; scene.add(im); if(!pt.geo.boundingSphere) pt.geo.computeBoundingSphere(); M2OBJ.push({im,c:im.boundingSphere.center.clone(),r:im.boundingSphere.radius,sm:pt.geo.boundingSphere.radius<2.2}); }
   // köprüler: üstü yürünebilir yüzey (Metin2 nesne yüksekliği) — yukarı bakan üçgenler 4 m'lik ızgarada
   BRG=null; { const T=[], G=new Map(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), mm=new THREE.Matrix4();
-    for(const [k,{nm,l}] of bk) if(/bridge|deviltowergate|brg\d*_|dglb\d*_/i.test(nm)){ const stp=/deviltowergate/i.test(nm)?1.9:.7; for(const mw of l) for(const pt of D.models[nm]){ mm.multiplyMatrices(mw,pt.mw); const P0=pt.geo.attributes.position, I=pt.geo.index, n=I?I.count:P0.count;
+    for(const [k,{nm,l}] of bk) if(/bridge|deviltowergate|brg\d*_|dglb\d*_|^5(_building)?$/i.test(nm)){ const stp=/deviltowergate/i.test(nm)?1.9:.7; for(const mw of l) for(const pt of D.models[nm]){ mm.multiplyMatrices(mw,pt.mw); const P0=pt.geo.attributes.position, I=pt.geo.index, n=I?I.count:P0.count;
       for(let q=0;q<n;q+=3){ const i0=I?I.getX(q):q, i1=I?I.getX(q+1):q+1, i2=I?I.getX(q+2):q+2; A.fromBufferAttribute(P0,i0).applyMatrix4(mm); B.fromBufferAttribute(P0,i1).applyMatrix4(mm); C.fromBufferAttribute(P0,i2).applyMatrix4(mm);
         const ux=B.x-A.x,uy=B.y-A.y,uz=B.z-A.z,vx=C.x-A.x,vy=C.y-A.y,vz=C.z-A.z, nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, nl=Math.hypot(nx,ny,nz)||1; if(Math.abs(ny)/nl<.55) continue;
         const ti=T.length; T.push([A.x,A.y,A.z,B.x,B.y,B.z,C.x,C.y,C.z,stp]);
@@ -9216,7 +9223,7 @@ function updatePlayer(dt){
       if(HAS3&&actions.atkR&&actions.atkL){ const nm=(atkAlt^=1)?'atkR':'atkL'; const ts=ATK_TS*aspd(), dur=actions[nm].getClip().duration/ts; P.lastAtk=time; S.combat=Math.max(S.combat,5);
         P.atk={t:0,dur,kind:'swing',hit:false,skill:null,combo:true,imps:[((A3META.imp&&A3META.imp[nm])||dur*ts*.3)/ts],hi:0}; setAnim(nm,.1); actions[nm].timeScale=ts; }
       else if(hOn()&&actions['h'+hPx()+'c1']) m2Seg(0,freeSw);
-      else if(actions.c1&&(isWar()||DAGSET.on)) m2Seg(0,freeSw);
+      else if(actions.c1&&(isWar()||DAGSET.on||hCls()==='shaman'||hCls()==='sura'||WSET.cur&&WSEG[WSET.cur])) m2Seg(0,freeSw);
       else if(actions.combo&&COMBO){ const dur=COMBO.dur/COMBO_TS; P.lastAtk=time+dur-.45; P.atk={t:0,dur,kind:'swing',hit:false,skill:null,combo:true,imps:COMBO.imps.map(x=>x/COMBO_TS),hi:0}; setAnim('combo',.15); }
       else { P.lastAtk=time; P.atk={t:0,dur:.45,kind:'swing',hit:false,skill:null}; setAnim('idle',.12); }
       if(P.atk) P.atk.free=freeSw; }
@@ -9254,7 +9261,7 @@ function updatePlayer(dt){
       if(a.step&&a.t<a.stepEnd&&a.t>=(a.stepStart||0)&&!near){ const d=a.step*dt; P.pos.x+=Math.sin(P.yaw)*d; P.pos.z+=Math.cos(P.yaw)*d; }   // Metin2 Accumulation: vuruşla ileri adım (hedefin dibinde durur)
       if(a.mseg!==undefined&&!a.chain&&a.t>=a.link&&a.hi>=a.imps.length&&P.atkWant&&P.atk===a){ a.chain=1; if(tg) { faceTarget(tg); P.yaw=P.yawGoal; } m2Seg((a.mseg+1)%segT().length,a.free); } }
     else if(!a.hit&&a.t>=(a.hitAt!==undefined?a.hitAt:a.dur*.45)) doAttackHit();
-    if(a.t>=a.dur){ if(a.hold&&actions[a.hold.n]) actions[a.hold.n].timeScale=a.hold.ts; P.atk=null; } }
+    if(a.t>=a.dur){ if(a.hold&&actions[a.hold.n]) actions[a.hold.n].timeScale=a.hold.ts; if(P.atk===a) P.atk=null; } }   // aynı karede zincirlenen yeni vuruş silinmesin
   if(P.spin&&P.spin.war){ const sp=P.spin, ac=actions.hsw; sp.t+=dt;
     if(sp.t<sp.t1){ P.yaw=sp.base+.35*ease(sp.t/sp.t1); }                                                          // rüzgâr alma
     else if(sp.t<sp.t2){ if(!sp.f1){ sp.f1=1; if(ac) ac.timeScale=0; } const k=(sp.t-sp.t1)/(sp.t2-sp.t1); P.yaw=sp.base+.35+Math.PI*2*ease(k); if(!sp.h1&&k>.5){ sp.h1=1; sp.cb(1); } }   // tam tur: kılıç yatay
@@ -9522,7 +9529,7 @@ function pvJson(id){ return PVM.json[id]||(PVM.json[id]=fetch('models/'+id+'/her
 function pvInst(slot,id){ const k=slot+':'+id; if(PVM.inst[k]) return PVM.inst[k];
   PVM.inst[k]=pvJson(id).then(J=>{ if(!J) return null; selInit(); const b=buildBrute(J); b.root.traverse(o=>{ if(o.isSkinnedMesh){ styleMesh(o); o.frustumCulled=false; } });
     const g=new THREE.Group(); g.add(b.root); const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.3),SELS.blob); sh.rotation.x=-Math.PI/2; sh.position.y=.01; g.add(sh); g.visible=false; SELS.scene.add(g);
-    const mx=new THREE.AnimationMixer(b.root), c=parseClipU(J.clip); lockRootXZ(c); const a=mx.clipAction(c); a.play(); a.time=Math.random()*c.duration; mx.update(0);
+    const mx=new THREE.AnimationMixer(b.root), c=parseClipU(J.clip); keepSway(c); const a=mx.clipAction(c); a.play(); a.time=Math.random()*c.duration; mx.update(0);
     return {id,slot,g,mx,b,root:b.root,dk:null}; }); return PVM.inst[k]; }
 /* seçim ekranı giydirme: karakterin kayıtlı ekipmanı (zırh/kostüm gövdesi + silah/kostüm silahı) önizleme modeline takılır; oyundaki syncM2Armor / swapHandWeapon kurallarıyla aynı */
 const PVA={json:{},pend:{}};
@@ -9737,6 +9744,7 @@ async function boot(){
       if(SD==='nin'||SD==='nink') for(const k of ['n_amb','n_fast','n_roll','n_stl','n_cloud','n_rep','n_rain','n_fire','n_feath','n_pois']){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/m2_'+k+'.json',()=>{})); }catch(e){ console.warn('[Karakter] ninja beceri klibi '+k+' yüklenemedi:',e); } }
       if(SD==='nin'||SD==='nink') for(const [k,f] of [['dwait','dwait'],['drun','drun'],['c1','dc1'],['c2','dc2'],['c3','dc3'],['c4','dc4']]){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/'+f+'.json',()=>{})); }catch(e){ console.warn('[Karakter] hançer klibi '+f+' yüklenemedi:',e); } }
       for(const k of ['h_wait','h_run','h_dmg',...[...(HPX_OF[SD]||'')].flatMap(px=>[1,2,3].map(i=>'h'+px+'c'+i))]){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/'+k+'.json',()=>{})); }catch(e){ console.warn('[Karakter] binek klibi '+k+' yüklenemedi:',e); } }   // Metin2 binek hareketleri
+      if(SD==='sam'||SD==='samk'||SD==='sura'||SD==='surak') for(const [k,f] of [['clip','fwait'],['run','frun'],['c1','fc1'],['c2','fc2'],['c3','fc3'],['c4','fc4']]){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/'+f+'.json',()=>{})); }catch(e){ console.warn('[Karakter] silah klibi '+f+' yüklenemedi:',e); } }   // Metin2 şaman yelpaze / sura kılıç bekleme/koşu/kombo
       for(const px of Object.values(WSET_OF[SD]||{})) for(const k of ['wait','run','combo','c1','c2','c3','c4']){ try{ HS[px+k]=JSON.parse(await get('models/'+SD+'/'+px+k+'.json',()=>{})); }catch(e){ console.warn('[Karakter] silah seti klibi '+px+k+' yüklenemedi:',e); } }   // Metin2 silah türü hareket seti
       if(SD==='nin'||SD==='nink') for(const k of ['bwait','brun','battack']){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/'+k+'.json',()=>{})); }catch(e){ console.warn('[Karakter] yay klibi '+k+' yüklenemedi:',e); } } if((SD==='sav'||SD==='kad')&&!M2ANIM) for(const k of ['block','slam','gcut','gspin']){ try{ HS[k]=JSON.parse(await get('models/'+SD+'/'+k+'.json',()=>{})); }catch(e){ console.warn('[Karakter] beceri klibi '+k+' yüklenemedi:',e); } } const t1=buildBrute(HS); HJ=HS; hero=t1; console.info('[Karakter] '+(SD==='kad'?'Savaşçı Kadın':SD==='nin'?'Ninja':SD==='nink'?'Ninja Kadın':SD==='sam'?'Şaman':SD==='samk'?'Şaman Kadın':SD==='sura'?'Sura Erkek':SD==='surak'?'Sura Kadın':'Savaşçı')+' yüklendi'); }catch(e){ console.error('[Karakter] Savaşçı yüklenemedi, klasik karakter kullanılıyor:',e); HERO_PICK='classic'; } } if(HERO_PICK==='cc'){ try{ const HC=JSON.parse(await get('models/cc/hero_cc.json',()=>{})); for(const k of ['death','run','combo','powerup','heal']) HC[k]=JSON.parse(await get('models/cc/'+k+'.json',()=>{})); try{ HC.cut=JSON.parse(await get('models/cc/cut.json',()=>{})); }catch(e){} const t0=buildBrute(HC); HJ=HC; hero=t0; console.info('[Karakter] yeni karakter (Unity/CC) yüklendi'); }catch(e){ console.error('[Karakter] yeni karakter yüklenemedi, klasik karakter kullanılıyor:',e); HERO_PICK='classic'; } } if(!hero) hero=buildBrute(HJ); if(HERO_PICK==='classic'&&HERO_LOOK){ let FACE=null; try{ FACE=JSON.parse(await get('models/hero_face.json',()=>{})); }catch(e){ console.warn('[Karakter] yüz verisi yüklenemedi, çizilmiş yüz kullanılacak:',e); } try{ dressHero(hero.root,FACE); }catch(e){ console.warn('[Karakter] ten/saç/yüz uygulanamadı, eski görünüm:',e); } } }catch(e){ console.error('[Karakter] hero.json yüklenemedi:',e); }
     if(!hero) throw new Error('Karakter modeli yüklenemedi');
