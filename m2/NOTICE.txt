@@ -70,3 +70,8 @@ Karakter seçim/oluşturma ekranı: intro/select/select.jpg, IntroSelect.dds (ej
 Biyolog Chaegirab ve Seon-Pyeong modelleri (m2/npc/chagirap, backchon) ve görev eşyası ikonları: d1str4ught/m2dev-client; görev kuralları m2dev-server collect_quest_lv*.quest.
 Kostüm zırhları (Kobra Kıyafeti, Azrail Zırhı; models/*/arm/cos_*.json) ve Ejderha Tanrı / Kritik / Delici ikonları: d1str4ught/m2dev-client metin2_patch_etc_costume1 ve icon/item.
 Kanat modeli ve dokuları: models/wing/NOTICE.txt (Wing 379, serbest kullanım).
+
+World Boss Arenası (m2/wb): metin2_map_elemental_04 — kullanıcının gönderdiği forum paketi (relasse.rar, r10dev.net); eksik doku ve modeller d1str4ught/m2dev-client.
+                Lisans DOĞRULANMADI (test yerine geçer; yayın öncesi değiştirilecekler listesinde).
+Ridack (m2/mob/ridack_demonboss.glb, fx: ridack_*): kullanıcının gönderdiği "Ridack - Demon Boss" forum paketi, yapımcı: Ridack; eksik 4 efekt dokusu Metin2 istemcisinden.
+                Lisans DOĞRULANMADI (test yerine geçer; yayın öncesi değiştirilecekler listesinde).
