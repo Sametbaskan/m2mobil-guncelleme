@@ -1461,7 +1461,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798085356;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798096340;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -6229,18 +6229,22 @@ const AUTOP={72723:['Güneş Özütü (K)','hp',1000000,100000],72724:['Güneş 
 for(const v in AUTOP){ const [n,k,full,pr]=AUTOP[v];
   registerItem('m2i'+v,{name:n,icon:`m2/icon/${v}.webp`,slot:null,stack:false,price:pr,noSell:true,noDrop:v!=='72726'&&v!=='72730',auto:{k,full},
     desc:`Kullanınca etkinleşir: ${k==='hp'?'Can (HP)':'Mana (SP)'} azaldığında toplam ${fmt(full)} ${k==='hp'?'HP':'SP'} dolana kadar kendiliğinden doldurur. Tekrar kullanınca kapanır.`,
-    info:it=>{ const kal=full-(it.used|0); return [n,`<span style="color:${it.on?'#7fe07a':'#bbb'}">${it.on?'Etkin':'Etkin değil'}</span>`,`Kalan: ${fmt(kal)} / ${fmt(full)} (%${Math.floor(kal*100/full)})`,`Kullanınca etkinleşir: ${k==='hp'?'Can':'Mana'} azaldığında kendiliğinden doldurur. Tekrar kullanınca kapanır.`,'Satılamaz'+(v!=='72726'&&v!=='72730'?' · yere atılamaz':'')]; } }); }
+    info:it=>{ const kal=full-(it.used|0); return [n,`<span style="color:${it.on?'#7fe07a':'#bbb'}">${it.on?'Etkin':'Etkin değil'}</span>`,`Kalan: ${fmt(kal)} / ${fmt(full)} (%${Math.floor(kal*100/full)})`,`Kullanınca etkinleşir: ${k==='hp'?'Can':'Mana'} azaldığında kendiliğinden, saniyede en fazla %${AUTO_PCT} doldurur. Tekrar kullanınca kapanır.`,'Satılamaz'+(v!=='72726'&&v!=='72730'?' · yere atılamaz':'')]; } }); }
 function autoToggle(id,ref){ let i=ref&&ref.k==='inv'?ref.i:ref&&ref.k==='belt'?BELT0+ref.i:-1; if(i<0||!S.inv[i]||S.inv[i].id!==id){ i=S.inv.findIndex(x=>x&&x.id===id&&x.on); if(i<0) i=S.inv.findIndex(x=>x&&x.id===id); } if(i<0) return;
   const it=S.inv[i], A=ITEMS[id].auto;
   if(it.on){ it.on=false; say(`${ITEMS[id].name} kapatıldı.`,'c-sys'); }
   else { for(const x of S.inv) if(x&&x!==it&&x.on&&ITEMS[x.id]&&ITEMS[x.id].auto&&ITEMS[x.id].auto.k===A.k) x.on=false; it.on=true; say(`${ITEMS[id].name} etkinleştirildi.`,'c-sys'); SFX.pot(); }
   INVV++; saveGame(); renderMenu(true); }
-let AUTOT=0, AUTOFX={hp:0,sp:0};
-function autoPotTick(){ if(time-AUTOT<.25&&time>=AUTOT) return; AUTOT=time; if(S.dead||!playerGroup.userData.ready) return;
-  for(const k of ['hp','sp']){ const i=S.inv.findIndex(x=>x&&x.on&&ITEMS[x.id]&&ITEMS[x.id].auto&&ITEMS[x.id].auto.k===k); if(i<0) continue;
-    const it=S.inv[i], D=ITEMS[it.id], full=D.auto.full, mx=k==='hp'?maxHP():maxSP(); let amt=Math.floor(mx-(k==='hp'?S.hp:S.sp)); if(amt<=0) continue;
+/* AUTQ = POINT_HP_RECOVERY / POINT_SP_RECOVERY: iksir ve özütten gelen miktar burada bekler (ortak sınır), saniyede en çok Maks. HP/SP'nin AUTO_PCT'si (Metin2: %7, biz: %10) kadar cana/manaya geçer (char_affect.cpp UpdateAffect, 1 sn'lik olay) */
+let AUTOT=0, AUTOFX={hp:0,sp:0}; const AUTQ={hp:0,sp:0}, AUTO_PCT=10;
+function autoPotTick(){ if(S.dead||!playerGroup.userData.ready){ AUTQ.hp=AUTQ.sp=0; return; }
+  if(time-AUTOT<1&&time>=AUTOT) return; AUTOT=time-AUTOT<2&&time>=AUTOT?AUTOT+1:time;
+  for(const k of ['hp','sp']){ const mx=k==='hp'?maxHP():maxSP();
+    if(AUTQ[k]>0){ if(S[k]>=mx) AUTQ[k]=0; else { const v=Math.min(AUTQ[k],Math.max(1,Math.floor(mx*AUTO_PCT/100))); S[k]=Math.min(mx,S[k]+v); AUTQ[k]-=v; } }
+    const i=S.inv.findIndex(x=>x&&x.on&&ITEMS[x.id]&&ITEMS[x.id].auto&&ITEMS[x.id].auto.k===k); if(i<0) continue;
+    const it=S.inv[i], D=ITEMS[it.id], full=D.auto.full; let amt=Math.floor(mx-(S[k]+AUTQ[k])); if(amt<=0) continue;
     const avail=full-(it.used|0); if(avail>amt) it.used=(it.used|0)+amt; else { amt=avail; S.inv[i]=null; say(`${D.name} tükendi.`,'c-sys'); }
-    if(k==='hp') S.hp=Math.min(mx,S.hp+amt); else S.sp=Math.min(mx,S.sp+amt); INVV++;
+    AUTQ[k]+=amt; INVV++;
     if(time-AUTOFX[k]>3){ AUTOFX[k]=time; try{ m2fxC(k==='hp'?'drugup_red':'drugup_blue',{obj:playerGroup,follow:true,off:[0,0,0],yaw:0,dur:2}); }catch(_){} } } }
 const POTAP=k=>(k==='ATT_SPEED'&&uqOn(27102)?30:0)+(k==='MOV_SPEED'&&uqOn(27105)?40:0);
 /* beceri yardımcıları (item_names_tr 71001 / 71094) */
@@ -6849,8 +6853,8 @@ function skillCenter(front){ const t=skillFocus(); if(t) return {x:t.group.posit
 /* iksir kullan (u: 4 kırmızı / 5 mavi) — kısayol yuvasından ya da envanterden */
 function usePot(u){
   if(S.dead||!playerGroup.userData.ready||POTCD[u]>0) return;
-  if(u===4){ if(S.hp>=maxHP()) return; const pk=potPick(4,maxHP()-S.hp); if(!pk) return; const x=S.inv[pk.i]; if(--x.n<=0) S.inv[pk.i]=null; INVV++; const h=Math.min(pk.v,Math.round(maxHP()-S.hp)); S.hp=Math.min(maxHP(),S.hp+pk.v); popup('+'+h,P.pos.clone().setY(P.pos.y+2.2),'heal'); POTCD[4]=POT_CD; SFX.pot(); m2fxC('drugup_red',{obj:playerGroup,follow:true,off:[0,0,0],yaw:0,dur:2}); burst(P.pos.clone().setY(P.pos.y+1),0xff6a55,10,2,.6,.3,-1); return; }
-  if(u===5){ if(S.sp>=maxSP()) return; const pk=potPick(5,maxSP()-S.sp); if(!pk) return; const x=S.inv[pk.i]; if(--x.n<=0) S.inv[pk.i]=null; INVV++; const h=Math.min(pk.v,Math.round(maxSP()-S.sp)); S.sp=Math.min(maxSP(),S.sp+pk.v); popup('+'+h,P.pos.clone().setY(P.pos.y+2.2),'heal'); POTCD[5]=POT_CD; SFX.pot(); m2fxC('drugup_blue',{obj:playerGroup,follow:true,off:[0,0,0],yaw:0,dur:2}); burst(P.pos.clone().setY(P.pos.y+1),0x5a9aff,10,2,.6,.3,-1); return; }
+  if(u===4){ const need=maxHP()-(S.hp+AUTQ.hp); if(need<1) return; const pk=potPick(4,need); if(!pk) return; const x=S.inv[pk.i]; if(--x.n<=0) S.inv[pk.i]=null; INVV++; const h=Math.min(pk.v,Math.round(need)); AUTQ.hp+=h; popup('+'+h,P.pos.clone().setY(P.pos.y+2.2),'heal'); POTCD[4]=POT_CD; SFX.pot(); m2fxC('drugup_red',{obj:playerGroup,follow:true,off:[0,0,0],yaw:0,dur:2}); burst(P.pos.clone().setY(P.pos.y+1),0xff6a55,10,2,.6,.3,-1); return; }
+  if(u===5){ const need=maxSP()-(S.sp+AUTQ.sp); if(need<1) return; const pk=potPick(5,need); if(!pk) return; const x=S.inv[pk.i]; if(--x.n<=0) S.inv[pk.i]=null; INVV++; const h=Math.min(pk.v,Math.round(need)); AUTQ.sp+=h; popup('+'+h,P.pos.clone().setY(P.pos.y+2.2),'heal'); POTCD[5]=POT_CD; SFX.pot(); m2fxC('drugup_blue',{obj:playerGroup,follow:true,off:[0,0,0],yaw:0,dur:2}); burst(P.pos.clone().setY(P.pos.y+1),0x5a9aff,10,2,.6,.3,-1); return; }
 }
 function useSlot(i){
   if(PST.st>time) return;   // sersemken beceri yok
