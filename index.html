@@ -1461,7 +1461,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798158002;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798199624;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2008,7 +2008,7 @@ function m2fxPlay(cls,name,o={}){ const pk=M2FX.packs[cls]; if(!pk||!pk.fx[name]
       const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(sub.f[0]),3)); g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(sub.uv),2)); if(sub.ix) g.setIndex(sub.ix);   // sıkıştırılmış ağ: ortak köşeler + indeks
       const mesh=new THREE.Mesh(g,mat); mesh.frustumCulled=false; mesh.visible=false; mesh.renderOrder=5; I.root.add(mesh); I.ms.push({m,sub,e,mesh,g,gk:mk}); }); }
   (o.scn||scene).add(I.root); m2fxRoot(I); M2FX.live.push(I); return I; }
-const _m2e=new THREE.Vector3(), _m2u=new THREE.Vector3(), _m2n=new THREE.Matrix3(), _m2v=new THREE.Vector3(), _m2q=new THREE.Quaternion(), _m2m=new THREE.Matrix4(), _m2s=new THREE.Vector3();
+const _m2e=new THREE.Vector3(), _m2p=new THREE.Vector3(), _m2u=new THREE.Vector3(), _m2n=new THREE.Matrix3(), _m2v=new THREE.Vector3(), _m2q=new THREE.Quaternion(), _m2m=new THREE.Matrix4(), _m2s=new THREE.Vector3();
 const M2FX_ZUP=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);   // Metin2 kemik uzayı (Z yukarı) → efekt uzayı (x,z,−y)
 function m2fxRoot(I){ const o=I.o; let p=null;
   if(o.obj){ o.obj.updateMatrixWorld(true); if(o.full){ o.obj.matrixWorld.decompose(_m2v,_m2q,_m2s); I.root.position.copy(_m2v); I.root.quaternion.copy(_m2q); if(o.full==='m2') I.root.quaternion.multiply(M2FX_ZUP); } else { o.obj.getWorldPosition(I.root.position); I.root.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,o.yaw!==undefined?o.yaw:P.yaw); } }
@@ -2120,7 +2120,9 @@ function updateM2FX(dt,man){ if(!M2FX.live.length||(window.__m2fxManual&&!man)) 
         let rot=q.r0+q.ra*Math.PI/180;
         if(pp.str){ /* StretchEnable: kare hareket yönünde, boyu (1+ln(1+kare başına yol cm)) kat */ const lw=q.lw||(q.lw=_m2v.clone().addScaledVector(q.w?q.v:_m2u.copy(q.v).transformDirection(I.root.matrixWorld).multiplyScalar(q.v.length()*I.sc),-1/60));
           _m2u.copy(_m2v).sub(lw).applyMatrix3(_m2n.setFromMatrix4((I.o.cam||camera).matrixWorldInverse)); const Lw=Math.hypot(_m2u.x,_m2u.y,_m2u.z)/I.sc*(1/60)/Math.max(dt,1e-3);
-          if(Math.hypot(_m2u.x,_m2u.y)>1e-6){ rot=Math.atan2(-_m2u.x,_m2u.y); sy*=1+Math.log(1+Lw); } else rot=0; lw.copy(_m2v); }
+          /* aslında dörtgen 3B hareket yönünde uzanır: derine giden parça perspektifte kısalır, yön bakış ışınına dik bileşendir */
+          const L3=Math.hypot(_m2u.x,_m2u.y,_m2u.z), pv=_m2p.copy(_m2v).applyMatrix4((I.o.cam||camera).matrixWorldInverse), dz=Math.abs(pv.z)>.05?_m2u.z/pv.z:0, px=_m2u.x-pv.x*dz, py=_m2u.y-pv.y*dz, PL=Math.hypot(px,py);
+          if(PL>1e-6){ rot=Math.atan2(-px,py); sy*=(1+Math.log(1+Lw))*Math.max(.15,Math.min(1,PL/L3)); } else rot=0; lw.copy(_m2v); }
         const fk=Math.floor(q.age/Math.max(.01,pp.tad)); /* doku animasyonu: 0 yok · 1 ileri · 2 geri · 3 rastgele kare · 4 rastgele yön */
         const fr=nf>1?(pp.tat===0?q.f0:pp.tat===3?(fk?((q.id*31+fk*17)%nf):q.f0):(((q.f0+q.td*fk)%nf)+nf)%nf):0;
         const cr=m2c(pp.c.r,u,1), cg=m2c(pp.c.gr,u,1), cb=m2c(pp.c.b,u,1), ca=m2c(pp.c.a,u,1);
@@ -2135,7 +2137,7 @@ function updateM2FX(dt,man){ if(!M2FX.live.length||(window.__m2fxManual&&!man)) 
       if(tau<0||fi>=total2||I.stop){ M.mesh.visible=false; continue; } alive=true; fi%=nfr;
       if(M.sub.lp&&nfr>1){ const ft=Math.max(0,tau)/fd, w=ft-Math.floor(ft), a0=M.sub.f[fi], a1=M.sub.f[(fi+1)%nfr], A=M.g.attributes.position.array; for(let q=0;q<A.length;q++) A[q]=a0[q]+(a1[q]-a0[q])*w; M.g.attributes.position.needsUpdate=true; M.fi=fi; }   // seyreltilmiş ağ kareleri (fxpack_min lp): ara kare doğrusal
       else if(M.fi!==fi){ M.fi=fi; M.g.attributes.position.array.set(M.sub.f[fi]); M.g.attributes.position.needsUpdate=true; }
-      const u=fi/Math.max(1,nfr-1), a=(M.e.cf?M.e.cf[3]:1)*m2c(M.e.a,u,1)*Math.min(1,M.sub.vis[fi]>1?1:M.sub.vis[fi]);
+      const u=fi/Math.max(1,nfr-1), a=(M.e.cf?M.e.cf[3]:1)*m2c(M.e.a,u,1)*Math.min(1,M.sub.vis[fi]>1?1:M.sub.vis[fi])*(m.fo?Math.max(0,Math.min(1,(total2*fd-tau)/m.fo)):1);   // fo: ağın sonunda yumuşak sönme (sn)
       M.mesh.material.opacity=a; M.mesh.visible=a>.003;
       if(m.pos&&m.pos.length){ M.mesh.position.set(m2c(m.pos.map(r=>[r[0],r[1]]),tau,0),m2c(m.pos.map(r=>[r[0],r[2]]),tau,0),m2c(m.pos.map(r=>[r[0],r[3]]),tau,0)); } }
     if(!alive||I.t>I.max+3){ for(const S0 of I.ps){ S0.mesh.removeFromParent(); if(S0.ex) S0.ex.forEach(m=>m.removeFromParent()); let pl=M2POOL.pg.get(S0.N); if(!pl) M2POOL.pg.set(S0.N,pl=[]); if(pl.length<24) pl.push({g:S0.g,mesh:S0.mesh}); else S0.g.dispose(); }
@@ -6708,7 +6710,7 @@ function updateMuyeong(dt){ if(!uaV('MUYEONG')||S.dead) return; S.muyT=(S.muyT||
 function uCheck(id){ const M=m2sk(id); if(!M) return false;
   if(M.fl.includes('ATTACK')&&!M.fl.includes('SELFONLY')&&M.tr>0&&!uTarget(M)){ say(`${SKD[id].name}: menzilde hedef yok.`,'c-bad'); return false; } return true; }
 function uCast(sk,tgt){ const id=sk.id, D=USK[UJOB()][id+GSUF()]||USK[UJOB()][id], M=m2sk(id), a=actions[id]; if(!D||!M) return; FXL=skFx(id);
-  const t=M.tr>0?uTarget(M):tgt; if(t){ faceTarget(t); P.yaw=P.yawGoal; }
+  const t=!M.fl.includes('ATTACK')&&M.t==='NORMAL'&&isSam()?null:M.tr>0?uTarget(M):tgt; if(t){ faceTarget(t); P.yaw=P.yawGoal; }   // şaman güçlendirme/iyileştirme: kendine; yakındaki canavar hedef alınıp efekt onun üstünde çıkıyordu
   const dur=a?a.getClip().duration:D.dur; if(a) setAnim(id,.1);
   P.atk={t:0,dur,kind:'swing',hit:true,skill:id,clip:true,hitAt:1e9}; const me=P.atk, pk=UPK(); if(!M2FX.packs[pk]) m2fxLoad(pk);
   for(const e of D.ev) if(e.fx&&(e.type===1||e.type===10)) later(e.t,()=>{ if(!S.dead) uFx(e,t); });
@@ -7054,11 +7056,13 @@ function m2Fly(name,from,tgt,pt,spdCm,bomb,cb){ const I=M2FX.packs.nin?m2fxPlay(
   if(!I){ later(.2,()=>cb&&cb(pt?pt.clone():tgt?tgt.group.position.clone():from)); return; }
   I.o.home={tgt,pt:pt?pt.clone():null,v:spdCm*MSCALE,cb,bomb}; }
 const _m2z=new THREE.Vector3(0,0,1);
+/* zemine göre çizilmiş patlamalar (yer halkası 0 cm, sütun/buz 100-900 cm): merminin çarptığı göğüs hizasında değil hedefin ayak noktasında oynar; yoksa halka ve ışık sütunu havada asılı kalıyordu */
+const M2BOMB_GND=new Set(['noejeon_blow','noejeon_4_blow','pokroe_c','pokroe_4_boom','bipabu_4_blow']);
 function m2Home(I,dt){ const h=I.o.home, tp=new THREE.Vector3();
   if(h.tgt&&!h.tgt.dead){ tp.copy(h.tgt.group.position); tp.y+=(h.tgt.b?h.tgt.b.h:1.6)*h.tgt.T.scale*.55; h.pt=tp.clone(); } else if(h.pt) tp.copy(h.pt); else tp.copy(I.root.position);
   const at=h.p||(h.p=I.root.position.clone());   // yolun kendisi (dalgalanmasız)
   const d=tp.clone().sub(at), L=d.length(), st=h.v*dt;
-  if(L<=st+.05||I.t>4){ I.root.position.copy(tp); I.o.home=null; I.stop=true; if(h.bomb) m2fxPlay(I.cls,h.bomb,{at:tp.clone(),yaw:P.yaw}); try{ if(h.cb) h.cb(tp.clone()); }catch(e){ console.error(e); } }
+  if(L<=st+.05||I.t>4){ I.root.position.copy(tp); I.o.home=null; I.stop=true; if(h.bomb){ const bp=tp.clone(); if(M2BOMB_GND.has(h.bomb)) bp.y=h.tgt&&!h.tgt.dead?h.tgt.group.position.y:hAt(tp.x,tp.z); m2fxPlay(I.cls,h.bomb,{at:bp,yaw:P.yaw}); } try{ if(h.cb) h.cb(tp.clone()); }catch(e){ console.error(e); } }
   else { d.multiplyScalar(1/L); at.addScaledVector(d,st); I.root.position.copy(at); I.root.quaternion.setFromUnitVectors(_m2z,d);
     if(h.wv){ const [roll,per,amp]=h.wv; const off=new THREE.Vector3(0,1,0).applyAxisAngle(d,roll*Math.PI/180); I.root.position.addScaledVector(off,amp*MSCALE*Math.sin(2*Math.PI*I.t/per)); } }
   I.root.updateMatrixWorld(true); }
