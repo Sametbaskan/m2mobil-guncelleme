@@ -1461,7 +1461,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798096340;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798158002;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -8229,7 +8229,7 @@ function disposeObjs(list){ const sh=sharedPlantRes(); for(const o of list){ sce
    m2/<harita>/map.json: doku seti, alanlar (256 m), nesne yerleşimi, ağaç noktaları; terrain.bin: yükseklik u16 (131², 2 m), döşeme u8 (258², 1 m), su hücreleri, attr u8 (256², 1 m: 1 engel, 2 su, 4 güvenli bölge)
    Dünya koordinatı = Metin2 metre − (ox, oz): harita sahnenin ortasına oturur */
 const M2_DEF={m2a1:{dir:'m2/a1/',mdir:'m2/koy/',fxp:'koy',ox:512,oz:640,tlen:.8},m2b1:{dir:'m2/b1/',mdir:'m2/koy/',fxp:'koy',ox:512,oz:640,tlen:.8},m2c1:{dir:'m2/c1/',mdir:'m2/koy/',fxp:'koy',ox:512,oz:640,tlen:.8},
-  m2a3:{dir:'m2/a3/',ox:512,oz:512,tlen:.8},m2b3:{dir:'m2/b3/',ox:512,oz:512,tlen:.8},m2c3:{dir:'m2/c3/',ox:512,oz:512,tlen:.8},m2a2:{dir:'m2/a2/',ox:768,oz:768,tlen:.8},m2desert:{dir:'m2/desert/',ox:768,oz:768,tlen:.8,noTrees:1},m2snow:{dir:'m2/snow/',ox:768,oz:768,tlen:.8,noTrees:1},m2flame:{dir:'m2/flame/',ox:768,oz:768,tlen:.8,noTrees:1},m2fdung:{dir:'m2/fdung/',ox:384,oz:384,tlen:.8,noTrees:1},m2sd1:{dir:'m2/sd1/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1},m2sd2:{dir:'m2/sd2/',ox:512,oz:512,tlen:.8,noTrees:1,noGround:1},m2sd3:{dir:'m2/sd3/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[2092,2095]},m2dt:{dir:'m2/dt/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1091,1092,1093,8016,8017,8018,8019,1301,1302,1303,1305]},m2trent:{dir:'m2/trent/',ox:256,oz:256,tlen:.8},m2trent2:{dir:'m2/trent2/',ox:512,oz:512,tlen:.8},m2nd:{dir:'m2/nd/',ox:512,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[6101,6102,6103,6104,6105,6106,6107,6108,6109,6151,6191,8058,20399]},m2cd:{dir:'m2/cd/',ox:768,oz:768,tlen:.8},m2sk1:{dir:'m2/sk1/',ox:768,oz:768,tlen:.8,noTrees:1,noGround:1},m2sk2:{dir:'m2/sk2/',ox:768,oz:768,tlen:.8,noTrees:1,noGround:1},m2skb:{dir:'m2/skb/',ox:256,oz:256,tlen:.8,noTrees:1,noGround:1,xmob:[2493,2412,2413,2414]},m2bs:{dir:'m2/bs/',ox:384,oz:768,tlen:.8},m2mt:{dir:'m2/mt/',ox:512,oz:768,tlen:.8},m2dw:{dir:'m2/dw/',ox:896,oz:512,tlen:.8},m2hyd:{dir:'m2/hyd/',ox:384,oz:384,tlen:.8,noTrees:1,fxp:'hyd',xmob:[3950,3951,3952,3953,3954,3955,3956,3957,3958,3959,3960,3961,3962,3965,3401,3402,3404,3405,3601,3602,3603,3604,3605]},m2cry:{dir:'m2/cry/',ox:512,oz:512,tlen:.8,noTrees:1,fxp:'cry',xmob:[948,949,950,8411,8412,8413]},m2dc:{dir:'m2/dc/',ox:896,oz:896,tlen:.8,noTrees:1,xmob:[2501,2502,2503,2504,2505,2506,2507,2508,2509,2510,2511,2512,2513,2514,2591,2597,2598,8038,30111,30112,30113,30114,30115,30116,30117,30118,30119]},m2wb:{dir:'m2/wb/',ox:128,oz:256,tlen:.8}};   // tlen: zemin dokusu tekrar ölçeği (uScale 5 → ~5 m'de bir tekrar)
+  m2a3:{dir:'m2/a3/',ox:512,oz:512,tlen:.8},m2b3:{dir:'m2/b3/',ox:512,oz:512,tlen:.8},m2c3:{dir:'m2/c3/',ox:512,oz:512,tlen:.8},m2a2:{dir:'m2/a2/',ox:768,oz:768,tlen:.8},m2desert:{dir:'m2/desert/',ox:768,oz:768,tlen:.8,noTrees:1},m2snow:{dir:'m2/snow/',ox:768,oz:768,tlen:.8,noTrees:1},m2flame:{dir:'m2/flame/',ox:768,oz:768,tlen:.8,noTrees:1},m2fdung:{dir:'m2/fdung/',ox:384,oz:384,tlen:.8,noTrees:1,xmob:[6051,8057,6091]},m2sd1:{dir:'m2/sd1/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1},m2sd2:{dir:'m2/sd2/',ox:512,oz:512,tlen:.8,noTrees:1,noGround:1},m2sd3:{dir:'m2/sd3/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[2092,2095]},m2dt:{dir:'m2/dt/',ox:384,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1091,1092,1093,8016,8017,8018,8019,1301,1302,1303,1305]},m2trent:{dir:'m2/trent/',ox:256,oz:256,tlen:.8},m2trent2:{dir:'m2/trent2/',ox:512,oz:512,tlen:.8},m2nd:{dir:'m2/nd/',ox:512,oz:384,tlen:.8,noTrees:1,noGround:1,xmob:[6101,6102,6103,6104,6105,6106,6107,6108,6109,6151,6191,8058,20399]},m2cd:{dir:'m2/cd/',ox:768,oz:768,tlen:.8},m2sk1:{dir:'m2/sk1/',ox:768,oz:768,tlen:.8,noTrees:1,noGround:1},m2sk2:{dir:'m2/sk2/',ox:768,oz:768,tlen:.8,noTrees:1,noGround:1},m2skb:{dir:'m2/skb/',ox:256,oz:256,tlen:.8,noTrees:1,noGround:1,xmob:[2493,2412,2413,2414]},m2bs:{dir:'m2/bs/',ox:384,oz:768,tlen:.8},m2mt:{dir:'m2/mt/',ox:512,oz:768,tlen:.8},m2dw:{dir:'m2/dw/',ox:896,oz:512,tlen:.8},m2hyd:{dir:'m2/hyd/',ox:384,oz:384,tlen:.8,noTrees:1,fxp:'hyd',xmob:[3950,3951,3952,3953,3954,3955,3956,3957,3958,3959,3960,3961,3962,3965,3401,3402,3404,3405,3601,3602,3603,3604,3605]},m2cry:{dir:'m2/cry/',ox:512,oz:512,tlen:.8,noTrees:1,fxp:'cry',xmob:[948,949,950,8411,8412,8413]},m2dc:{dir:'m2/dc/',ox:896,oz:896,tlen:.8,noTrees:1,xmob:[2501,2502,2503,2504,2505,2506,2507,2508,2509,2510,2511,2512,2513,2514,2591,2597,2598,8038,30111,30112,30113,30114,30115,30116,30117,30118,30119]},m2wb:{dir:'m2/wb/',ox:128,oz:256,tlen:.8}};   // tlen: zemin dokusu tekrar ölçeği (uScale 5 → ~5 m'de bir tekrar)
 const M2D={}; let M2CUR=null;
 const isM2=id=>!!M2_DEF[id];
 /* aynı malzemeyi kullanan model parçaları tek geometride birleşir (görüntü aynı, çizim çağrısı azalır: yeni köy binalarında 12–32 parça → malzeme sayısı) */
@@ -8274,10 +8274,30 @@ async function loadM2(id){
   await Promise.all([...new Set(REG.map(r=>r[0]).concat(c.xmob||[]).map(v=>M2MOB[v]&&M2MOB[v].tx).filter(t=>t&&!M2STEX[t]))].map(t=>new THREE.TextureLoader().loadAsync('m2/mob/'+t+'.webp').then(x=>{ x.flipY=false; x.colorSpace=THREE.SRGBColorSpace; M2STEX[t]=x; }).catch(e=>console.warn('[M2] taş dokusu: '+t,e))));
   const STV=REG.map(r=>r[0]).filter(v=>M2STONE_GRP[v]).flatMap(v=>M2STONE_GRP[v].flatMap(g=>g[1])).concat(c.xmob||[]);   // taşların çağırdığı canavarlar + haritanın sonradan çağırdığı (ör. Barones'in ini)
   await Promise.all([...new Set(REG.map(r=>r[0]).concat(STV).map(v=>M2MOB[v]&&M2MOB[v].m).filter(m=>m&&!M2MOBG[m]))].map(async m=>{ try{ M2MOBG[m]=await GL.loadAsync('m2/mob/'+m+'.glb'); }catch(e){ console.warn('[M2] canavar modeli yüklenemedi: '+m,e); } }));
-  const D=M2D[id]={id,c,M,bin:BIN,NPC,npcM,regen:REG,TA,tileT,shdT,tsc,hgt,HW,attr,GW,GH,models,matC};
+  const mobV=REG.map(r=>r[0]).concat(STV).map(v=>M2MOB[v]).filter(Boolean), mobM=new Set(mobV.map(d=>d.m)), mobT=new Set(mobV.map(d=>d.tx).filter(Boolean));
+  const D=M2D[id]={id,c,mobM,mobT,M,bin:BIN,NPC,npcM,regen:REG,TA,tileT,shdT,tsc,hgt,HW,attr,GW,GH,models,matC};
   console.info('[M2] '+M.map+' verisi: '+M.areas.length+' alan, '+names.length+' model, '+M.objs.length+' nesne, '+M.trees.length+' ağaç noktası ('+Math.round(performance.now()-t0)+' ms)');
   return D;
 }
+/* bellek: gezilen her haritanın zemini, binaları, NPC'leri ve canavar modelleri sonsuza dek hafızada kalıyordu (7 haritada 1,7 → 3,8 GB). Yeni harita yüklenmeden önce, bulunulan harita dışındakiler
+   ekran kartından ve hafızadan atılır; böylece hep en çok iki harita (şimdiki + bir önceki) tutulur, bir önceki haritaya dönüş yeniden yükleme istemez. Görüntüye etkisi yoktur: atılan harita dönüşte aynı dosyalardan kurulur. */
+function m2Evict(keepIds){ try{
+  const keep=new Set(keepIds), gone=Object.keys(M2D).filter(k=>!keep.has(k)&&M2D[k]!==M2CUR); if(!gone.length) return;
+  const geo=new Set(), mat=new Set(), tex=new Set();
+  const addM=m=>{ for(const q of [].concat(m||[])) if(!mat.has(q)){ mat.add(q); for(const k in q){ const t=q[k]; if(t&&t.isTexture) tex.add(t); } } };
+  const addG=gl=>gl&&gl.scene.traverse(o=>{ if(o.geometry) geo.add(o.geometry); if(o.material) addM(o.material); });
+  for(const k of gone){ const D=M2D[k]; delete M2D[k]; tex.add(D.TA).add(D.tileT).add(D.shdT);
+    for(const L of Object.values(D.models)) for(const p of L){ geo.add(p.geo); addM(p.mat); }
+    for(const [m0,m1] of D.matC){ addM(m0); addM(m1); }
+    for(const gl of Object.values(D.npcM)) addG(gl); }
+  const mk=new Set(), tk=new Set(); for(const D of Object.values(M2D)){ D.mobM.forEach(m=>mk.add(m)); D.mobT.forEach(t=>tk.add(t)); }
+  const off=[]; for(const m of Object.keys(M2MOBG)) if(!mk.has(m)){ addG(M2MOBG[m]); delete M2MOBG[m]; off.push(m); }
+  for(const t of Object.keys(M2STEX)) if(!tk.has(t)){ tex.add(M2STEX[t]); delete M2STEX[t]; }
+  for(const g of geo) g.dispose(); for(const m of mat) m.dispose();
+  for(const t of tex){ t.dispose(); const im=t.image; if(im&&im.close) im.close(); }
+  const J=M2S.j; if(J&&J.mob){ const fs=m=>Object.values(J.mob[m]||{}).flatMap(L=>(L||[]).map(x=>x[1])), use=new Set(Object.keys(M2MOBG).flatMap(fs)); for(const f of off.flatMap(fs)) if(/^monster/.test(f)&&!use.has(f)) delete M2S.buf[f]; }   // atılan canavarların çözülmüş sesleri
+  console.info('[Bellek] '+gone.join(', ')+' bırakıldı ('+off.length+' canavar modeli, '+tex.size+' doku)');
+}catch(e){ console.warn('[Bellek] temizlik atlandı:',e); } }
 let BRG=null;
 /* köprü üstü: (x,z) noktasında, karakterin şu anki yüksekliğinin en fazla 0.7 m üstündeki en yüksek köprü yüzeyi (yoksa -Infinity) */
 function bridgeY(x,z,y0){ if(!BRG) return -Infinity; const L=BRG.G.get(Math.floor(x/4)+','+Math.floor(z/4)); if(!L) return -Infinity; let best=-Infinity;
@@ -8657,7 +8677,7 @@ function m2Lod(dt){ m2LodT-=dt; if(m2LodT>0) return; m2LodT=.25; const px=P.pos.
   for(const t of M2TER){ const d=Math.hypot(t.x-px,t.z-pz), lv=d<l1?0:d<l2?1:2; if(lv!==t.lv){ t.lv=lv; t.ms.geometry=t.L[lv]; } }
   const fs=coarse?70:100; for(const o of M2OBJ){ const d=Math.hypot(o.c.x-px,o.c.z-pz)-o.r; o.im.visible=d<(o.sm?fs:far); } }   // küçük süs nesneleri (nilüfer yaprağı, fıçı, kutu, ot; yarıçap < 2,2 m) sis içinde 70 m'den (telefon) uzakta çizilmez
 function m2NpcsOff(){
-  for(const n of M2NPCU){ scene.remove(n.g); n.tag.remove(); n.hit.geometry.dispose(); n.md.mx.stopAllAction(); }
+  for(const n of M2NPCU){ scene.remove(n.g); freeSkel(n.g); n.tag.remove(); n.hit.geometry.dispose(); n.md.mx.stopAllAction(); }
   M2NPCU.length=0; m2TrNPC=null; if(M2NPC_SAVE){ npcs.splice(0,npcs.length,...M2NPC_SAVE.npcs); smithNPC=M2NPC_SAVE.smith; transNPC=M2NPC_SAVE.trans; M2NPC_SAVE=null; } }
 function leaveM2(old){
   const keep=new Set(); for(const ps of Object.values(M2CUR?M2CUR.models:{})) for(const p of ps) keep.add(p.geo);
@@ -9184,6 +9204,7 @@ async function travelTo(id,opt={}){
   for(const k in keys) keys[k]=false;
   await wait(430); const t0=performance.now();
   try{
+    m2Evict([from,id]);
     if(MAPS[id].m2) await loadM2(id);
     leaveMap(); enterMap(id);
     { const sp=MAPS[id].spawn; placePlayer(sp.x,sp.z,sp.yaw); }
@@ -9419,7 +9440,7 @@ function respawn(m){
   let x=m.home.x,z=m.home.z; if(Math.hypot(x-P.pos.x,z-P.pos.z)<12){ m.respT=m.st=0; m.dead=true; m.respT=6; m.st=0; return; }
   m.group.position.set(x,hAt(x,z),z); m.group.rotation.set(0,m.yaw,0); m.group.scale.setScalar(m.T.scale*(m.sk||1)); m.st=0; if(m.b.fx){ fxReset(m.b.fx); if(m.b.fx.lfx) mobLoopFx(m); if(isStoneM(m)&&m.b.fx.snd&&Math.hypot(x-P.pos.x,z-P.pos.z)<60) m2MobFx(m.b.fx,'spawn'); }
 }
-function removeMob(m){ mobLoopStop(m); if(m.smkI) stnFxStop(m); m.gone=true; scene.remove(m.group); freeSkel(m.group); m.tag.remove(); mobs.splice(mobs.indexOf(m),1); mobHits.splice(mobHits.indexOf(m.hit),1); if(P.target===m) P.target=null; }
+function removeMob(m){ mobLoopStop(m); if(m.smkI) stnFxStop(m); m.gone=true; scene.remove(m.group); freeSkel(m.group); { const sb=m.b.fx&&m.b.fx.stoneBake; if(sb) for(const q of sb.baked) q.geometry.dispose(); } m.tag.remove(); mobs.splice(mobs.indexOf(m),1); mobHits.splice(mobHits.indexOf(m.hit),1); if(P.target===m) P.target=null; }
 
 function updateDrops(dt){ for(const d of drops){ d.age+=dt; const k=clamp(d.age/.5,0,1); d.g.position.x=lerp(d.g.position.x,d.x,.2); d.g.position.z=lerp(d.g.position.z,d.z,.2); const gy=hAt(d.g.position.x,d.g.position.z)+.02; d.g.position.y=lerp(d.y0,gy,k*k)+(k>=1?0:Math.sin(k*3.14)*.8); if(k>=1) dropFx(d); if(d.age>90){ if(d.fx) d.fx.stop=true; scene.remove(d.g); drops.splice(drops.indexOf(d),1); dropHits.splice(dropHits.indexOf(d.hit),1); break; } } dropTags(); }
 
