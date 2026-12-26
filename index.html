@@ -1523,7 +1523,7 @@ body.mktr #tgd{visibility:hidden}
     <p class="gfxnote">Seçtiğin gökyüzüne göre güneş, ortam ışığı ve sis rengi de değişir. Zindan ve mağaralarda uygulanmaz.</p>
     <div class="gfxopts" style="margin-top:8px"></div>
     <div class="gfxopts" style="margin-top:8px"><button id="sfxBtn"><b>Efekt sesleri: Açık</b><small>Savaş, canavar, adım ve arayüz sesleri (Metin2)</small></button><button id="bgmBtn"><b>Müzik: Açık</b><small>Metin2 müziği</small></button></div>
-    <div class="gfxopts" style="margin-top:8px"><button id="perfBtn"><b>Performans paneli: Kapalı</b><small>FPS, kare süresi, çizim çağrısı, üçgen, doku, ışık/gölge, animasyon sayıları</small></button></div>
+    <div class="gfxopts" style="margin-top:8px"><button id="cimBtn"><b>Çim ve çiçekler: Açık</b><small>Karakterin çevresindeki çim öbekleri. Düşük grafikte kapalıdır</small></button><button id="perfBtn"><b>Performans paneli: Kapalı</b><small>FPS, kare süresi, çizim çağrısı, üçgen, doku, ışık/gölge, animasyon sayıları</small></button></div>
     <p class="gfxnote" id="gfxNote">Gölge ve çözünürlük hemen değişir. Ağaç/kaya sayısı haritaya yeniden girince uygulanır.</p></div>
   <div id="shop" class="win panel fr hidden"><h2><span id="shopTitle" style="display:none">Tüccar Han</span> <span class="x" data-close="shop"><img data-ui="close" alt=""></span></h2><div id="shopMain">
     <div class="row"><span>Kırmızı İksir(K) <small>300 HP</small></span><button class="btn" data-buy="red">30 Yang</button></div>
@@ -1559,7 +1559,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798240200;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798270207;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2862,8 +2862,14 @@ const NET_URL='';   // yayın sunucusu adresi (ör. wss://sunucu.example.com/ws)
 const NET_MAXVIS=25;
 const NET={visT:0,ws:null,on:false,id:0,gm:false,url:'',tok:'',want:false,retry:0,retryT:0,map:'',sendT:0,lookT:0,last:null,look:'',pl:new Map(),err:'',told:false,count:0};
 let NET_CFG=null;   // sunucu.json: {"url":"wss://…/ws"} — adres değişince yalnız bu dosya oyun içi güncellemeyle gider, yeni APK gerekmez
+/* deneme sunucusu: sunucu.json {"url":"","deneme":"wss://…/ws"} — yalnız sohbete /deneme yazan telefonda açılır. Karakterin KOPYASI ayrı anahtarda tutulur, asıl kayda dokunulmaz. url dolunca (herkese açılış) etkisizdir. */
+const denemeOn=()=>{ try{ return localStorage.getItem('drakon.deneme')==='1'&&!(NET_CFG&&NET_CFG.url); }catch(e){ return false; } };
+const denemeSet=v=>{ try{ v?localStorage.setItem('drakon.deneme','1'):localStorage.removeItem('drakon.deneme'); }catch(e){} };
+const saveKey=(uid,cid)=>'valkor.v1.'+uid+'.'+cid+(denemeOn()?'.deneme':'');
+async function denemeKomut(){ let son=true; if(denemeOn()){ son=false; saveGame(); netSave(true); say('Deneme sunucusundan çıkılıyor, kendi karakterine dönüyorsun…','c-xp'); }
+  else { await netCfg(); if(NET_CFG.url||!NET_CFG.deneme){ say('Şu an açık bir deneme sunucusu yok.','c-bad'); return; } saveGame(); cloudPush(true); say('Deneme sunucusuna geçiliyor. Karakterinin bir kopyasıyla oynayacaksın; asıl kaydın değişmez.','c-xp'); } setTimeout(()=>{ denemeSet(son); safe(()=>localStorage.removeItem('drakon.den0')); started=false; location.reload(); },1800); }   // bayrak yalnız yenilemeden hemen önce değişir: açık oyundaki kayıt yanlış yere gitmez
 async function netCfg(){ if(NET_CFG) return NET_CFG; try{ const r=await fetch('sunucu.json',{cache:'no-store'}); NET_CFG=r.ok?await r.json():{}; }catch(e){ NET_CFG={}; } return NET_CFG; }
-function netUrl(){ let u=(NET_CFG&&NET_CFG.url)||NET_URL; try{ const q=new URLSearchParams(location.search).get('srv'); if(q) u=q; else u=localStorage.getItem('drakon.srv')||u; }catch(e){} return u; }
+function netUrl(){ let u=(NET_CFG&&NET_CFG.url)||NET_URL||(denemeOn()&&NET_CFG&&NET_CFG.deneme)||''; try{ const q=new URLSearchParams(location.search).get('srv'); if(q) u=q; else u=localStorage.getItem('drakon.srv')||u; }catch(e){} return u; }
 async function netToken(){ try{ const d=new URLSearchParams(location.search).get('dev')||localStorage.getItem('drakon.dev'); if(d) return 'dev:'+d; }catch(e){}   // dev: yalnız test sunucusunda (DEV_AUTH=1) geçerli; gerçek sunucu reddeder
   if(CLOUD.uid){ const A=await cloudMod(); if(A.idToken) return await A.idToken(); } return null; }
 const netEq=()=>{ const o={}; for(const k of ['armor1','w1','cbody','cwpn']){ const it=S.eq&&S.eq[k]; if(it&&it.id) o[k]=it.id; } return o; };
@@ -2874,7 +2880,7 @@ function netSave(force){ if(!started||!NET.on||!NET.ws||NET.ws.readyState!==1) r
   const d=safe(()=>localStorage.getItem(SAVEKEY)); if(!d) return; CLOUD.dirty=false; NSV.last=performance.now(); netSend({t:'save',d}); }
 function netSaveRej(m){ console.warn('[Çevrimiçi]',m.m); say(m.m,'c-bad');
   if(m.d){ safe(()=>localStorage.setItem(SAVEKEY,m.d)); try{ loadGame(); INVV++; refreshPlate(true); renderMenu&&renderMenu(true); }catch(e){} CLOUD.dirty=false; }
-  else { safe(()=>localStorage.removeItem(SAVEKEY)); setTimeout(()=>location.reload(),1500); } }
+  else { safe(()=>localStorage.removeItem(SAVEKEY)); if(denemeOn()){ safe(()=>localStorage.setItem('drakon.den0','1')); alert('Karakterinin kopyası deneme sunucusuna alınamadı: '+(m.m||'')+'\n\nDenemeye 1. seviyeden yeni başlayacaksın. Asıl karakterin duruyor. (Bu yazının ekran görüntüsünü Claude\'a at.)'); } setTimeout(()=>location.reload(),1500); } }
 /* Sunucunun yaptığı eşya/yang değişimi (ticaret, pazar): fark oyuna işlenir. Eşya yerinde değilse ya da sürüm atlamışsa sunucudaki kayıt yüklenir. */
 function netOp(m){ if(m.rev<=(S.rev|0)) return; const fail=()=>{ netSend({t:'resync'}); }; if(m.rev!==(S.rev|0)+1){ fail(); return; }
   const inv=S.inv.slice(0,BELT0).map(x=>x?{...x}:null), bak=S.inv;
@@ -2889,11 +2895,11 @@ async function netConnect(){ if(!NET.want) return; let tok=null; try{ tok=await 
   let ws; try{ ws=new WebSocket(NET.url); }catch(e){ netRetry(); return; } NET.ws=ws;
   ws.onopen=()=>{ netSend({t:'hello',v:1,tok,cid:CLOUD.cid||'',n:S.name,c:HERO_PICK,s:/kad|nink|samk|surak/.test(HERO_PICK)?1:0,lv:S.lvl,k:S.king|0,map:curMapId(),x:P.pos.x,z:P.pos.z,y:P.yaw,eq:netEq(),bw:OPT.bw?1:0,bx:OPT.bx?1:0,rev:S.rev|0}); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(x){ return; } try{ netMsg(m); }catch(x){ console.warn('[Çevrimiçi]',x); } };
-  ws.onclose=e=>{ const was=NET.on; NET.on=false; NET.ws=null; document.body.classList.remove('neton'); netClear(); if([4001,4002,4004,4007,4008,4009].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
+  ws.onclose=e=>{ const was=NET.on; NET.on=false; NET.ws=null; document.body.classList.remove('neton'); netClear(); if([4001,4002,4004,4007,4008,4009,4010].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
   ws.onerror=()=>{}; }
 function netRetry(){ if(!NET.want) return; NET.retry=Math.min(6,NET.retry+1); clearTimeout(NET.retryT); NET.retryT=setTimeout(netConnect,[0,3,5,10,20,30,60][NET.retry]*1000); }
 function netMsg(m){ switch(m.t){
-  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.gm=!!m.gm; NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`Sunucuya bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık (/duyuru metin)':''}`,'c-xp'); return;
+  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.gm=!!m.gm; NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`${denemeOn()?'DENEME sunucusuna':'Sunucuya'} bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık (/duyuru metin)':''}`,'c-xp'); return;
   case 'snap': netClear(); for(const p of m.l) netAdd(p); return;
   case 'add': netAdd(m.p); return;
   case 'rm': netDel(m.id); return;
@@ -2913,7 +2919,7 @@ function netMsg(m){ switch(m.t){
   case 'ob': obMsg(m); return;
   case 'sync': if(m.d) netSaveRej({m:'Envanterin sunucuyla eşitlendi.',d:m.d}); return;
   case 'flush': saveGame(); { const d=safe(()=>localStorage.getItem(SAVEKEY)); if(d){ CLOUD.dirty=false; NSV.last=performance.now(); netSend({t:'save',d,k:m.k}); } } return;
-  case 'err': say(m.m,'c-bad'); if(ONLINE&&['ban','cid','dup','name'].includes(m.e)){ started=false; setTimeout(()=>{ alert(m.m); location.reload(); },300); } return; } }
+  case 'err': say(m.m,'c-bad'); if(ONLINE&&['ban','cid','dup','name','deneme'].includes(m.e)){ started=false; setTimeout(()=>{ alert(m.m); location.reload(); },300); } return; } }
 /* uzak oyuncu: seçim ekranının sınıf modeli (pvJson + buildBrute) + giydirme (pvDress); klipler sınıf başına bir kez yüklenir */
 const RPC={};
 function rpClips(c){ return RPC[c]||(RPC[c]=pvJson(c).then(async J=>{ if(!J) return null; const get=f=>fetch(`models/${c}/${f}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -2955,7 +2961,7 @@ function netUpdate(dt){ if(!NET.want){ if(!NET.told&&S&&S.name&&MAP){ NET.told=t
     tagSet(r.lbl,vis?s:null); if(r.bub) tagSet(r.bub,vis&&time<r.bubT?{x:s.x,y:s.y-17}:null); }
   pzTick(dt); }
 
-function chatSend(){ const el=$('chatIn'), v=el.value.trim().slice(0,80); el.value=''; if(!v) return;
+function chatSend(){ const el=$('chatIn'), v=el.value.trim().slice(0,80); el.value=''; if(!v) return; if(/^\/deneme$/i.test(v)){ denemeKomut(); return; }
   const ch=(CHTAB==='all'||CHTAB==='sys')?'normal':CHTAB;
   if(ch==='group'){ say('Bir grupta değilsin.','c-bad'); return; }
   if(ch==='guild'&&!S.guild){ say('Bir loncaya üye değilsin.','c-bad'); return; }
@@ -3416,17 +3422,18 @@ function resetStats(){ let refund=0; const B=baseStat(); for(const k in BASESTAT
 const CLOUD={A:null,uid:null,cid:null,dirty:false,last:-1e9,busy:false,ok:null,err:'',told:false,lastOk:0};
 async function cloudMod(){ if(!CLOUD.A) CLOUD.A=await import('./auth/auth-service.js'); return CLOUD.A; }
 let ONLINE=false;   // sunucu.json'da adres varsa: yalnız çevrimiçi; kayıt sunucudadır (telefondaki yalnız kopya), hediye/deneme eşyaları verilmez
-window.__cloudPre=async(uid,cid)=>{ const key='valkor.v1.'+uid+'.'+cid;
-  await netCfg(); const su=netUrl();
+window.__cloudPre=async(uid,cid)=>{ await netCfg(); if(denemeOn()&&!NET_CFG.deneme) denemeSet(false);   // deneme bitmiş: asıl kayda dön
+  const den=denemeOn(), key=saveKey(uid,cid), su=netUrl();
   if(su){ ONLINE=true; const blk=m=>Object.assign(new Error(m),{block:1});
     let tok=null; try{ const d=new URLSearchParams(location.search).get('dev')||localStorage.getItem('drakon.dev'); if(d) tok='dev:'+d; }catch(e){}
     if(!tok){ try{ const A=await cloudMod(); tok=A.idToken?await A.idToken():null; }catch(e){} }
-    if(!tok) throw blk('Sunucu girişi yapılamadı. Çıkış yapıp tekrar giriş yap.');
+    const dn=m=>{ if(den){ denemeSet(false); ONLINE=false; } return blk(m+(den?'. Deneme kapatıldı: tekrar Başla\'ya basarsan kendi karakterinle devam edersin.':'')); };   // deneme sunucusuna girilemezse oyuncu dışarıda kalmasın
+    if(!tok) throw dn('Sunucu girişi yapılamadı. Çıkış yapıp tekrar giriş yap');
     const hu=su.replace(/^ws/,'http').replace(/\/ws\/?$/,'')+'/kayit'; let r, j;
     try{ r=await Promise.race([fetch(hu,{method:'POST',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({cid})}),new Promise((_,no)=>setTimeout(()=>no(new Error('zaman aşımı')),10000))]); j=await r.json(); }
-    catch(e){ throw blk('Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.'); }
-    if(!r.ok) throw blk(j&&j.m||'Sunucu girişi reddetti.');
-    try{ if(j.d){ JSON.parse(j.d); localStorage.setItem(key,j.d); } else localStorage.removeItem(key); }catch(e){ throw blk('Kayıt okunamadı.'); }
+    catch(e){ throw dn('Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene'); }
+    if(!r.ok) throw dn(j&&j.m||'Sunucu girişi reddetti');
+    try{ if(j.d){ JSON.parse(j.d); localStorage.setItem(key,j.d); } else if(den){ const a=localStorage.getItem('drakon.den0')==='1'?null:localStorage.getItem('valkor.v1.'+uid+'.'+cid); if(a){ const o=JSON.parse(a); o.rev=0; localStorage.setItem(key,JSON.stringify(o)); } else localStorage.removeItem(key); } else localStorage.removeItem(key); }catch(e){ throw dn('Kayıt okunamadı'); }   // denemede ilk giriş: telefondaki karakterin kopyası
     CLOUD.ok=true; return true; }
   try{ const A=await cloudMod(); const r=await Promise.race([A.loadSave(uid,cid),new Promise((_,no)=>setTimeout(()=>no(new Error('zaman aşımı')),8000))]);
     const loc=safe(()=>JSON.parse(localStorage.getItem(key)||'null')), lt=(loc&&+loc.t)||0;
@@ -7772,6 +7779,7 @@ $('gfxOpts').addEventListener('click',e=>{ const b=e.target.closest('button[data
 $('gfxw').addEventListener('pointerdown',e=>e.stopPropagation());
 setTimeout(()=>{ const so=$('skyOpts'); so.innerHTML='<button data-sky="klasik"><b>Klasik</b><small>Oyunun eski gökyüzü</small></button>'+Object.entries(SKYP).map(([k,v])=>`<button data-sky="${k}" style="--skth:url(m2/sky/${k}/th.webp)"><b>${v.n}</b></button>`).join('');
   so.addEventListener('click',e=>{ const b=e.target.closest('button[data-sky]'); if(!b) return; skySet(b.dataset.sky); say('Gökyüzü: '+b.querySelector('b').textContent+(SKY_IN.has(MAP.id)?' — kapalı mekânda değil, dışarıda görünür.':'.')); }); skyMark(); },0);   // SKYP aşağıda tanımlı: yükleme bitince kur
+{ const cb=$('cimBtn'), mk=()=>{ cb.querySelector('b').textContent='Çim ve çiçekler: '+(CIM.on?'Açık':'Kapalı'); }; cb.addEventListener('click',()=>{ CIM.on=!CIM.on; try{ localStorage.setItem('m2.cim',CIM.on?'1':'0'); }catch(e){} CIM.key=''; mk(); }); setTimeout(mk,0); }
 { const pb=$('perfBtn'), mark=()=>{ pb.querySelector('b').textContent='Performans paneli: '+(PERF.on?'Açık':'Kapalı'); }; pb.addEventListener('click',()=>{ perfSet(!PERF.on); mark(); }); setTimeout(mark,0); }
 $('mountBtn').addEventListener('click',e=>{ e.stopPropagation(); if(started) toggleMount(); });
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
@@ -8581,6 +8589,7 @@ function skyApply(id){ const k=SKYSEL; if(k==='klasik'||!SKYP[k]||SKY_IN.has(id)
   sun.color.copy(nrm(E.d)).lerp(new THREE.Color(0xffe9c2),.25); sun.intensity=SUN0*Math.max(.15,Math.min(1.15,ld));
   hemi.color.copy(nrm(E.a)); hemi.intensity=1.3*Math.max(.5,Math.min(1.15,la));   // gece/akşamda bile oynanabilir aydınlık (en az %50)
   hemi.groundColor.set(0x5a6a38).multiply(nrm(E.a)).multiplyScalar(Math.max(.55,Math.min(1.1,la)));
+  { const k=1-.17*clamp((ld-.65)/.3,0,1); sun.intensity*=k; hemi.intensity*=k; }   // güneşli gökyüzleri Klasik'ten (haritanın kendi Metin2 ışığı) parlak olmasın; karanlık olanlar daha da kararmaz
   scene.fog.color.setRGB(E.f[0],E.f[1],E.f[2],THREE.SRGBColorSpace); }
 function skySet(k){ SKYSEL=k; try{ localStorage.setItem('valkor_sky',k); }catch(e){} if(typeof MAP!=='undefined'&&MAP) setAtmos(MAP.id); skyMark(); }
 function skyMark(){ document.querySelectorAll('#skyOpts button').forEach(b=>b.classList.toggle('on',b.dataset.sky===SKYSEL)); }
@@ -8710,7 +8719,7 @@ vec3 m2Tx(float id,vec2 p){ return texture(m2Ta,vec3(p*m2Tsc[int(id)]/m2Len,id-1
 float m2Id(vec2 c){ c=clamp(c,vec2(0.),m2Sz-1.); return floor(texelFetch(m2Tile,ivec2(c),0).r*255.+.5); }`)
       .replace('#include <map_fragment>',`{ vec2 p=vM2+m2Off, t=p-.5, f=fract(t), b=floor(t); float i00=m2Id(b),i10=m2Id(b+vec2(1,0)),i01=m2Id(b+vec2(0,1)),i11=m2Id(b+vec2(1,1));
   vec3 c=m2Tx(i00,p)*(1.-f.x)*(1.-f.y)+m2Tx(i10,p)*f.x*(1.-f.y)+m2Tx(i01,p)*(1.-f.x)*f.y+m2Tx(i11,p)*f.x*f.y;
-  float s=texture2D(m2Shd,p/m2Sz).r; diffuseColor.rgb*=c*mix(.62,1.05,s); }`); };
+  float s=texture2D(m2Shd,p/m2Sz).r; diffuseColor.rgb*=c*mix(.6,.91,s); }`); };   // .91: güneşteki zemin ekranda dokunun kendi renginde çıksın (Metin2: doku × 1); film tonlaması parlak tonları yükselttiği için 1'in altında
   m.customProgramCacheKey=()=>'m2terr'; return m; }
 function buildM2Map(id){
   const D=M2CUR=M2D[id], {M,c}=D, b0=new Set(scene.children), CH=64, mat=m2TerrainMat(D);
@@ -8757,7 +8766,7 @@ function buildM2Map(id){
     const by={}; for(const [crc,x,y,z,rz] of M.trees){ const nm=T[crc%T.length]; if(!nm) continue; const t=PLANTS.T[nm], hh=8.5+((crc*7919)%100)/100*3.5; (by[nm]=by[nm]||[]).push({x:x-c.ox,y:y-.15,z:z-c.oz,r:THREE.MathUtils.degToRad(rz)+crc,s:hh/Math.max(t.h,1)}); nTree++; }
     for(const nm in by) addPlantSet(nm,by[nm],coarse?150:210,true); }
   else console.warn('[M2] bitki paketi hazır değil: ağaçlar atlandı');
-  m2Npcs(D); m2RegenInit(D); if(id==='m2fdung') fdSync(); if(id==='m2cry') crySync(); if(id==='m2hyd') hySync(); mapFxInit(D);
+  m2Npcs(D); m2RegenInit(D); if(id==='m2fdung') fdSync(); if(id==='m2cry') crySync(); if(id==='m2hyd') hySync(); mapFxInit(D); cimInit(D);
   MAPS[id].objs=scene.children.filter(o=>!b0.has(o)&&o!==terrain&&!o.userData.m2npc);
   console.info('[Harita] '+MAPS[id].name+' kuruldu: '+terrain.children.length+' arazi parçası (3 LOD), '+Math.round(wTri)+' su üçgeni, '+nObj+' nesne ('+bk.size+' grup), '+nTree+' ağaç');
 }
@@ -9071,7 +9080,7 @@ function leaveM2(old){
   const keep=new Set(); for(const ps of Object.values(M2CUR?M2CUR.models:{})) for(const p of ps) keep.add(p.geo);
   for(const o of old.objs){ scene.remove(o); if(o.isInstancedMesh){ o.dispose(); if(!keep.has(o.geometry)&&!(PLANTS&&Object.values(PLANTS.T).some(t=>t.geo===o.geometry))) o.geometry.dispose(); } else if(o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }
   for(const t of M2TER) for(const g of t.L) g.dispose(); M2TER.length=0; M2OBJ.length=0; if(terrain.children[0]) terrain.children[0].material.dispose();
-  m2NpcsOff(); M2REG=null; mapFxOff();
+  m2NpcsOff(); M2REG=null; mapFxOff(); cimOff();
   old.objs=[]; old.sets=[]; OBS[old.id]=[]; M2CUR=null; }
 function leaveMap(){
   clearSkillFx(); VEG.length=0;
@@ -9528,6 +9537,48 @@ function cryTick(){ if(MAP.id!=='m2cry'){ if(CRY&&!TRAVEL.busy) CRY=null; return
   const now=Date.now(); if(CRY.end){ const left=Math.ceil((CRY.end-now)/60e3); for(const w of [10,5,1]) if(left<=w&&!CRY.warn[w]){ CRY.warn[w]=1; say(`Kristal Zindanı: ${w} dakika kaldı.`,'c-bad'); }
     if(now>CRY.end){ cryExit('Süre doldu! Zindan sonuna kadar götürülemedi.'); return; } }
   if(CRY.done&&now>CRY.done){ cryExit('3 dakika doldu. Zindandan çıkarıldın.'); } }
+/* Çim ve çiçekler — görseller: "WoM maps by Shogun & KillMoves 2013" (çim ve çiçek: KillMoves), atlas tools/cim/atlas.py.
+   Yalnız çim dokulu zeminde, karakterin çevresinde; hepsi tek çizim çağrısı (örnekli çapraz levha). Yerler haritaya sabittir (rastgele sayı hücreden türetilir), kenara doğru küçülerek kaybolur. */
+const CIM={on:(()=>{ try{ return localStorage.getItem('m2.cim')!=='0'; }catch(e){ return true; } })(),D:null,m:null,key:'',c:new Map(),U:{cT:{value:0},cP:{value:new THREE.Vector3()},cR:{value:30}},maps:new Set(['m2a1'])}, CIMC=4;
+/* tür: [atlas x, genişlik (px), en/boy, boy (m), parlaklık] */
+const CIMT=[[0,256,.75,.5,3.1],[256,256,1.05,.42,1.9],[512,128,.257,.52,1.7],[640,128,.271,.46,1.9],[768,128,.271,.42,1.3],[896,128,.4,.66,1.5],[1024,128,.42,.6,3],[1152,128,.27,.6,2.6],[1280,128,.36,.42,1.9],[1408,128,.36,.5,2.7]];
+const CIMMAX=14000;
+function cimInit(D){ cimOff(); if(!CIM.maps.has(D.id)) return; const ok=new Uint8Array(256); for(const t of D.M.tex) if(/grass\/grass/i.test(t.src)) ok[t.id]=1; else if(/field 04/i.test(t.src)) ok[t.id]=2;
+  CIM.D=D; CIM.ok=ok; CIM.c.clear(); CIM.key='';
+  if(!CIM.m){ const g=new THREE.InstancedBufferGeometry(), v=[], u=[], ix=[]; for(let k=0;k<2;k++){ const c=k?0:1, z=k?1:0, b=k*4; v.push(-.5*c,0,-.5*z, .5*c,0,.5*z, .5*c,1,.5*z, -.5*c,1,-.5*z); u.push(0,0,1,0,1,1,0,1); ix.push(b,b+1,b+2,b,b+2,b+3); }
+    g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2)); g.setAttribute('normal',new THREE.Float32BufferAttribute(Array.from({length:8},()=>[0,1,0]).flat(),3)); g.setIndex(ix);
+    const A=new THREE.InstancedBufferAttribute(new Float32Array(CIMMAX*4),4), B=new THREE.InstancedBufferAttribute(new Float32Array(CIMMAX*4),4); A.setUsage(THREE.DynamicDrawUsage); B.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iA',A); g.setAttribute('iB',B); g.instanceCount=0;
+    const tx=new THREE.TextureLoader().load('m2/cim/cim.webp'); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=4;
+    const mt=new THREE.MeshLambertMaterial({map:tx,alphaTest:.4,side:THREE.DoubleSide}); mt.name='cim';
+    mt.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,CIM.U,{cY:{value:new Float32Array(CIMT.flatMap(t=>[(t[0]+2)/1536,(t[1]-4)/1536,t[2],t[4]]))}});
+      sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+attribute vec4 iA; attribute vec4 iB; uniform float cT,cR; uniform vec3 cP; uniform vec4 cY[${CIMT.length}]; varying float vCb;`)
+        .replace('#include <uv_vertex>',`#include <uv_vertex>
+vec4 cy=cY[int(iB.x+.5)]; vMapUv=vec2(cy.x+uv.x*cy.y,.035+uv.y*.94); vCb=cy.w*iB.z*(.7+.3*uv.y);`)
+        .replace('#include <begin_vertex>',`float cd=distance(iA.xz,cP.xz), cs=iB.y*(1.-smoothstep(cR*.7,cR,cd)); float ca=cos(iA.w), sn=sin(iA.w);
+vec3 transformed=vec3(position.x*cy.z,position.y,position.z*cy.z)*cs; transformed.xz=mat2(ca,sn,-sn,ca)*transformed.xz;
+float cw=position.y*position.y*cs*.16; transformed.x+=cw*sin(cT*1.7+iA.x*.35+iA.z*.2); transformed.z+=cw*.6*sin(cT*1.3+iA.z*.4);
+vec2 cq=iA.xz-cP.xz; float cl=length(cq); transformed.xz+=cq/max(cl,.05)*position.y*.35*(1.-smoothstep(.25,1.,cl))*cs; transformed+=iA.xyz;`);
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vCb;').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=vCb;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };   // iki yüz de zemin gibi yukarıdan ışık alır
+    CIM.m=new THREE.Mesh(g,mt); CIM.m.frustumCulled=false; CIM.m.name='cim'; }
+  scene.add(CIM.m); CIM.m.visible=false; }
+function cimOff(){ if(CIM.m) scene.remove(CIM.m); CIM.D=null; CIM.c.clear(); }
+function cimRnd(a,b,c){ let h=c|0; for(const v of [a,b,c]){ h=Math.imul(h^v,0x9E3779B1); h^=h>>>15; h=Math.imul(h,0x85EBCA6B); h^=h>>>13; h=Math.imul(h,0xC2B2AE35); h^=h>>>16; } return (h>>>0)/4294967296; }
+function cimN(x,z,s,k){ x/=s; z/=s; const i=Math.floor(x), j=Math.floor(z), f=x-i, g=z-j, u=f*f*(3-2*f), v=g*g*(3-2*g); return (cimRnd(i,j,k)*(1-u)+cimRnd(i+1,j,k)*u)*(1-v)+(cimRnd(i,j+1,k)*(1-u)+cimRnd(i+1,j+1,k)*u)*v; }
+function cimCell(i,j){ const D=CIM.D, T=D.tileT.image.data, SH=D.shdT.image.data, out=[], N=56;
+  for(let n=0;n<N;n++){ const x=(i+cimRnd(i,j,n*7+1))*CIMC, z=(j+cimRnd(i,j,n*7+2))*CIMC, cx=Math.floor(x+D.c.ox), cz=Math.floor(z+D.c.oz); if(cx<1||cz<1||cx>=D.GW-1||cz>=D.GH-1) continue; const q=cz*D.GW+cx, k=CIM.ok[T[q]]; if(!k) continue;
+    if(!CIM.ok[T[q-1]]||!CIM.ok[T[q+1]]||!CIM.ok[T[q-D.GW]]||!CIM.ok[T[q+D.GW]]) continue; if((D.attr[q]|D.attr[q-1]|D.attr[q+1]|D.attr[q-D.GW]|D.attr[q+D.GW])&1) continue;
+    const d=cimN(x,z,13,5)*.7+cimN(x,z,4.5,9)*.3, w=clamp((d-.42)/.2,0,1), p=(w*w*(3-2*w)*.92+.035)*(k===2?.4:1); if(cimRnd(i,j,n*7+3)>p) continue;   // öbek öbek; aralarda düz zemin kalır
+    const e=cimRnd(i,j,n*7+4), fl=cimN(x,z,9,31), y=hM2(x,z); if(Math.abs(hM2(x+.5,z)-y)+Math.abs(hM2(x,z+.5)-y)>.55) continue;   // dik yamaçta yok
+    let t=0; if(fl>.57&&e<.5){ const L=[2,3,4,5,5,6,6,7]; t=L[Math.floor(cimRnd(Math.floor(x/11),Math.floor(z/11),77)*L.length)]; } else if(e>.93) t=8; else if(e>.88) t=9; else if(k===2&&e>.8) t=1;
+    const s=CIMT[t][3]*((t>1&&t<8?.85:.55+.35*w)+.5*cimRnd(i,j,n*7+5)); out.push(x,y-.03,z,cimRnd(i,j,n*7+6)*6.283,t,s,(.5+.38*SH[q]/255)*(.88+.24*e),0); }
+  return new Float32Array(out); }
+function cimTick(dt){ if(!CIM.D||!CIM.m) return; const act=CIM.on&&GFX!=='low'; CIM.m.visible=act&&!PFXOFF; if(!act) return; CIM.U.cT.value+=dt; CIM.U.cP.value.copy(P.pos);
+  const R0=coarse?(GFX==='high'?32:26):38, i0=Math.floor(P.pos.x/CIMC), j0=Math.floor(P.pos.z/CIMC), key=i0+','+j0+','+R0; if(key===CIM.key) return; CIM.key=key; CIM.U.cR.value=R0-CIMC;
+  const g=CIM.m.geometry, A=g.attributes.iA, B=g.attributes.iB, r=Math.ceil(R0/CIMC); let n=0;
+  for(let j=j0-r;j<=j0+r;j++) for(let i=i0-r;i<=i0+r;i++){ if(Math.hypot((i-i0)*CIMC,(j-j0)*CIMC)>R0) continue; const h=i+','+j; let c=CIM.c.get(h); if(!c){ if(CIM.c.size>1600) CIM.c.clear(); CIM.c.set(h,c=cimCell(i,j)); }
+    for(let k=0;k<c.length&&n<CIMMAX;k+=8,n++){ A.array.set(c.subarray(k,k+4),n*4); B.array.set(c.subarray(k+4,k+8),n*4); } }
+  g.instanceCount=n; for(const a of [A,B]){ a.clearUpdateRanges(); a.addUpdateRange(0,n*4); a.needsUpdate=true; } }
 /* Harita bölge efektleri (.pre → .mse: çimen, sarmaşık, mangal ateşi, ışınlanma halkası): oyuncunun ~45 m çevresindekiler oynar */
 let MAPFX=null;
 function mapFxInit(D){ mapFxOff(); const L=D.M.fx, pk=D.c.fxp; if(!L||!pk) return; MAPFX={pk,t:0,L:L.map(([n,x,y,z,rx,ry,rz])=>({n,x:x-D.c.ox,y,z:z-D.c.oz,yaw:THREE.MathUtils.degToRad(rz),I:null}))}; if(!M2FX.packs[pk]) m2fxLoad(pk); }
@@ -10074,11 +10125,11 @@ function stageFit(){   // gökyüzü görseli 21:9; ekran daha dar ise yanlardan
 function charPreview(on,show,ch,uid){
   const was=PREV.on; PREV.on=!!on&&!started; playerGroup.visible=!!show||!on;
   if(PREV.on){ if(!was){ PREV.t=0; try{ stageEnter(); }catch(e){ console.warn('[Seçim] sahne hazırlanamadı:',e); } } for(const g of PREV_HIDE()){ if(g.userData._pv===undefined) g.userData._pv=g.visible; g.visible=false; }
-    if(ch&&uid&&SAVEKEY!=='valkor.v1.'+uid+'.'+ch.id){ SAVEKEY='valkor.v1.'+uid+'.'+ch.id; try{ loadGame(); }catch(e){} } }
+    if(ch&&uid&&SAVEKEY!==saveKey(uid,ch.id)){ SAVEKEY=saveKey(uid,ch.id); try{ loadGame(); }catch(e){} } }
   else { try{ window.__charStage.off(); }catch(e){} stageLeave(); camera.clearViewOffset(); camera.updateProjectionMatrix(); for(const g of PREV_HIDE()){ if(g.userData._pv!==undefined){ g.visible=g.userData._pv; delete g.userData._pv; } } }
 }
-function charInfo(c,uid){ try{ const d=JSON.parse(localStorage.getItem('valkor.v1.'+uid+'.'+c.id)||'null')||{}; const n=(k,b)=>Math.max(b,d[k]|0||b); return {eq:d.eq&&typeof d.eq==='object'?d.eq:null,lvl:Math.max(1,d.lvl|0||1),guild:typeof d.guild==='string'?d.guild:'',min:Math.floor((d.pt|0)/60),vit:n('vit',BASESTAT.vit),int:n('int',BASESTAT.int),st:n('st',BASESTAT.st),dex:n('dex',BASESTAT.dex),cap:STATCAP}; }catch(e){ return {lvl:1,guild:'',min:0,vit:5,int:4,st:5,dex:4,cap:90}; } }
-function charPurge(c,uid){ try{ localStorage.removeItem('valkor.v1.'+uid+'.'+c.id); }catch(e){} }
+function charInfo(c,uid){ try{ const d=JSON.parse(localStorage.getItem(saveKey(uid,c.id))||localStorage.getItem('valkor.v1.'+uid+'.'+c.id)||'null')||{}; const n=(k,b)=>Math.max(b,d[k]|0||b); return {eq:d.eq&&typeof d.eq==='object'?d.eq:null,lvl:Math.max(1,d.lvl|0||1),guild:typeof d.guild==='string'?d.guild:'',min:Math.floor((d.pt|0)/60),vit:n('vit',BASESTAT.vit),int:n('int',BASESTAT.int),st:n('st',BASESTAT.st),dex:n('dex',BASESTAT.dex),cap:STATCAP}; }catch(e){ return {lvl:1,guild:'',min:0,vit:5,int:4,st:5,dex:4,cap:90}; } }
+function charPurge(c,uid){ try{ localStorage.removeItem('valkor.v1.'+uid+'.'+c.id); localStorage.removeItem('valkor.v1.'+uid+'.'+c.id+'.deneme'); }catch(e){} }
 /* ============ performans ölçümü (varsayılan KAPALI: ?perf=1 ile, ya da FPS yazısına 5 kez dokunarak açılır; kapalıyken maliyeti yok) ============ */
 const PERF={mx:0,mxR:0,scan:'',scanT:0,on:false,lt:0,sec:{},secN:0,start:0,prev:0,ring:new Float32Array(240),ri:0,frames:0,long33:0,long50:0,long100:0,work:0,maxWork:0,calls:0,tris:0,geo:0,tex:0,prog:0,heap:0,heapMax:0,freezes:[],fs:{},longs:[],el:null,ou:0,gcDrops:0,lastHeap:0};
 function pf(n){ const t=performance.now(), d=t-PERF.lt; PERF.sec[n]=(PERF.sec[n]||0)+d; PERF.fs[n]=d; PERF.lt=t; }
@@ -10128,7 +10179,7 @@ function frame(now){
     if(dwMix.length) updateSmith(dt);
     if(guards.length) updateGuards(dt);
     if(vendors.length) updateVendors(dt);
-    if(M2NPCU.length) updateM2Npc(dt); fdTick(dt); mapFxTick(dt);
+    if(M2NPCU.length) updateM2Npc(dt); fdTick(dt); mapFxTick(dt); cimTick(dt);
     if(M2REG){ m2RegenTick(dt); m2SpawnStep(); m2Lod(dt); }
     if(PF) pf('npc');
     updateMobs(dt); if(PF) pf('mobs'); updateDrops(dt); updateProjectiles(dt); updateFx(dt); updateSkills(dt); if(PF) pf('fx');
@@ -10225,7 +10276,7 @@ async function enterLoadHide(){ const el=$('enterLoad'); if(!el||el.style.displa
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const left=Math.max(0,600-(performance.now()-ENTL.t0)); if(left) await wait(left); el.classList.add('off'); await wait(350); el.style.display='none'; }
 function enterGame({uid,username,character}){ enterLoadShow(); try{ $("heroPick").remove(); }catch(e){}
   charPreview(false,true);
-  SAVEKEY='valkor.v1.'+uid+'.'+character.id; loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları if(!ONLINE) try{ const gk='valkor.gift.kp1m.'+SAVEKEY; if(!localStorage.getItem(gk)){ localStorage.setItem(gk,'1'); S.kp=(S.kp|0)+1000000; saveGame(); setTimeout(()=>say('Hediye: 1.000.000 canavar puanı hesabına eklendi. Avcı\'dan kanat ve kostüm alabilirsin.','c-xp'),2500); } }catch(_){} if(!ONLINE) try{ const gk='valkor.gift.sash20.'+SAVEKEY; if(character.name==='HHeroNN'&&!localStorage.getItem(gk)&&addItem('m2i85018',1)){ const it=S.inv.find(x=>x&&x.id==='m2i85018'&&!x.abs); if(it) it.abs=20; localStorage.setItem(gk,'1'); saveGame(); setTimeout(()=>say('Test: emiş oranı %20 olan Prens Kuşağı (Nadir) envanterine eklendi.','c-xp'),3000); } }catch(_){}   // kuşak parlaması (%19+) denemesi için tek seferlik
+  SAVEKEY=saveKey(uid,character.id); loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları if(!ONLINE) try{ const gk='valkor.gift.kp1m.'+SAVEKEY; if(!localStorage.getItem(gk)){ localStorage.setItem(gk,'1'); S.kp=(S.kp|0)+1000000; saveGame(); setTimeout(()=>say('Hediye: 1.000.000 canavar puanı hesabına eklendi. Avcı\'dan kanat ve kostüm alabilirsin.','c-xp'),2500); } }catch(_){} if(!ONLINE) try{ const gk='valkor.gift.sash20.'+SAVEKEY; if(character.name==='HHeroNN'&&!localStorage.getItem(gk)&&addItem('m2i85018',1)){ const it=S.inv.find(x=>x&&x.id==='m2i85018'&&!x.abs); if(it) it.abs=20; localStorage.setItem(gk,'1'); saveGame(); setTimeout(()=>say('Test: emiş oranı %20 olan Prens Kuşağı (Nadir) envanterine eklendi.','c-xp'),3000); } }catch(_){}   // kuşak parlaması (%19+) denemesi için tek seferlik
   CLOUD.uid=uid; CLOUD.cid=character.id; cloudMod().then(()=>cloudPush(true)).catch(()=>{}); S.name=character.name; S.king=character.king|0; S.acct=username; m2StatMigrate(); if(hasBr()) m2SkMigrate(); m2fxLoad('com'); { const cp={sav:'war',kad:'war',nin:'nin',nink:'nin',sura:'sura',surak:'sura',sam:'sam',samk:'sam'}[HERO_PICK]; if(cp) m2fxLoad(cp); }   // Metin2 efekt paketleri önceden
   initAudio(); S.hp=Math.max(S.hp,maxHP()); S.hp=maxHP(); S.sp=maxSP(); P.pos.set(0,0,7); P.yaw=Math.PI;
   const startLoc=pickStartLoc();

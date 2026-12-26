@@ -1,0 +1,2 @@
+cim.webp: çim ve çiçek görselleri "WoM maps by Shogun & KillMoves 2013" paketinden (Grass and Flowers: KillMoves, http://wom2.org).
+Paketin okuma dosyası, ad belirtilmesi şartıyla kullanıma izin verir. Paketteki TES:Oblivion kaynaklı ağaçlar kullanılmadı.
