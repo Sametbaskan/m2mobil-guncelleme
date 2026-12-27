@@ -351,7 +351,7 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 #vsGrid{position:relative;width:178px}
 #vshop .e,#vshop .it{position:absolute;width:32px;background:radial-gradient(#261d16,#120d0a);border:1px solid #3a2e24;box-shadow:inset 1px 1px 0 rgba(255,230,190,.05),inset -1px -1px 0 rgba(0,0,0,.6)}
 #vshop .it{background:radial-gradient(#2c2219,#140f0b);cursor:pointer}
-#vshop .it img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;pointer-events:none}
+#vshop .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #vshop .it b{position:absolute;right:2px;bottom:0;font-size:9px;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;font-weight:400;pointer-events:none}
 #vshop .it.s{border-color:#e9b860;box-shadow:0 0 4px rgba(255,190,80,.55)}
 #vshop .it.tst::after{content:"D";position:absolute;left:2px;top:0;font-size:8px;color:#9fe0ff;text-shadow:0 0 2px #000}
@@ -1585,7 +1585,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798380689;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798400973;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -5027,8 +5027,9 @@ const CUBE=[[["m2w460",0,1],[["m2w270",9,1],["m2i30500",0,10],["m2i30505",0,10]]
 const DNS=[[["m2w500",0,1],[["m2w460",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w500",0,1],[["m2w470",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w1500",0,1],[["m2w1340",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w2500",0,1],[["m2w2370",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w3500",0,1],[["m2w3190",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w5500",0,1],[["m2w5340",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w7500",0,1],[["m2w7370",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2e42120",0,1],[["m2e20000",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2e42130",0,1],[["m2e20250",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2e42140",0,1],[["m2e20500",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2e42150",0,1],[["m2e20750",9,1],["m2i71123",0,10],["m2i71129",0,10],["m2i25040",0,5]],50,20000000],[["m2w300",0,1],[["m2w500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2w1180",0,1],[["m2w1500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2w2200",0,1],[["m2w2500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2w3220",0,1],[["m2w3500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2w5160",0,1],[["m2w5500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2w7300",0,1],[["m2w7500",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2e19290",0,1],[["m2e42120",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2e19490",0,1],[["m2e42130",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2e19690",0,1],[["m2e42140",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000],[["m2e19890",0,1],[["m2e42150",9,1],["m2i30524",0,3],["m2i30525",0,3],["m2i71123",0,20]],30,50000000]];   // Yang-Shin (Dönüşüm Ustası): son seviye +9 → Kiyanit (Sv.105) %50 → +9 → Zodyak (Sv.115) %30; patron malzemeleri (Beran: Ejderha Pulu/Pençesi, Razadör: Alev Taşı, Nemere: Buz Alevi Taşı); başarısızlıkta eşya kalır
 const CUBEROW=[38,145,252], CUBEUI={off:0,sel:-1,list:null};   // CUBE: 65. seviye girdiler, Demircide dönüştükleri 80. seviye eşyayla değiştirildi (zincir: 65 → Demirci → 80 → Küp → son eşya)
 const cubeGear=id=>/^m2[we]/.test(id);
-function cubeHave(id,u){ if(!cubeGear(id)) return itemCount(id); let n=0; for(let i=0;i<BELT0;i++){ const it=S.inv[i]; if(it&&it.id===id&&(it.u|0)===u) n++; } return n; }
-function cubeTake(id,u,n){ if(!cubeGear(id)){ takeItem(id,n); return; } for(let i=0;i<BELT0&&n>0;i++){ const it=S.inv[i]; if(it&&it.id===id&&(it.u|0)===u){ S.inv[i]=null; n--; } } INVV++; }
+const cubeOz=id=>!!(ITEMS[id]&&ITEMS[id].auto);   // özüt: yalnız hiç kullanılmamış ve kapalı olanlar malzeme sayılır
+function cubeHave(id,u){ if(cubeOz(id)) return S.inv.filter(x=>x&&x.id===id&&!x.used&&!x.on).length; if(!cubeGear(id)) return itemCount(id); let n=0; for(let i=0;i<BELT0;i++){ const it=S.inv[i]; if(it&&it.id===id&&(it.u|0)===u) n++; } return n; }
+function cubeTake(id,u,n){ if(cubeOz(id)){ for(let i=0;i<S.inv.length&&n>0;i++){ const it=S.inv[i]; if(it&&it.id===id&&!it.used&&!it.on){ S.inv[i]=null; n--; } } INVV++; return; } if(!cubeGear(id)){ takeItem(id,n); return; } for(let i=0;i<BELT0&&n>0;i++){ const it=S.inv[i]; if(it&&it.id===id&&(it.u|0)===u){ S.inv[i]=null; n--; } } INVV++; }
 const cubeOk=r=>r[1].every(([id,u,n])=>cubeHave(id,u)>=n);
 const cubeGrp=L=>{ const G=[],K={}; L.forEach((R,i)=>{ const k=R[0].join(',')+'|'+R[1].map(m=>m[0]+(cubeGear(m[0])?'':':'+m[1])+'x'+m[2]).join(',')+'|'+R[3]; if(K[k]===undefined){ K[k]=G.length; G.push([]); } G[K[k]].push(i); }); return G; };
 let CUBEC=CUBE, CUBEG=cubeGrp(CUBE);   // girdi artısı farklı tarifler tek satır
@@ -5226,7 +5227,7 @@ function dsRefRun(){ const rf=DSUI.rf, R=dsRefCalc(); if(!R.ok){ say(R.txt,'c-ba
 const MALL=[
   ['y','Yükseltme',[['m2i25041',50]]],
   ['g','Güçlendirme',[['bs_hp',20],['bs_atk',20],['bs_int',20],['bs_def',20],['bs_crit',30],['bs_pen',30],['m2i27102',10],['m2i27105',10]]],
-  ['d','Yardımcı',[['m2i70005',25],['m2i70043',25],['m2i70012',20],['m2i70048',20],['m2i70038',10],['m2i70014',30],['m2i70037',40],['m2i70058',100],['bossring',150],['m2i72726',40],['m2i72730',40]]],
+  ['d','Yardımcı',[['m2i70005',25],['m2i70043',25],['m2i70012',20],['m2i70048',20],['m2i70038',10],['m2i70014',30],['m2i70037',40],['m2i70058',100],['bossring',150],['m2i72725',30],['m2i72729',30],['m2i72726',40],['m2i72730',40]]],
   ['e','EP Yükle',null]];
 const MALL_EP=[[50,500,0],[100,1050,5],[250,2750,10],[500,5750,15]];   // [TL, EP, bonus %]: 1 TL ≈ 10 EP, en büyük paket 500 TL
 let MALLT='y';
@@ -6536,8 +6537,8 @@ const AUTOP={72723:['Güneş Özütü (K)','hp',1000000,100000],72724:['Güneş 
   72727:['Ay Özütü (K)','sp',100000,50000],72728:['Ay Özütü (O)','sp',300000,120000],72729:['Ay Özütü (B)','sp',700000,250000],72730:['Ay Özütü (Ö)','sp',1000000,350000]};
 for(const v in AUTOP){ const [n,k,full,pr]=AUTOP[v];
   registerItem('m2i'+v,{name:n,icon:`m2/icon/${v}.webp`,slot:null,stack:false,price:pr,noSell:true,noDrop:v!=='72726'&&v!=='72730',auto:{k,full},
-    desc:`Kullanınca etkinleşir: ${k==='hp'?'Can (HP)':'Mana (SP)'} azaldığında toplam ${fmt(full)} ${k==='hp'?'HP':'SP'} dolana kadar kendiliğinden doldurur. Tekrar kullanınca kapanır.`,
-    info:it=>{ const kal=full-(it.used|0); return [n,`<span style="color:${it.on?'#7fe07a':'#bbb'}">${it.on?'Etkin':'Etkin değil'}</span>`,`Kalan: ${fmt(kal)} / ${fmt(full)} (%${Math.floor(kal*100/full)})`,`Kullanınca etkinleşir: ${k==='hp'?'Can':'Mana'} azaldığında kendiliğinden, saniyede en fazla %${AUTO_PCT} doldurur. Tekrar kullanınca kapanır.`,'Satılamaz'+(v!=='72726'&&v!=='72730'?' · yere atılamaz':'')]; } }); }
+    desc:`Kullanınca etkinleşir: ${k==='hp'?'Can (HP)':'Mana (SP)'} azaldığında toplam ${fmt(full)} ${k==='hp'?'HP':'SP'} dolana kadar kendiliğinden doldurur. Tekrar kullanınca kapanır.${{72723:' Demirci 400 Kırmızı İksir(K) ile üretir.',72727:' Demirci 400 Mavi İksir(K) ile üretir.'}[v]||''}`,
+    info:it=>{ const kal=full-(it.used|0); return [n,`<span style="color:${it.on?'#7fe07a':'#bbb'}">${it.on?'Etkin':'Etkin değil'}</span>`,`Kalan: ${fmt(kal)} / ${fmt(full)} (%${Math.floor(kal*100/full)})`,`Kullanınca etkinleşir: ${k==='hp'?'Can':'Mana'} azaldığında kendiliğinden, saniyede en fazla %${AUTO_PCT} doldurur. Tekrar kullanınca kapanır.`,...({72723:['Demirci 400 Kırmızı İksir(K) ile üretir.'],72727:['Demirci 400 Mavi İksir(K) ile üretir.']}[v]||[]),'Satılamaz'+(v!=='72726'&&v!=='72730'?' · yere atılamaz':'')]; } }); }
 function autoToggle(id,ref){ let i=ref&&ref.k==='inv'?ref.i:ref&&ref.k==='belt'?BELT0+ref.i:-1; if(i<0||!S.inv[i]||S.inv[i].id!==id){ i=S.inv.findIndex(x=>x&&x.id===id&&x.on); if(i<0) i=S.inv.findIndex(x=>x&&x.id===id); } if(i<0) return;
   const it=S.inv[i], A=ITEMS[id].auto;
   if(it.on){ it.on=false; say(`${ITEMS[id].name} kapatıldı.`,'c-sys'); }
@@ -6674,7 +6675,9 @@ const EF_REC=[{id:'m2i71084',p:'efp_d',parca:3,yang:2000,ad:'Efsun değiştirme'
 function efMake(r,q){ const P=r.parca*q, Y=r.yang*q; if(itemCount(r.p)<P){ say(`Demirci: ${P} ${ITEMS[r.p].name} gerekiyor.`,'c-bad'); return false; } if(S.yang<Y){ say(`Demirci: ${fmt(Y)} Yang gerekiyor.`,'c-bad'); return false; }
   if(!addItem(r.id,q)) return false; takeItem(r.p,P); S.yang-=Y; INVV++; saveGame(); return true; }
 /* Demirci'ye dokun → Jae-Seon Kim'in Küp penceresi (aynı tasarım), tarifler EF_REC'ten */
-const EFCUBE=EF_REC.map(r=>[[r.id,0,1],[[r.p,0,r.parca]],100,r.yang]);
+/* özüt üretimi (Demirci): küçük özüt ← 400 küçük iksir (kırmızı = Güneş, mavi = Ay); ücretsiz, %100. Satıcıda özüt yok; orta boy artık elde edilemez (eldekiler kullanılır); büyük ve özel boy Nesne Market'te. Şifalı otlar şebnem üretimine ayrıldı */
+const OZ_REC=[['m2i72723','p27001'],['m2i72727','p27004']];
+const EFCUBE=EF_REC.map(r=>[[r.id,0,1],[[r.p,0,r.parca]],100,r.yang]).concat(OZ_REC.map(([o,g])=>[[o,0,1],[[g,0,400]],100,0]));
 function openEfsunUret(){ vClose(); cubeOpen(EFCUBE,'Demirci Kaan'); }
 const VPACK={pk71084:['m2i71084',200],pk71085:['m2i71085',200]};   // satıcı paketleri: alınınca içindeki eşya adediyle envantere girer
 registerItem('m2i71085',{name:'Efsun Ekleme',icon:'m2/icon/71085.webp',slot:null,stack:true,price:0,desc:'Bir eşyaya yeni efsun ekler (en fazla 4). Başarısız olabilir. Eşyanın üzerine sürükle.'});
@@ -8028,7 +8031,7 @@ const VGOODS=['p27001','p27002','p27003','p27004','p27005','p27006',...VALKOR_GO
 const M2SHOP={w:[20,40,60,80,1040,2010,2030,2050,2070,3010,3030,3050,3070,4000,4010,4020,5010,5030,7010,7030,7050].map(v=>'m2w'+v).concat(['m2w8000']),
   a:[11200,11220,11230,11400,11420,11430,11600,11620,11630,11800,11820,11830,12200,12340,12480,12620,13000].map(v=>'m2e'+v),
   han:[...[14000,15000,16000,17000].map(v=>'m2e'+v),'p27001','p27002','p27003','p27004','p27005','p27006']};
-const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2i70038','m2e18000','m2e18010','m2i27102','m2i27105','m2i72723','m2i72724','m2i72725','m2i72727','m2i72728','m2i72729',...VALKOR_GOODS,...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
+const VEND={mall:{title:'Nesne Market',goods:()=>mallGoods()},item:{title:'Eşya Satıcısı',goods:VGOODS},han:{title:'Genel Mağaza',goods:[...M2SHOP.han,'m2i70038','m2e18000','m2e18010','m2i27102','m2i27105',...VALKOR_GOODS,...M2TR_GOODS,'marty_seal']},inn:{title:'Hancı',goods:['p27001','p27004']},trainer:{title:'Eğitmen',goods:['forget']},
   w:{title:'Silah Satıcısı',goods:M2SHOP.w},a:{title:'Zırh Satıcısı',goods:M2SHOP.a}};
 const VSH={npc:null,v:null,mode:'buy',sel:-1,q:1,list:[]};
 /* Genel Mağaza · Yükseltme sekmesi: demircide + basarken (refine_proto) ve +9 dönüşümünde istenen bütün malzemeler, Yang ile.
@@ -8044,7 +8047,7 @@ const vSellP=it=>it&&!it.test&&it.id!=='sword'?Math.floor(vPrice(it.id)*.2):0;
 const vTall=id=>{ const d=ITEMS[id]; return d?(d.sz||1):1; };   // Metin2 eşya boyu (1–3 hücre)
 const vIco=id=>{ const d=ITEMS[id]; return d?(d.icon||UIIMG[d.img]||''):''; };
 const vStackN=it=>{ const d=ITEMS[it.id]; return d&&d.cnt?d.cnt():(it.n|0); };
-function openVend(n){ vClose(); closeWins(); VSH.npc=n; VSH.v=VEND[n.vend]; if(n.vend==='han'){ const g=VEND.han.goods, i=g.indexOf('m2i50200'); if(netUrl()&&i<0) g.push('m2i50200'); else if(!netUrl()&&i>=0) g.splice(i,1); }   // Bohça yalnız çevrimiçi oyunda satılır VSH.mode='buy'; VSH.sel=-1; $('vsTitle').textContent=VSH.v.title; $('vshop').classList.remove('hidden'); winPos($('vshop'),'vshop'); vRender();
+function openVend(n){ vClose(); closeWins(); VSH.npc=n; VSH.v=VEND[n.vend]; if(n.vend==='han'){ const g=VEND.han.goods, i=g.indexOf('m2i50200'); if(netUrl()&&i<0) g.push('m2i50200'); else if(!netUrl()&&i>=0) g.splice(i,1); }   /* Bohça yalnız çevrimiçi oyunda satılır */ VSH.mode='buy'; VSH.sel=-1; $('vsTitle').textContent=VSH.v.title; $('vshop').classList.remove('hidden'); winPos($('vshop'),'vshop'); vRender();
 }
 function vClose(){ VSH.npc=null; VSH.sel=-1; $('vshop').classList.add('hidden'); $('vtip').classList.add('hidden'); }
 function vRender(){ const C=34,G=2,COLS=5; $('vsBuy').classList.toggle('on',VSH.mode==='buy'); $('vsSell').classList.toggle('on',VSH.mode==='sell'); const ml=isMall(); if(ml) VSH.mode='buy'; $('vsBt').style.display=ml?'none':''; $('vsMt').style.display=ml?'':'none'; if(ml) $('vsMt').innerHTML=MALL.map(t=>`<span data-mt="${t[0]}" class="${t[0]===MALLT?'on':''}">${t[1]}</span>`).join(''); $('vsCur').textContent=ml?'Ejderha Parası':'Yang'; $('vsYang').textContent=ml?fmt(S.ep|0)+' EP':fmt(S.yang);
@@ -9322,7 +9325,7 @@ function enterMap(id){
   OBS[id]=[]; obstacles=OBS[id]; buildM2Map(id);
 }
 function placePlayer(x,z,yaw){
-  P.pos.set(x,(MAP.id==="m2rs"?groundY(x,z,1e4):hAt(x,z)),z); P.yaw=yaw; P.yawGoal=yaw; cam.yaw=yaw+Math.PI; cam.pitch=MAP.m2?.58:.8; cam.dist=CAMU?clamp(CAMU,3.5,CAMMAX):MAP.m2?8:11;   // M2 haritası: Metin2 oranları (karakter 1.75 m, binalar 15 m) için daha yakın, daha alçak kamera cam.tx=x; cam.ty=P.pos.y+1.55; cam.tz=z;
+  P.pos.set(x,(MAP.id==="m2rs"?groundY(x,z,1e4):hAt(x,z)),z); P.yaw=yaw; P.yawGoal=yaw; cam.yaw=yaw+Math.PI; cam.pitch=MAP.m2?.58:.8; cam.dist=CAMU?clamp(CAMU,3.5,CAMMAX):MAP.m2?8:11;   /* M2 haritası: Metin2 oranları (karakter 1.75 m, binalar 15 m) için daha yakın, daha alçak kamera */ cam.tx=x; cam.ty=P.pos.y+1.55; cam.tz=z;
   if(MOUNT.ready){ MOUNT.pos.set(x+Math.sin(yaw+1.1)*2.4,0,z+Math.cos(yaw+1.1)*2.4); MOUNT.yaw=yaw; MOUNT.last.copy(P.pos); MOUNT.following=false; if(MOUNT.g) MOUNT.g.position.set(MOUNT.pos.x,hAt(MOUNT.pos.x,MOUNT.pos.z),MOUNT.pos.z); }
 }
 function initMapUI(){
@@ -10459,7 +10462,7 @@ function frame(now){
     for(const u of [4,5]) if(POTCD[u]>0) POTCD[u]=Math.max(0,POTCD[u]-dt);
     if(PF) pf('cull');
     if(!TRAVEL.busy){
-    updatePlayer(dt); updateMount(dt,time); petTick(dt); gpTick(dt); updateWings(dt); updateKW(dt); updateSash(dt); mkTryTick(dt); netUpdate(dt); M2SP_U.uSpT.value=(M2SP_U.uSpT.value+dt*.42)%1;   // g_specularSpd 0,007/kare if(started) horseGift(dt); if(PF) pf('player'); updatePlants(dt); if(PF) pf('plants');
+    updatePlayer(dt); updateMount(dt,time); petTick(dt); gpTick(dt); updateWings(dt); updateKW(dt); updateSash(dt); mkTryTick(dt); netUpdate(dt); M2SP_U.uSpT.value=(M2SP_U.uSpT.value+dt*.42)%1;   /* g_specularSpd 0,007/kare */ if(started) horseGift(dt); if(PF) pf('player'); updatePlants(dt); if(PF) pf('plants');
     if(mixer){ mixer.update(dt); model.updateMatrixWorld(true); groundFix(); overlayPose(time); updateSwordFx(dt,time); }
     if(PF) pf('playerAnim');
     if(dwMix.length) updateSmith(dt);
@@ -10557,7 +10560,7 @@ async function enterLoadHide(){ const el=$('enterLoad'); if(!el||el.style.displa
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const left=Math.max(0,600-(performance.now()-ENTL.t0)); if(left) await wait(left); el.classList.add('off'); await wait(350); el.style.display='none'; }
 function enterGame({uid,username,character}){ enterLoadShow(); try{ $("heroPick").remove(); }catch(e){}
   charPreview(false,true);
-  SAVEKEY=saveKey(uid,character.id); loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları if(!ONLINE) try{ const gk='valkor.gift.kp1m.'+SAVEKEY; if(!localStorage.getItem(gk)){ localStorage.setItem(gk,'1'); S.kp=(S.kp|0)+1000000; saveGame(); setTimeout(()=>say('Hediye: 1.000.000 canavar puanı hesabına eklendi. Avcı\'dan kanat ve kostüm alabilirsin.','c-xp'),2500); } }catch(_){} if(!ONLINE) try{ const gk='valkor.gift.sash20.'+SAVEKEY; if(character.name==='HHeroNN'&&!localStorage.getItem(gk)&&addItem('m2i85018',1)){ const it=S.inv.find(x=>x&&x.id==='m2i85018'&&!x.abs); if(it) it.abs=20; localStorage.setItem(gk,'1'); saveGame(); setTimeout(()=>say('Test: emiş oranı %20 olan Prens Kuşağı (Nadir) envanterine eklendi.','c-xp'),3000); } }catch(_){}   // kuşak parlaması (%19+) denemesi için tek seferlik
+  SAVEKEY=saveKey(uid,character.id); loadGame(); giftTestItems(); { const isSh=x=>x&&/^sh[wa]_/.test(x.id); let n=0; S.inv=S.inv.map(x=>isSh(x)?(n++,null):x); for(const k of ['shw','sha']) if(S.eq&&isSh(S.eq[k])){ delete S.eq[k]; n++; } if(Array.isArray(S.depo)) S.depo=S.depo.map(x=>isSh(x)?(n++,null):x); if(n){ INVV++; saveGame(); } }   // kaldırılan parlama eşyaları
   CLOUD.uid=uid; CLOUD.cid=character.id; cloudMod().then(()=>cloudPush(true)).catch(()=>{}); S.name=character.name; S.king=character.king|0; S.acct=username; m2StatMigrate(); if(hasBr()) m2SkMigrate(); m2fxLoad('com'); { const cp={sav:'war',kad:'war',nin:'nin',nink:'nin',sura:'sura',surak:'sura',sam:'sam',samk:'sam'}[HERO_PICK]; if(cp) m2fxLoad(cp); }   // Metin2 efekt paketleri önceden
   initAudio(); S.hp=Math.max(S.hp,maxHP()); S.hp=maxHP(); S.sp=maxSP(); P.pos.set(0,0,7); P.yaw=Math.PI;
   const startLoc=pickStartLoc();
