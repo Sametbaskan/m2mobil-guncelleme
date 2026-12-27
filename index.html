@@ -1585,7 +1585,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798402341;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798405361;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2122,6 +2122,7 @@ function m2MeshMat(cls,sub,e){ if(!e.bl){ const O=new THREE.MeshBasicMaterial({m
   const M=new THREE.MeshBasicMaterial({map:M2FX.tex['s:'+cls+'/'+sub.tex]||null,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false,color:new THREE.Color(e.cf?e.cf[0]:1,e.cf?e.cf[1]:1,e.cf?e.cf[2]:1).multiplyScalar(e.sb===3?(e.db===9?2.3:.6):1.3*M2CO(e.co)),   // kaynak×kaynak karışımı (parıltılı bıçak) doygunlaşmasın
         blending:e.bl&&!(e.sb===3&&e.db===9)?THREE.CustomBlending:THREE.NormalBlending,blendSrc:m2Bl(e.sb,e.db)[0],blendDst:m2Bl(e.sb,e.db)[1],blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});
   if(e.sb===3&&e.db===9){ M.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.a=min(1.,diffuseColor.a*1.65);'); }; M.customProgramCacheKey=()=>'m2b39'; }   // dolu kızıl bıçak
+  if(M.blending===THREE.CustomBlending&&M.blendDst===THREE.OneFactor) M.forceSinglePass=true;   // toplamalı karışımda yüz sırası sonucu değiştirmez: tek geçiş (yoksa three her karede malzemeyi iki kez yeniden kurar)
   return M; }
 /* alfa kanalına yazılmaz: yoksa tuvalin alfası 1'in altına iner, sayfa zemini parçacık dörtgenleri boyunca kare kare sızar */
 function m2MatNew(cls,key,nf,sb,db,bb,co,fz){ const tx=M2FX.tex[cls+'/'+key]||null;
@@ -7693,7 +7694,7 @@ addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 function gfxApply(){ const p=gfxP();
   if(sun) sun.castShadow=!p||!!p.sh;
   PRMAX=p?Math.max(PRMIN,Math.min(PRBASE,p.pr)):PRBASE; if(PR>PRMAX||(GFX==='high'&&PR<PRMAX)){ PR=PRMAX; renderer.setPixelRatio(PR); resize(); }
-  { const a=ANI(); scene.traverse(o=>{ if(!o.isMesh&&!o.isSprite) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])) for(const k of ['map','normalMap','emissiveMap']){ const t=m&&m[k]; if(t&&t.anisotropy!==a&&t.image){ t.anisotropy=a; t.needsUpdate=true; } } }); } }
+  { const a=ANI(); scene.traverse(o=>{ if(!o.isMesh&&!o.isSprite) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])) for(const k of ['map','normalMap','emissiveMap']){ const t=m&&m[k]; if(t&&t.anisotropy!==a&&t.image){ if(TXB.done.has(t.source)){ txAniso(t,a); continue; } t.anisotropy=a; t.needsUpdate=true; } } }); } }
 function gfxMark(){ document.querySelectorAll('#gfxOpts button').forEach(b=>b.classList.toggle('on',b.dataset.g===GFX)); }
 /* ===== Sistem menüsü ve seçenekler ===== */
 const OPT=(()=>{ const d={cam:1,fog:1,tgt:1,chat:1,name:1,dmg:1,bw:0,bx:0,shn:1,sfxv:1,bgmv:1}; try{ return Object.assign(d,JSON.parse(localStorage.getItem('m2.opt')||'{}')); }catch(e){ return d; } })();
@@ -8901,7 +8902,7 @@ function m2Evict(keepIds){ try{
     for(const [m0,m1] of D.matC){ addM(m0); addM(m1); }
     for(const gl of Object.values(D.npcM)) addG(gl); }
   const mk=new Set(), tk=new Set(); for(const D of Object.values(M2D)){ D.mobM.forEach(m=>mk.add(m)); D.mobT.forEach(t=>tk.add(t)); }
-  const off=[]; for(const m of Object.keys(M2MOBG)) if(!mk.has(m)){ addG(M2MOBG[m]); delete M2MOBG[m]; off.push(m); }
+  const off=[]; for(const m of Object.keys(M2MOBG)) if(!mk.has(m)){ addG(M2MOBG[m]); for(const b of M2MOBG[m].bake||[]) geo.add(b.bg); delete M2MOBG[m]; off.push(m); }
   for(const t of Object.keys(M2STEX)) if(!tk.has(t)){ tex.add(M2STEX[t]); delete M2STEX[t]; }
   for(const g of geo) g.dispose(); for(const m of mat) m.dispose();
   for(const t of tex){ t.dispose(); const im=t.image; if(im&&im.close) im.close(); }
@@ -9206,7 +9207,9 @@ function visOnlyMW(o){ o.updateMatrixWorld=function(force){ if(this.visible) THR
 /* Metin taşı: 89 parçalı deri (skinned) model. Durağan duruşta parçalar CPU'da bir kez yerleştirilip tek düz ağa birleştirilir:
    bazı telefon GPU'larında 89 kemikli deri çizimi açıya göre parçaları kaybettiriyordu (yarısı görünmüyor). Ölünce parçalanma klibi için
    asıl deri model geri açılır. Ek kazanç: 89 çizim çağrısı → 1. */
-function m2StoneBake(g,root,mixer,fx){ try{
+function m2StoneBake(g,root,mixer,fx,gl,MK){ try{
+  const kur=(bg,mat)=>{ const me=new THREE.Mesh(bg,mat); me.castShadow=!coarse; me.frustumCulled=false; me.userData.stoneBake=1; g.add(me); return me; };
+  if(gl.bake){ const S=[]; root.traverse(o=>{ if(o.isSkinnedMesh) S.push(o); }); fx.stoneBake={baked:gl.bake.map(b=>kur(b.bg,MK.get(b.src))),sk:S}; for(const o of S) o.visible=false; return; }   // model başına bir kez hesaplanır, sonraki taşlar aynı ağı paylaşır
   mixer.update(0); g.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(), v=new THREE.Vector3(), w=new THREE.Vector3(), nm=new THREE.Vector3();
   const sk=[]; root.traverse(o=>{ if(o.isSkinnedMesh) sk.push(o); }); if(!sk.length) return;
   const byMat=new Map();
@@ -9216,14 +9219,16 @@ function m2StoneBake(g,root,mixer,fx){ try{
       if(N0){ /* normal: konum + küçük normal kaymasını da aynı kemikle taşı */ w.fromBufferAttribute(P0,i); nm.fromBufferAttribute(N0,i); const q=w.clone().addScaledVector(nm,1); o.applyBoneTransform(i,q); q.applyMatrix4(o.matrixWorld).applyMatrix4(inv); q.sub(v).normalize(); L.n.push(q.x,q.y,q.z); }
       if(U0) L.u.push(U0.getX(i),U0.getY(i)); };
     if(idx) for(let k=0;k<idx.count;k++) put(idx.getX(k)); else for(let k=0;k<P0.count;k++) put(k); }
-  const baked=[];
+  const baked=[], bake=[];
   for(const [mat,L] of byMat){ const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(L.p,3)); if(L.n.length) bg.setAttribute('normal',new THREE.Float32BufferAttribute(L.n,3)); else bg.computeVertexNormals(); if(L.u.length) bg.setAttribute('uv',new THREE.Float32BufferAttribute(L.u,2));
-    const me=new THREE.Mesh(bg,mat); me.castShadow=!coarse; me.frustumCulled=false; me.userData.stoneBake=1; g.add(me); baked.push(me); }
+    bg.computeBoundingSphere(); baked.push(kur(bg,mat)); bake.push({bg,src:[...MK].find(e=>e[1]===mat)[0]}); }
+  gl.bake=bake;
   for(const o of sk) o.visible=false;
   fx.stoneBake={baked,sk}; } catch(e){ console.warn('[M2] taş birleştirme',e); } }
 function m2MobMk(d){ return ()=>{
   const gl=M2MOBG[d.m], root=cloneSkinned(gl.scene), g=new THREE.Group(); g.add(root); hideBones(root);
-  root.traverse(o=>{ if(o.isSkinnedMesh){ o.material=o.material.clone(); o.material.roughness=1; o.material.metalness=0; o.castShadow=!coarse; o.frustumCulled=false; } });
+  const MK=new Map();   // aynı kaynak malzeme → canavar başına tek kopya (taş birleştirme malzemeye göre gruplar; parça başına kopya, taşı 89 çizimde bırakıyordu)
+  root.traverse(o=>{ if(o.isSkinnedMesh){ const s=o.material; if(!MK.has(s)) MK.set(s,s.clone()); o.material=MK.get(s); o.material.roughness=1; o.material.metalness=0; o.castShadow=!coarse; o.frustumCulled=false; } });
   const mixer=new THREE.AnimationMixer(root), acts={}; for(const c of gl.animations){ const a=mixer.clipAction(c); acts[c.name]=a; if(c.name!=='idle'&&c.name!=='idle1'&&c.name!=='walk'&&c.name!=='run'){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } }
   const dur=k=>acts[k]?acts[k].getClip().duration:0;
   const fx={lfx:M2MOBLOOP[d.m]||null,kind:'croc',atkName:'attack',mixer,acts,cur:'idle',curA:acts.idle||null,lockT:0,atkT:0,dead:false,sinceHit:9,ts:{},atkDur:dur('attack')||1,atkImpact:(dur('attack')||1)*.45,walkRef:d.wr,runRef:d.rr,runAt:2.2,
@@ -9232,7 +9237,7 @@ function m2MobMk(d){ return ()=>{
       f.atkName=k; f.atkDur=dur(k); f.atkImpact=dur(k)*(k.startsWith('special')?.55:.45); }, snd:d.m, sg:g, bone:n=>root.getObjectByName(n.replace(/\s+/g,'_'))};
   if(d.tx&&M2STEX[d.tx]) root.traverse(o=>{ if(o.isSkinnedMesh){ o.material.map=M2STEX[d.tx]; o.material.emissive=new THREE.Color(0xffffff); o.material.emissiveMap=M2STEX[d.tx]; o.material.emissiveIntensity=0; } });
   if(acts.idle){ acts.idle.play(); acts.idle.time=R()*dur('idle'); }
-  if(d.st) m2StoneBake(g,root,mixer,fx);
+  if(d.st) m2StoneBake(g,root,mixer,fx,gl,MK);
   return {g,legs:[],arms:[],head:null,tail:null,h:d.h,fx,root,ranged:!!d.rg}; }; }
 /* Metin taşı çağrısı birebir (m2dev-server-src char_state.cpp __StateIdle_Stone): canı %99, 90, 80 … 10'a inince o eşiğin grupları doğar.
    Her grup: taşın group.txt aralığından rastgele bir grup (mob_proto attack_speed–move_speed arası vnum) · taşın çevresinde ±r metrelik karede. */
@@ -9273,7 +9278,7 @@ function stnPick(p,init){ if(!p.al) return null; const B=halfOf(MAP.id)-4;
     p.x=x; p.z=z; p.fix=1; return {x,z}; }
   return null; }
 function m2RegenTick(dt){ if(!M2REG) return; M2REG.t-=dt; if(M2REG.t>0) return; M2REG.t=.6; const px=P.pos.x, pz=P.pos.z;
-  const vis=coarse?90:130, cap=coarse?75:110, cand=[], L=[];   // aynı anda en çok cap canavar; ölüler ve Metin taşları sayılmaz
+  const vis=coarse?90:130, cap=coarse?60:110, cand=[], L=[];   // aynı anda en çok cap canavar; ölüler ve Metin taşları sayılmaz
   /* yürüyüş yönü: gidilen taraftaki noktalar önceliklidir (puan = uzaklık, arkada kalan 1,8 kat uzak sayılır); durunca eşitlenir */
   { const dx=px-(M2REG.lx??px), dz=pz-(M2REG.lz??pz), d=Math.hypot(dx,dz); M2REG.lx=px; M2REG.lz=pz; if(d>30){ M2REG.ux=M2REG.uz=0; } else { const k=d>.5?.6:.15, a=d>.5?1/d:0; M2REG.ux=(M2REG.ux||0)*(1-k)+dx*a*k; M2REG.uz=(M2REG.uz||0)*(1-k)+dz*a*k; } }
   const puan=(x,z,d)=>d*(1.4-.4*((x-px)*M2REG.ux+(z-pz)*M2REG.uz)/(d+.01));
@@ -9292,7 +9297,7 @@ function m2RegenTick(dt){ if(!M2REG) return; M2REG.t-=dt; if(M2REG.t>0) return; 
   M2REG.q=[...must,...q];
   if(!M2REG.warm){ M2REG.warm=1; while(M2REG.q.length) m2SpawnOne(); } }   // ilk tarama (harita girişi): hepsi hemen
 /* geride kalan canavar silinmez, türüne göre saklanır; aynı türden canavar doğacağında yeniden kullanılır (kopyalama takılması olmaz). Harita değişince boşalır */
-const MOBDEP={L:new Map(),n:0,max:90};
+const MOBDEP={L:new Map(),n:0,max:coarse?24:60};
 function mobSakla(m){ const v=m.m2p&&m.m2p.v; if(!v||m.dead||m.ob||m.temp||m.T.boss||m.T.stone){ removeMob(m); return; }
   if(MOBDEP.n>=MOBDEP.max) for(const [k,L] of MOBDEP.L){ if(L.length){ freeSkel(L.shift().group); MOBDEP.n--; break; } MOBDEP.L.delete(k); }   // dolunca en uzun süredir kullanılmayan tür boşalır
   mobLoopStop(m); if(m.smkI) stnFxStop(m); m.gone=true; m.m2p=null; m.dmap=MAP.id; scene.remove(m.group); m.tag.remove(); mobs.splice(mobs.indexOf(m),1); mobHits.splice(mobHits.indexOf(m.hit),1); if(P.target===m) P.target=null;
@@ -9927,6 +9932,18 @@ function updateMapPrompt(){
 function tryTravel(){ if(!TRAVEL.near||TRAVEL.busy||S.dead||!TRAVEL.to) return; if(TRAVEL.to==='__menu'){ toggleTP(); return; } if(TRAVEL.to.startsWith('w:')){ const w=(M2WARP[MAP.id]||[]).find(q=>'w:'+q.to===TRAVEL.to); if(w) travelTo(w.to,{at:w.at}); return; } travelTo(TRAVEL.to); }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* ön-ısıtma: gölgelendirici derleme + doku yüklemesi, harita geçişinin karartması arkasında yapılır; oyuncu ilk karelerde takılma görmez */
+/* bellek: ekran kartına yüklenmiş harita/NPC/canavar dokularının çözülmüş kopyası (ImageBitmap) bırakılır; görüntü ekran kartındaki kopyadan çizilir, değişmez.
+   Bir kaynağı kullanan görünen bütün dokular yüklendikten 6 sn sonra kapatılır; oyuncunun (zırh/saç/silah) dokuları ellenmez. Bağlam kaybında (webglcontextrestored) sayfa yenilenir. */
+const TXB={done:new WeakSet(),seen:new WeakMap(),t:0,n:0,mb:0};
+function txAniso(t,a){ try{ const p=renderer.properties.get(t), gl=renderer.getContext(), ex=gl.getExtension('EXT_texture_filter_anisotropic'); if(!p.__webglTexture||!ex) return; renderer.state.bindTexture(gl.TEXTURE_2D,p.__webglTexture); gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(a,renderer.capabilities.getMaxAnisotropy())); t.anisotropy=a; p.__currentAnisotropy=a; }catch(_){} }
+function txBirak(dt){ if((TXB.t-=dt)>0||TRAVEL.busy||!started) return; TXB.t=4; const S=new Map(), now=time, oyuncu=new Set();
+  const topla=(o,f)=>{ for(const m of [].concat(o.material||[])) if(m) for(const k of TEXKEYS){ const t=m[k]; if(t&&t.isTexture&&t.source.data instanceof ImageBitmap) f(t); } };
+  playerGroup.traverse(o=>topla(o,t=>oyuncu.add(t.source)));
+  scene.traverse(o=>topla(o,t=>{ if(TXB.done.has(t.source)||oyuncu.has(t.source)) return; let a=S.get(t.source); if(!a) S.set(t.source,a=new Set()); a.add(t); }));
+  for(const [s,ts] of S){ let ok=true; for(const t of ts){ const p=renderer.properties.get(t); if(!p.__webglInit||p.__version!==t.version){ ok=false; break; } }
+    if(!ok){ TXB.seen.delete(s); continue; } const t0=TXB.seen.get(s); if(t0===undefined||t0>now){ TXB.seen.set(s,now); continue; } if(now-t0<6) continue;
+    TXB.mb+=s.data.width*s.data.height*4/1e6; TXB.n++; TXB.done.add(s); s.data.close(); } }
+renderer.domElement.addEventListener('webglcontextrestored',()=>{ try{ if(started) saveGame(); }catch(_){} location.reload(); });
 const TEXKEYS=['map','normalMap','aoMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','bumpMap','lightMap'];
 function prewarm(){ try{
   renderer.compile(scene,camera);
@@ -10177,7 +10194,7 @@ function respawn(m){
   let x=m.home.x,z=m.home.z; if(Math.hypot(x-P.pos.x,z-P.pos.z)<12){ m.respT=m.st=0; m.dead=true; m.respT=6; m.st=0; return; }
   m.group.position.set(x,hAt(x,z),z); m.group.rotation.set(0,m.yaw,0); m.group.scale.setScalar(m.T.scale*(m.sk||1)); m.st=0; if(m.b.fx){ fxReset(m.b.fx); if(m.b.fx.lfx) mobLoopFx(m); if(isStoneM(m)&&m.b.fx.snd&&Math.hypot(x-P.pos.x,z-P.pos.z)<60) m2MobFx(m.b.fx,'spawn'); }
 }
-function removeMob(m){ mobLoopStop(m); if(m.smkI) stnFxStop(m); m.gone=true; scene.remove(m.group); freeSkel(m.group); { const sb=m.b.fx&&m.b.fx.stoneBake; if(sb) for(const q of sb.baked) q.geometry.dispose(); } m.tag.remove(); mobs.splice(mobs.indexOf(m),1); mobHits.splice(mobHits.indexOf(m.hit),1); if(P.target===m) P.target=null; }
+function removeMob(m){ mobLoopStop(m); if(m.smkI) stnFxStop(m); m.gone=true; scene.remove(m.group); freeSkel(m.group); m.tag.remove(); mobs.splice(mobs.indexOf(m),1); mobHits.splice(mobHits.indexOf(m.hit),1); if(P.target===m) P.target=null; }
 
 function updateDrops(dt){ for(const d of drops){ d.age+=dt; const k=clamp(d.age/.5,0,1); d.g.position.x=lerp(d.g.position.x,d.x,.2); d.g.position.z=lerp(d.g.position.z,d.z,.2); const gy=hAt(d.g.position.x,d.g.position.z)+.02; d.g.position.y=lerp(d.y0,gy,k*k)+(k>=1?0:Math.sin(k*3.14)*.8); if(k>=1) dropFx(d); if(d.age>90){ if(d.fx) d.fx.stop=true; scene.remove(d.g); drops.splice(drops.indexOf(d),1); dropHits.splice(dropHits.indexOf(d.hit),1); break; } } dropTags(); }
 
@@ -10475,7 +10492,7 @@ function frame(now){
     for(const u of [4,5]) if(POTCD[u]>0) POTCD[u]=Math.max(0,POTCD[u]-dt);
     if(PF) pf('cull');
     if(!TRAVEL.busy){
-    updatePlayer(dt); updateMount(dt,time); petTick(dt); gpTick(dt); updateWings(dt); updateKW(dt); updateSash(dt); mkTryTick(dt); netUpdate(dt); M2SP_U.uSpT.value=(M2SP_U.uSpT.value+dt*.42)%1;   /* g_specularSpd 0,007/kare */ if(started) horseGift(dt); if(PF) pf('player'); updatePlants(dt); if(PF) pf('plants');
+    updatePlayer(dt); updateMount(dt,time); petTick(dt); gpTick(dt); updateWings(dt); updateKW(dt); updateSash(dt); mkTryTick(dt); txBirak(dt); netUpdate(dt); M2SP_U.uSpT.value=(M2SP_U.uSpT.value+dt*.42)%1;   /* g_specularSpd 0,007/kare */ if(started) horseGift(dt); if(PF) pf('player'); updatePlants(dt); if(PF) pf('plants');
     if(mixer){ mixer.update(dt); model.updateMatrixWorld(true); groundFix(); overlayPose(time); updateSwordFx(dt,time); }
     if(PF) pf('playerAnim');
     if(dwMix.length) updateSmith(dt);
