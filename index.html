@@ -1585,7 +1585,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798405361;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798409295;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -5695,6 +5695,14 @@ function prepPlants(root){
     geo.computeBoundingBox(); geo.computeBoundingSphere(); let mats=(Array.isArray(o.material)?o.material:[o.material]).map(getMat); ({geo:o._g,mats}=compactGroups(geo,mats)); const g2=o._g; delete o._g;
     T[o.name]={geo:g2,mats,h:geo.boundingBox.max.y,w:Math.max(geo.boundingBox.max.x-geo.boundingBox.min.x,geo.boundingBox.max.z-geo.boundingBox.min.z)};
   });
+  try{ /* aynı boydaki yaprak dokuları tek katmanlı dokuda: ağaç başına 3 → 2 çizim (görüntü aynı) */
+    const by=new Map(); for(const m of matCache.values()) if(m.map&&m.map.image&&m.map.image.width&&m.alphaTest>0&&m.map.wrapS===THREE.RepeatWrapping&&m.map.wrapT===THREE.RepeatWrapping){ const k=m.map.image.width+'x'+m.map.image.height; if(!by.has(k)) by.set(k,[]); by.get(k).push(m); }
+    for(const L of by.values()){ if(L.length<2||L.length>64) continue; const X=m2ArrTex(L[0].map.image.width,L[0].map.image.height,L.map(m=>m.map)), M=m2ArrMat(L[0],X); M.name='yaprak'; M.emissive=new THREE.Color(0xffffff); M.emissiveMap=X; M.emissiveIntensity=L[0].emissiveIntensity;
+      for(const e of Object.values(T)){ if(!e.mats.some(m=>L.includes(m))||e.geo.groups.length<2) continue; const n=e.geo.attributes.position.count, a=new Float32Array(n), I=e.geo.index;
+        for(const g of e.geo.groups){ const q=L.indexOf(e.mats[g.materialIndex]); if(q<0) continue; for(let i=g.start;i<g.start+g.count;i++) a[I?I.getX(i):i]=q; }
+        e.geo.setAttribute('lyr',new THREE.BufferAttribute(a,1)); const c=compactGroups(e.geo,e.mats.map(m=>L.includes(m)?M:m)); e.geo=c.geo; e.mats=c.mats; }
+      if(!Object.values(T).some(e=>e.mats.some(m=>L.includes(m)))) for(const m of L) m.map.dispose(); }
+  }catch(e){ console.warn('[Bitki] katmanlı yaprak atlandı',e); }
   PLANTS={T}; PLANT_STATS.templates=Object.keys(T).length; PLANT_STATS.textures=tex.size; PLANT_STATS.materials=matCache.size;
   console.info('[Bitki] FBX: '+PLANT_STATS.templates+' model, '+PLANT_STATS.materials+' materyal, '+PLANT_STATS.textures+' doku yüklendi');
 }
@@ -8852,6 +8860,41 @@ function m2MergeParts(parts){ if(parts.length<2) return parts; const G=new Map()
     try{ const gs=L.map(p=>{ const q=p.geo.clone(); q.applyMatrix4(p.mw); return q; }); const m=mergeGeometries(gs,false); gs.forEach(q=>q.dispose());
       if(!m){ out.push(...L); continue; } m.computeBoundingSphere(); out.push({geo:m,mat,mw:new THREE.Matrix4()}); }catch(e){ out.push(...L); } }
   return out; }
+/* harita nesneleri: aynı boydaki kaplamalar tek katmanlı dokuda (sampler2DArray) toplanır → bir binanın 14 ayrı kaplamalı parçası tek çizim olur.
+   Pikseller, mipmap, süzme ve ışık aynıdır (sRGB8_A8 + generateMipmap, three'nin tek dokuda yaptığı gibi). Kaynak resimler yüklenince kapatılır. */
+function m2ArrMat(q,T){ const m=new THREE.MeshLambertMaterial({map:T,color:q.color,alphaTest:q.alphaTest,transparent:false,side:q.side,vertexColors:q.vertexColors}); m.name='m2arr'; const T2E='#ifdef USE_EMISSIVEMAP\nuniform sampler2DArray emissiveMap;\n#endif', EF='#ifdef USE_EMISSIVEMAP\ntotalEmissiveRadiance*=texture(emissiveMap,vec3(vEmissiveMapUv,floor(vLyr+.5))).rgb;\n#endif';
+  m.onBeforeCompile=s=>{ s.vertexShader='attribute float lyr; varying float vLyr;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vLyr=lyr;');
+    s.fragmentShader='varying float vLyr;\n'+s.fragmentShader.replace('#include <map_pars_fragment>','uniform sampler2DArray map;').replace('#include <emissivemap_pars_fragment>',T2E).replace('#include <emissivemap_fragment>',EF).replace('#include <map_fragment>','diffuseColor*=texture(map,vec3(vMapUv,floor(vLyr+.5)));'); };
+  m.customProgramCacheKey=()=>'m2arr'; return m; }
+function m2ArrTex(w,h,L){ const gl=renderer.getContext(), T2=gl.TEXTURE_2D_ARRAY, x=gl.createTexture(), T=new THREE.DataArrayTexture(null,w,h,L.length), lv=Math.floor(Math.log2(Math.max(w,h)))+1;
+  T.wrapS=T.wrapT=THREE.RepeatWrapping; T.minFilter=THREE.LinearMipmapLinearFilter; T.magFilter=THREE.LinearFilter; T.colorSpace=THREE.SRGBColorSpace; T.anisotropy=ANI(); const fb=gl.createFramebuffer();
+  renderer.state.activeTexture(gl.TEXTURE0); renderer.state.bindTexture(T2,x); gl.texStorage3D(T2,lv,gl.SRGB8_ALPHA8,w,h,L.length);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  L.forEach((t,i)=>{ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,t.flipY); const iw=t.image.width, ih=t.image.height; for(let y=0;y<h;y+=ih) for(let x0=0;x0<w;x0+=iw) gl.texSubImage3D(T2,0,x0,y,i,iw,ih,1,gl.RGBA,gl.UNSIGNED_BYTE,t.image); });   /* küçük resim katmana döşenir; uv aynı oranda küçülür: piksel yoğunluğu ve mipmap aynı */
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false); gl.generateMipmap(T2);
+  /* denetim: en küçük mipmap boşsa (sürücü hatası) katmanlı doku kullanılmaz, çağıran eski yola döner */
+  { renderer.state.bindFramebuffer(gl.FRAMEBUFFER,fb); let dolu=0; const q=new Uint8Array(4), K=[0,L.length>>1,L.length-1]; for(const l of K){ gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,x,lv-1,l); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,q); if(q[0]+q[1]+q[2]+q[3]) dolu++; }
+    renderer.state.bindFramebuffer(gl.FRAMEBUFFER,null); gl.deleteFramebuffer(fb); if(dolu<K.length||window.__arrBoz){ renderer.state.bindTexture(T2,null); gl.deleteTexture(x); throw new Error('mipmap boş ('+dolu+'/'+K.length+')'); } }
+  gl.texParameteri(T2,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(T2,gl.TEXTURE_WRAP_T,gl.REPEAT); gl.texParameteri(T2,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(T2,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const p=renderer.properties.get(T); p.__webglTexture=x; p.__webglInit=true; p.__version=T.version; TXB.done.add(T.source); txAniso(T,T.anisotropy);
+  T.addEventListener('dispose',()=>{ gl.deleteTexture(x); renderer.properties.remove(T); }); return T; }
+function m2ArrModels(models){ const A={tex:[],mat:[],n:0}; try{
+  const ok=q=>!Array.isArray(q)&&q.map&&q.map.image instanceof ImageBitmap&&q.map.image.width>0&&q.map.wrapS===THREE.RepeatWrapping&&q.map.wrapT===THREE.RepeatWrapping&&q.map.channel===0, kotu=new Set(), S=new Map();
+  const boy=im=>{ for(const s of [256,512,1024]) if(im.width<=s&&im.height<=s&&s%im.width===0&&s%im.height===0) return [s,s]; return [im.width,im.height]; };
+  const uygun=p=>ok(p.mat)&&p.geo.attributes.uv&&!p.geo.morphAttributes.position&&p.geo.groups.length<2;
+  for(const L of Object.values(models)) for(const p of L) if(!uygun(p)) for(const q of [].concat(p.mat)) if(q.map) kotu.add(q.map);
+  for(const L of Object.values(models)) for(const p of L){ const t=p.mat.map; if(!uygun(p)||kotu.has(t)) continue; const k=boy(t.image).join('x'); if(!S.has(k)) S.set(k,new Set()); S.get(k).add(t); }
+  const yer=new Map(), MM=new Map();
+  for(const s of S.values()){ const L=[...s]; for(let i=0;i<L.length;i+=64){ const D=L.slice(i,i+64), T=m2ArrTex(...boy(D[0].image),D); A.tex.push(T); D.forEach((t,j)=>yer.set(t,[T,j])); } }
+  for(const nm in models){ for(const p of models[nm]){ const y=!Array.isArray(p.mat)&&yer.get(p.mat.map); if(!y||!uygun(p)) continue; const q=p.mat, k=[y[0].uuid,q.alphaTest,q.side,q.vertexColors,q.color.getHex()].join();
+      if(!MM.has(k)){ const m=m2ArrMat(q,y[0]); MM.set(k,m); A.mat.push(m); } p.geo=p.geo.clone(); { const im=q.map.image, [W,H]=boy(im), u=p.geo.attributes.uv; if(W!==im.width||H!==im.height){ const a=new Float32Array(u.count*2); for(let i=0;i<u.count;i++){ a[i*2]=u.getX(i)*im.width/W; a[i*2+1]=u.getY(i)*im.height/H; } p.geo.setAttribute('uv',new THREE.BufferAttribute(a,2)); } } p.geo.setAttribute('lyr',new THREE.BufferAttribute(new Float32Array(p.geo.attributes.position.count).fill(y[1]),1)); p.mat=MM.get(k); }
+    models[nm]=m2MergeParts(models[nm]); }
+  for(const t of yer.keys()){ TXB.mb+=t.image.width*t.image.height*4/1e6; t.dispose(); t.image.close(); A.n++; }
+}catch(e){ console.warn('[M2] katmanlı doku atlandı',e); if(!A.mat.length){ for(const x of A.tex) x.dispose(); A.tex.length=0; } } return A; }
+/* aynı resmi taşıyan modeller (köy paketinde 789 resmin 201'i farklı) resmi bir kez çözer ve ekran kartına bir kez yükler */
+function m2TexOrtak(GL){ const C=new Map(); GL.pluginCallbacks.unshift(ps=>({name:'M2_ORTAK',loadTexture:i=>{ const j=ps.json, d=j.textures[i], e=d.extensions&&d.extensions.EXT_texture_webp, s=e?e.source:d.source, im=j.images&&j.images[s]; if(!im||im.bufferView===undefined) return null;
+  return ps.getDependency('bufferView',im.bufferView).then(b=>{ const n=b.byteLength>>2, a=new Uint32Array(b.byteLength%4||b.byteOffset%4?b.slice(0,n*4):b,0,n); let h=2166136261, g=5381; for(let k=0;k<n;k++){ h=Math.imul(h^a[k],16777619); g=(Math.imul(g,33)+(a[k]>>>7))|0; }
+    const key=[b.byteLength,h,g,JSON.stringify((j.samplers||[])[d.sampler]||0)].join(); if(!C.has(key)) C.set(key,ps.loadTextureImage(i,s,ps.textureLoader)); return C.get(key); }); }})); }
 async function loadM2(id){
   if(M2D[id]) return M2D[id]; const c=M2_DEF[id], B=c.dir; const t0=performance.now();
   const ok=r=>{ if(!r.ok) throw new Error(r.url+' yüklenemedi ('+r.status+')'); return r; };
@@ -8872,12 +8915,13 @@ async function loadM2(id){
   const shdT=new THREE.DataTexture(shd,GW,GH,THREE.RedFormat); shdT.magFilter=shdT.minFilter=THREE.LinearFilter; shdT.needsUpdate=true;
   const tsc=new Float32Array(32); M.tex.forEach(t=>tsc[t.id]=t.u);
   // modeller: GLB → Lambert (Metin2 tek dokulu, ışık modeli diffuse), MASK saydamlık → alphaTest
-  const names=[...new Set(M.objs.map(o=>o[0]))], models={}, GL=new GLTFLoader(), matC=new Map();
+  const names=[...new Set(M.objs.map(o=>o[0]))], models={}, GL=new GLTFLoader(), matC=new Map(), matK=new Map(); m2TexOrtak(GL);
   const conv=m=>{ if(matC.has(m)) return matC.get(m); if(m.map){ m.map.colorSpace=THREE.SRGBColorSpace; m.map.anisotropy=ANI(); }
-    const q=new THREE.MeshLambertMaterial({map:m.map||null,color:m.map?0xffffff:(m.color||0xffffff),alphaTest:m.alphaTest>0?.5:0,transparent:false,side:THREE.DoubleSide}); if(m.vertexColors){ q.vertexColors=true; q.color.setScalar(c.lm||1); } /* köşe rengi: zindan bloğunun orijinal ışık haritası (m2map.py M2LM) */ q.name=m.name; matC.set(m,q); return q; };
+    const q=new THREE.MeshLambertMaterial({map:m.map||null,color:m.map?0xffffff:(m.color||0xffffff),alphaTest:m.alphaTest>0?.5:0,transparent:false,side:THREE.DoubleSide}); if(m.vertexColors){ q.vertexColors=true; q.color.setScalar(c.lm||1); } /* köşe rengi: zindan bloğunun orijinal ışık haritası (m2map.py M2LM) */ q.name=m.name; const k=[q.map?q.map.uuid:m.uuid,q.alphaTest,q.vertexColors,q.color.getHex()].join(), v=matK.get(k); if(v){ matC.set(m,v); return v; } matK.set(k,q); matC.set(m,q); return q; };
   await Promise.all(names.map(async nm=>{ try{ const ab=await fetch((c.mdir||B)+'models/'+nm+'.glb').then(ok).then(r=>r.arrayBuffer()); const g=await GL.parseAsync(ab,'');
     g.scene.updateMatrixWorld(true); const parts=[]; g.scene.traverse(o=>{ if(o.isMesh){ o.geometry.computeBoundingSphere(); parts.push({geo:o.geometry,mat:Array.isArray(o.material)?o.material.map(conv):conv(o.material),mw:o.matrixWorld.clone()}); } }); models[nm]=m2MergeParts(parts);
   }catch(e){ console.warn('[M2] model yüklenemedi: '+nm,e); } }));
+  const ARR=m2ArrModels(models);
   let NPC=[]; try{ NPC=await fetch(B+'npc.json').then(ok).then(r=>r.json()); }catch(e){ console.warn('[M2] npc.json yok',e); }
   for(const o of NPC.filter(q=>q.v===9003)){ const ry=o.d>0?(o.d-1)*Math.PI/4:0; NPC.push({v:-2,m:'hunter',n:'Avcı',x:o.x+Math.cos(ry)*3,z:o.z-Math.sin(ry)*3,d:o.d}); NPC.push({v:-3,m:'chagirap',n:'Biyolog Chaegirab',x:o.x-Math.cos(ry)*3,z:o.z+Math.sin(ry)*3,d:o.d}); NPC.push({v:-4,m:'death_guard_dane',n:'Jae-Seon Kim',x:o.x-Math.cos(ry)*5.6,z:o.z+Math.sin(ry)*5.6,d:o.d}); NPC.push({v:-6,m:'scholar_beige_m',n:'Theowahdan',x:o.x,z:o.z,d:o.d}); NPC.push({v:-5,m:'yang_shin',n:'Yang-Shin',x:o.x+Math.cos(ry)*5.6,z:o.z-Math.sin(ry)*5.6,d:o.d}); }   // satıcının bir yanında Avcı, öbür yanında Biyolog; Jae-Seon Kim meydanda   // Avcı: her köyde Genel Mağaza satıcısının yanında
   const npcM={}; await Promise.all([...new Set([...NPC.map(o=>o.m),])].map(async m=>{ try{ npcM[m]=await GL.loadAsync('m2/npc/'+m+'.glb'); }catch(e){ console.warn('[M2] NPC modeli yüklenemedi: '+m,e); } }));
@@ -8886,7 +8930,7 @@ async function loadM2(id){
   const STV=REG.map(r=>r[0]).filter(v=>M2STONE_GRP[v]).flatMap(v=>M2STONE_GRP[v].flatMap(g=>g[1])).concat(c.xmob||[]);   // taşların çağırdığı canavarlar + haritanın sonradan çağırdığı (ör. Barones'in ini)
   await Promise.all([...new Set(REG.map(r=>r[0]).concat(STV).map(v=>M2MOB[v]&&M2MOB[v].m).filter(m=>m&&!M2MOBG[m]))].map(async m=>{ try{ M2MOBG[m]=await GL.loadAsync('m2/mob/'+m+'.glb'); }catch(e){ console.warn('[M2] canavar modeli yüklenemedi: '+m,e); } }));
   const mobV=REG.map(r=>r[0]).concat(STV).map(v=>M2MOB[v]).filter(Boolean), mobM=new Set(mobV.map(d=>d.m)), mobT=new Set(mobV.map(d=>d.tx).filter(Boolean));
-  const D=M2D[id]={id,c,mobM,mobT,M,bin:BIN,NPC,npcM,regen:REG,TA,tileT,shdT,tsc,hgt,HW,attr,GW,GH,models,matC};
+  const D=M2D[id]={id,c,mobM,mobT,M,bin:BIN,NPC,npcM,regen:REG,TA,tileT,shdT,tsc,hgt,HW,attr,GW,GH,models,matC,ARR};
   console.info('[M2] '+M.map+' verisi: '+M.areas.length+' alan, '+names.length+' model, '+M.objs.length+' nesne, '+M.trees.length+' ağaç noktası ('+Math.round(performance.now()-t0)+' ms)');
   return D;
 }
@@ -8897,7 +8941,7 @@ function m2Evict(keepIds){ try{
   const geo=new Set(), mat=new Set(), tex=new Set();
   const addM=m=>{ for(const q of [].concat(m||[])) if(!mat.has(q)){ mat.add(q); for(const k in q){ const t=q[k]; if(t&&t.isTexture) tex.add(t); } } };
   const addG=gl=>gl&&gl.scene.traverse(o=>{ if(o.geometry) geo.add(o.geometry); if(o.material) addM(o.material); });
-  for(const k of gone){ const D=M2D[k]; delete M2D[k]; tex.add(D.TA).add(D.tileT).add(D.shdT);
+  for(const k of gone){ const D=M2D[k]; delete M2D[k]; tex.add(D.TA).add(D.tileT).add(D.shdT); for(const x of D.ARR.tex) tex.add(x); for(const m of D.ARR.mat) mat.add(m);
     for(const L of Object.values(D.models)) for(const p of L){ geo.add(p.geo); addM(p.mat); }
     for(const [m0,m1] of D.matC){ addM(m0); addM(m1); }
     for(const gl of Object.values(D.npcM)) addG(gl); }
@@ -8965,8 +9009,14 @@ function buildM2Map(id){
   M2OBJ.length=0; const bk=new Map(), _m=new THREE.Matrix4(), _q=new THREE.Quaternion(), _e=new THREE.Euler(), _v=new THREE.Vector3(), _s=new THREE.Vector3(1,1,1); let nObj=0;
   for(const [nm,x,y,z,rx,ry,rz] of M.objs){ if(!D.models[nm]) continue; const wx=x-c.ox, wz=z-c.oz, key=nm+'|'+Math.floor((wx+c.ox)/M2BK)+','+Math.floor((wz+c.oz)/M2BK);
     _e.set(0,THREE.MathUtils.degToRad(rz-(/DGLB04/i.test(nm)?33.3:0)),0); _m.compose(_v.set(wx,y,wz),_q.setFromEuler(_e),_s); if(!bk.has(key)) bk.set(key,{nm,l:[]}); bk.get(key).l.push(_m.clone()); nObj++; }
-  for(const {nm,l} of bk.values()) for(const pt of D.models[nm]){ const im=new THREE.InstancedMesh(pt.geo,pt.mat,l.length); l.forEach((mw,i)=>{ _m.multiplyMatrices(mw,pt.mw); im.setMatrixAt(i,_m); });
-    im.instanceMatrix.needsUpdate=true; im.computeBoundingSphere(); im.castShadow=false; im.receiveShadow=true; im.matrixAutoUpdate=false; scene.add(im); if(!pt.geo.boundingSphere) pt.geo.computeBoundingSphere(); M2OBJ.push({im,c:im.boundingSphere.center.clone(),r:im.boundingSphere.radius,sm:pt.geo.boundingSphere.radius<2.2}); }
+  /* aynı karedeki tekil ve küçük nesneler malzemeye göre tek ağda birleşir; çok kopyalı büyük modeller (köşe kopyası bellek ister) InstancedMesh kalır */
+  const BK=new Map(); let nBake=0; M2BAKE.length=0;
+  const koy=(im,c0,rr,sm)=>{ im.castShadow=false; im.receiveShadow=true; im.matrixAutoUpdate=false; scene.add(im); M2OBJ.push({im,c:c0.clone(),r:rr,sm}); };
+  for(const [key,{nm,l}] of bk) for(const pt of D.models[nm]){ if(!pt.geo.boundingSphere) pt.geo.computeBoundingSphere(); const sm=pt.geo.boundingSphere.radius<2.2, V=pt.geo.attributes.position.count;
+    if(pt.mat.name==='m2arr'&&pt.geo.index&&(V*l.length<=3000)){ const k=[key.split('|').pop(),sm,pt.mat.uuid,Object.keys(pt.geo.attributes).sort()].join('|'); if(!BK.has(k)) BK.set(k,{mat:pt.mat,sm:true,g:[]}); const b=BK.get(k); b.sm=b.sm&&sm; for(const mw of l) b.g.push([pt,mw]); continue; }
+    const im=new THREE.InstancedMesh(pt.geo,pt.mat,l.length); l.forEach((mw,i)=>{ _m.multiplyMatrices(mw,pt.mw); im.setMatrixAt(i,_m); }); im.instanceMatrix.needsUpdate=true; im.computeBoundingSphere(); koy(im,im.boundingSphere.center,im.boundingSphere.radius,sm); }
+  for(const {mat:bm,sm,g} of BK.values()){ const gs=g.map(([pt,mw])=>pt.geo.clone().applyMatrix4(_m.multiplyMatrices(mw,pt.mw))), q=gs.length>1?mergeGeometries(gs,false):gs[0]; if(!q){ console.warn('[M2] birleştirilemedi'); continue; } q.computeBoundingSphere(); { const at=function(){ this.array=new this.array.constructor(0); }; for(const k in q.attributes) q.attributes[k].onUpload(at); q.index.onUpload(at); } M2BAKE.push(q);   // ekran kartına yüklenince işlemci kopyası bırakılır
+    nBake+=g.length; koy(new THREE.Mesh(q,bm),q.boundingSphere.center,q.boundingSphere.radius,sm); }
   // köprüler: üstü yürünebilir yüzey (Metin2 nesne yüksekliği) — yukarı bakan üçgenler 4 m'lik ızgarada
   BRG=null; { const T=[], G=new Map(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), mm=new THREE.Matrix4();
     for(const [k,{nm,l}] of bk) if(/bridge|deviltowergate|brg\d*_|dglb\d*_|^5(_building)?$/i.test(nm)){ const stp=/deviltowergate/i.test(nm)?1.9:.7; for(const mw of l) for(const pt of D.models[nm]){ mm.multiplyMatrices(mw,pt.mw); const P0=pt.geo.attributes.position, I=pt.geo.index, n=I?I.count:P0.count;
@@ -9316,7 +9366,7 @@ function updateM2Npc(dt){ for(const n of M2NPCU){ const d=Math.hypot(n.pos.x-P.p
   const cx=n.pos.x-camera.position.x, cz=n.pos.z-camera.position.z, bh=d>9&&(cx*_mfx+cz*_mfz)<-.15*Math.hypot(cx,cz);   // kameranın arkasındaki NPC çizilmez (canavarlardaki gibi)
   n.g.visible=near&&!bh&&!n.hide; if(near&&!n.hide) npcMx(n.md,n.md.mx,n.pos,dt); } }
 /* M2 ayrıntı yönetimi (0.25 sn'de bir): arazi parçası LOD'u oyuncuya uzaklığa göre, nesne grupları sis ötesinde gizli */
-const M2TER=[], M2OBJ=[]; let m2LodT=0; const M2BK=128;   // nesne kovası: aynı model aynı 128 m karede tek InstancedMesh (256 m'de çizim çağrısı azalmadı, kırpma kötüleşti)
+const M2TER=[], M2OBJ=[], M2BAKE=[]; let m2LodT=0; const M2BK=128;   // nesne kovası: aynı model aynı 128 m karede tek InstancedMesh (256 m'de çizim çağrısı azalmadı, kırpma kötüleşti)
 function m2Lod(dt){ m2LodT-=dt; if(m2LodT>0) return; m2LodT=.25; const px=P.pos.x, pz=P.pos.z, l1=coarse?70:95, l2=coarse?150:200, far=(scene.fog?scene.fog.far:330)+40;
   for(const t of M2TER){ const d=Math.hypot(t.x-px,t.z-pz), lv=d<l1?0:d<l2?1:2; if(lv!==t.lv){ t.lv=lv; t.ms.geometry=t.L[lv]; } }
   const fs=coarse?70:100; for(const o of M2OBJ){ const d=Math.hypot(o.c.x-px,o.c.z-pz)-o.r; o.im.visible=d<(o.sm?fs:far); } }   // küçük süs nesneleri (nilüfer yaprağı, fıçı, kutu, ot; yarıçap < 2,2 m) sis içinde 70 m'den (telefon) uzakta çizilmez
@@ -9325,8 +9375,8 @@ function m2NpcsOff(){
   M2NPCU.length=0; m2TrNPC=null; if(M2NPC_SAVE){ npcs.splice(0,npcs.length,...M2NPC_SAVE.npcs); smithNPC=M2NPC_SAVE.smith; transNPC=M2NPC_SAVE.trans; M2NPC_SAVE=null; } }
 function leaveM2(old){
   const keep=new Set(); for(const ps of Object.values(M2CUR?M2CUR.models:{})) for(const p of ps) keep.add(p.geo);
-  for(const o of old.objs){ scene.remove(o); if(o.isInstancedMesh){ o.dispose(); if(!keep.has(o.geometry)&&!(PLANTS&&Object.values(PLANTS.T).some(t=>t.geo===o.geometry))) o.geometry.dispose(); } else if(o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }
-  for(const t of M2TER) for(const g of t.L) g.dispose(); M2TER.length=0; M2OBJ.length=0; if(terrain.children[0]) terrain.children[0].material.dispose();
+  for(const o of old.objs){ scene.remove(o); if(o.isInstancedMesh){ o.dispose(); if(!keep.has(o.geometry)&&!(PLANTS&&Object.values(PLANTS.T).some(t=>t.geo===o.geometry))) o.geometry.dispose(); } else if(o.isMesh){ o.geometry.dispose(); if(o.material.name!=='m2arr') o.material.dispose(); } }
+  for(const t of M2TER) for(const g of t.L) g.dispose(); M2TER.length=0; M2OBJ.length=0; for(const g of M2BAKE) g.dispose(); M2BAKE.length=0; if(terrain.children[0]) terrain.children[0].material.dispose();
   m2NpcsOff(); mobDepBos(); M2REG=null; mapFxOff(); cimOff();
   old.objs=[]; old.sets=[]; OBS[old.id]=[]; M2CUR=null; }
 function leaveMap(){
@@ -9935,7 +9985,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* bellek: ekran kartına yüklenmiş harita/NPC/canavar dokularının çözülmüş kopyası (ImageBitmap) bırakılır; görüntü ekran kartındaki kopyadan çizilir, değişmez.
    Bir kaynağı kullanan görünen bütün dokular yüklendikten 6 sn sonra kapatılır; oyuncunun (zırh/saç/silah) dokuları ellenmez. Bağlam kaybında (webglcontextrestored) sayfa yenilenir. */
 const TXB={done:new WeakSet(),seen:new WeakMap(),t:0,n:0,mb:0};
-function txAniso(t,a){ try{ const p=renderer.properties.get(t), gl=renderer.getContext(), ex=gl.getExtension('EXT_texture_filter_anisotropic'); if(!p.__webglTexture||!ex) return; renderer.state.bindTexture(gl.TEXTURE_2D,p.__webglTexture); gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(a,renderer.capabilities.getMaxAnisotropy())); t.anisotropy=a; p.__currentAnisotropy=a; }catch(_){} }
+function txAniso(t,a){ try{ const p=renderer.properties.get(t), gl=renderer.getContext(), ex=gl.getExtension('EXT_texture_filter_anisotropic'); const T2=t.isDataArrayTexture?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D; if(!p.__webglTexture||!ex) return; renderer.state.bindTexture(T2,p.__webglTexture); gl.texParameterf(T2,ex.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(a,renderer.capabilities.getMaxAnisotropy())); t.anisotropy=a; p.__currentAnisotropy=a; }catch(_){} }
 function txBirak(dt){ if((TXB.t-=dt)>0||TRAVEL.busy||!started) return; TXB.t=4; const S=new Map(), now=time, oyuncu=new Set();
   const topla=(o,f)=>{ for(const m of [].concat(o.material||[])) if(m) for(const k of TEXKEYS){ const t=m[k]; if(t&&t.isTexture&&t.source.data instanceof ImageBitmap) f(t); } };
   playerGroup.traverse(o=>topla(o,t=>oyuncu.add(t.source)));
