@@ -1629,7 +1629,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798470956;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798474444;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -5796,7 +5796,7 @@ function m2MobFx(fx,name){ const L=MOBFX[fx.snd]&&MOBFX[fx.snd][name]; if(window
   for(const [t,n,bone,off,att,fol] of L) later(t/ts,()=>{ if(fx.dead||!g.parent) return; g.updateMatrixWorld(true);
     const wp=new THREE.Vector3().setFromMatrixPosition(g.matrixWorld), fw=new THREE.Vector3(0,0,1).transformDirection(g.matrixWorld), ws=new THREE.Vector3().setFromMatrixScale(g.matrixWorld);   // g canavar grubunun içinde: dünya konumu/yönü/ölçeği
     const o={yaw:Math.atan2(fw.x,fw.z),scale:ws.x,off:[off[0],off[2],-off[1]],dur:4};
-    const b=att&&fx.bone?fx.bone(bone):null; if(b){ o.obj=b; o.follow=!!fol; } else o.at=wp;
+    const b=att&&fx.bone?fx.bone(bone):null; if(b){ o.obj=b; o.follow=!!fol; if(fol&&fx._tamT<time+4.5) fx._tamT=time+4.5;   /* kemiği izleyen efekt sürerken gerçek poz hesaplanır */ } else o.at=wp;
     m2fxPlay('mob',n,o); }); }
 function fxCanAtk(fx){ return !fx.dead&&fx.atkT<=0&&fx.lockT<=0&&fx.cur!=='hop'&&!!fx.acts[fx.atkName||'tongue']; }
 function fxAttack(fx){ if(!fxCanAtk(fx)) return; fxPlay(fx,fx.atkName||'tongue',.1); fx.atkT=fx.atkDur; fx.lockT=0; }   // nextAtk (varsa) mob güncellemesinde saldırıdan ÖNCE çağrılır: varyantı seçer (atkName/atkDur/atkImpact)
@@ -5882,7 +5882,7 @@ const mobBase = CORE.mobBase;   // seviyeye göre temel can (oyuncu hasarına g�
 const mobHP = (t,l)=> mobP(t,l).hp;   // Metin2 MAX_HP
 const isStoneM=m=>m.type==='stone'||!!m.T.stone;   // Mühür Taşı ya da Metin taşı (M2)
 function spawnMob(type,lvl,x,z,temp=false){
-  const T=TYPES[type], b=T.mk(); const group=new THREE.Group(); group.add(b.g); group.scale.setScalar(T.scale); scene.add(group); visOnlyMW(group); b.g.updateMatrixWorld=function(f){ if(this.visible&&!this._dur) THREE.Object3D.prototype.updateMatrixWorld.call(this,f); };
+  const T=TYPES[type], b=T.mk(); const group=new THREE.Group(); group.add(b.g); group.scale.setScalar(T.scale); scene.add(group); visOnlyMW(group); b.g.updateMatrixWorld=function(f){ if(!this.visible||this._dur) return; if(this._hz){ const r=b.root; this.updateMatrix(); this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix); r.updateMatrix(); r.matrixWorld.multiplyMatrices(this.matrixWorld,r.matrix); return; } THREE.Object3D.prototype.updateMatrixWorld.call(this,f); };
   const hit=new THREE.Mesh(new THREE.SphereGeometry(T.hit*T.scale+(T.stone||type==='stone'?.6:0),8,6),new THREE.MeshBasicMaterial({visible:false})); hit.position.y=(b.h*T.scale)/2; group.add(hit);
   const tag=document.createElement('div'); tag.className='tag'; $('pops').appendChild(tag);
   const m={type,T,b,group,hit,lvl,hp:mobHP(type,lvl),maxHp:mobHP(type,lvl),home:new THREE.Vector3(x,0,z),yaw:R()*6.28,state:'wander',st:R()*3,wdest:null,cdT:0,phase:R()*6,dead:false,respT:0,tag,temp,flash:0,fade:0,mats:[],spawned:0,id:mobs.length};
@@ -9500,7 +9500,7 @@ function m2MobMk(d){ return ()=>{
   const mixer=new THREE.AnimationMixer(root), acts={}; for(const c of gl.animations){ const a=mixer.clipAction(c); acts[c.name]=a; if(c.name!=='idle'&&c.name!=='idle1'&&c.name!=='walk'&&c.name!=='run'){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } }
   const dur=k=>acts[k]?acts[k].getClip().duration:0;
   const fx={lfx:M2MOBLOOP[d.m]||null,kind:'croc',atkName:'attack',mixer,acts,cur:'idle',curA:acts.idle||null,lockT:0,atkT:0,dead:false,sinceHit:9,ts:{},atkDur:dur('attack')||1,atkImpact:(dur('attack')||1)*.45,walkRef:d.wr,runRef:d.rr,runAt:2.2,
-    nextAtk:f=>{ const sp=['special','special1','special2','special3','special4'].filter(k=>acts[k]); let k=acts.attack1&&R()<.5?'attack1':'attack';
+    gl:d.st?null:gl, nextAtk:f=>{ const sp=['special','special1','special2','special3','special4'].filter(k=>acts[k]); let k=acts.attack1&&R()<.5?'attack1':'attack';
       if(sp.length&&(d.b||d.sa)&&!d.dt&&!d.ns&&R()<.35) k=sp[ri(0,sp.length-1)]; if(d.dt) k='attack'; if(!acts[k]&&sp.length) k=sp[0];   // NORMAL_ATTACK yoksa (Kappa, Hidra) SPECIAL   // patron özel saldırısı (Metin2 SPECIAL hareketi + efektleri)
       f.atkName=k; f.atkDur=dur(k); f.atkImpact=dur(k)*(k.startsWith('special')?.55:.45); }, snd:d.m, sg:g, bone:n=>root.getObjectByName(n.replace(/\s+/g,'_'))};
   if(d.tx&&M2STEX[d.tx]) root.traverse(o=>{ if(o.isSkinnedMesh){ o.material.map=M2STEX[d.tx]; o.material.emissive=new THREE.Color(0xffffff); o.material.emissiveMap=M2STEX[d.tx]; o.material.emissiveIntensity=0; } });
@@ -10725,7 +10725,7 @@ function pf(n){ const t=performance.now(), d=t-PERF.lt; PERF.sec[n]=(PERF.sec[n]
 function perfBegin(now){ const P_=PERF; P_.lt=P_.start=performance.now(); P_.fs={}; if(P_.prev){ const d=now-P_.prev; P_.ring[P_.ri=(P_.ri+1)%240]=d; P_.frames++; if(d>33.5) P_.long33++; if(d>50) P_.long50++; if(d>100){ P_.long100++; if(P_.freezes.length<40) P_.freezes.push({t:Math.round(now/100)/10,ms:Math.round(d),map:MAP.id,mobs:mobs.length}); } } P_.prev=now; }
 function perfScan(){ let L=0,SL=0,sm=0,sk=0,skv=0,cs=0,inst=0,ic=0; scene.traverseVisible(o=>{ if(o.isLight){ L++; if(o.castShadow){ SL++; sm=Math.max(sm,o.shadow.mapSize.x); } }
     if(o.isMesh){ if(o.castShadow) cs++; if(o.isInstancedMesh){ inst++; ic+=o.count; } if(o.isSkinnedMesh&&o.layers.mask&1){ sk++; if(!o.frustumCulled||CAMFR.intersectsObject(o)) skv++; } } });
-  PERF.scan=`ışık ${L} (gölgeli ${SL}, harita ${sm}) · gölge düşüren ${cs}\niskeletli ${skv}/${sk} ekranda · instanced ${inst} (${ic}) · mixer ${PERF.mxR}/sn · efekt ${M2FX.live.length} · toplu ${KLB.n} → ${[...KLB.B.values()].filter(b=>b.me.visible).length} çizim`; }
+  PERF.scan=`ışık ${L} (gölgeli ${SL}, harita ${sm}) · gölge düşüren ${cs}\niskeletli ${skv}/${sk} ekranda · instanced ${inst} (${ic}) · mixer ${PERF.mxR}/sn · efekt ${M2FX.live.length} · toplu ${KLB.n} → ${[...KLB.B.values()].filter(b=>b.me.visible).length+[...HH.G.values()].reduce((t,G)=>t+(G.L.length?G.p.length:0),0)} çizim · hazır ${HH.n|0}`; }
 function perfTick(){ const P_=PERF; if(performance.now()-P_.scanT>1000){ P_.mxR=P_.mx; P_.mx=0; P_.scanT=performance.now(); try{ perfScan(); }catch(e){} } }
 function perfEnd(){ perfTick(); const P_=PERF, w=performance.now()-P_.start; P_.work+=w; P_.secN++; if(w>P_.maxWork) P_.maxWork=w; if(w>40){ if(P_.longs.length>=16) P_.longs.shift(); const o={w:Math.round(w),map:MAP.id}; for(const k in P_.fs) if(P_.fs[k]>8) o[k]=Math.round(P_.fs[k]); P_.longs.push(o); } const ri=renderer.info; P_.calls=ri.render.calls; P_.tris=ri.render.triangles; P_.geo=ri.memory.geometries; P_.tex=ri.memory.textures; P_.prog=ri.programs?ri.programs.length:0;
   const pm=performance.memory; if(pm){ P_.heap=pm.usedJSHeapSize/1048576; if(P_.heap>P_.heapMax) P_.heapMax=P_.heap; if(P_.heap<P_.lastHeap-2) P_.gcDrops++; P_.lastHeap=P_.heap; }
@@ -10769,9 +10769,10 @@ function klbKur(o,a){ const G=o.geometry, si=G.attributes.skinIndex, sw=G.attrib
   if(renderer.compileAsync) renderer.compileAsync(me,camera,scene).then(bit,bit); else bit(); return B; }
 function klbHaz(m){ const L=[]; if(m.pvp||isStoneM(m)) return L; m.b.g.traverse(o=>{ if(!o.isSkinnedMesh) return; const a=o.material; if(!a||!a.isMeshStandardMaterial||o.castShadow||!o.skeleton||o.bindMode!=='attached'||!o.geometry.attributes.normal||Object.keys(o.geometry.morphAttributes).length||o.geometry.groups.length>1) return; L.push({o,a,B:null,inv:null,blk:null,ok:false,top:true}); }); return L; }
 function klbYol(e,top){ if(e.top===top) return; e.top=top; if(top) e.o.layers.set(0); else e.o.layers.set(31); }   /* top: eski yoldan (tek tek) çiz */
-function klbDoldur(){ for(const b of KLB.B.values()) b.L.length=0; let tot=0;
+function klbDoldur(){ for(const b of KLB.B.values()) b.L.length=0; for(const G of HH.G.values()) G.L.length=0; let tot=0, hn=0;
   if(KLB.on){ CAMFR.setFromProjectionMatrix(_cfm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     for(const m of mobs){ if(!m.group.visible||!m.b.g.visible) continue; if(!m._klb||(!m._klb.length&&!m.pvp&&time-m._klT>2)){ m._klb=klbHaz(m); m._klT=time; let n=0; m.b.g.traverse(o=>{ if(o.isMesh||o.isSprite||o.isPoints) n++; }); m._klHep=n>0&&n===m._klb.length; }
+      if(m.b.g._hz){ for(const e of m._klb){ klbYol(e,false); e.ok=false; } const p=m.group.position, k=m.T.scale; _cfs.center.set(p.x,p.y+m.b.h*k*.5,p.z); _cfs.radius=Math.max(2.6,m.b.h*.85)*k+1; if(CAMFR.intersectsSphere(_cfs)){ m._hh.G.L.push(m); tot+=24; hn++; } continue; }
       const eskiM=m.b.g._dur&&!m.b.g._gec;   /* ekran dışı: matrisleri güncel değil, çizilmez */
       for(const e of m._klb){ if(eskiM){ klbYol(e,false); e.ok=false; continue; } const o=e.o, a=o.material; let v=o.visible; for(let p=o.parent;v&&p&&p!==m.b.g;p=p.parent) v=p.visible; if(!v){ e.ok=false; continue; }
         if(a!==e.a||a.transparent||a.opacity<1||!a.visible||o.castShadow||(a.emissiveIntensity>0&&a.emissive.getHex()!==0&&!a.userData.keepEm)||(e.B&&a.color.getHex()!==e.B.col)){ klbYol(e,true); e.ok=false; continue; }
@@ -10784,14 +10785,73 @@ function klbDoldur(){ for(const b of KLB.B.values()) b.L.length=0; let tot=0;
   if(tot){ const W=KLB.W, need=Math.ceil(tot/4/W); if(!KLB.tex||KLB.tex.image.height<need){ if(KLB.tex) KLB.tex.dispose(); let h=4; while(h<need) h+=4; const t=KLB.tex=new THREE.DataTexture(new Float32Array(W*h*4),W,h,THREE.RGBAFormat,THREE.FloatType); t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; t.unpackAlignment=4; } }
   let c=0; const D=KLB.tex&&KLB.tex.image.data; KLB.n=0;
   for(const b of KLB.B.values()){ const n=b.L.length; b.me.visible=n>0; if(!n) continue; b.g.instanceCount=n; b.U.kT.value=KLB.tex; b.U.kB.value=c>>2; for(const e of b.L){ D.set(e.blk,c); c+=e.blk.length; } KLB.n+=n; }
-  if(tot) KLB.tex.needsUpdate=true; }
+  for(const G of HH.G.values()){ const n=G.L.length; for(const b of G.p){ b.me.visible=n>0; b.g.instanceCount=n; b.U.kT.value=KLB.tex; b.U.kB.value=c>>2; } for(const m of G.L){ hhYaz(m,G.H,D,c); c+=24; } KLB.n+=n*G.p.length; } HH.n=hn;
+  if(tot) KLB.tex.needsUpdate=true; hhIsle(); }
+/* ===== Hazır hareket: canavar türünün bütün klipleri bir kez 30 kare/sn örneklenip kemik matrisleri dokuya yazılır; sonra kalabalıkta kemik hesabı yapılmaz =====
+   Darboğaz işlemciydi: 30 canavar × ~90 kemik, her karede klip hesabı + dünya matrisi (telefonda ~25 ms). Artık canavar başına yalnız klip zamanı ve ağırlığı ilerler (three.js AnimationAction kurallarıyla: geçiş, hız, bitiş olayı aynı),
+   pozu ekran kartı dokudan okur (iki komşu kare + en çok 3 klip karışımı). Hazırlık karelere bölünür (karede ≤3 ms), bitene kadar eski yol çizer. Patronlar ve ekranda 3'ten az olan türler eski yolda kalır.
+   Kemiğe bağlı efekt istenince (fx.bone) o canavarın gerçek pozu efekt süresince hesaplanır. */
+const HH={on:true,M:new Map(),G:new Map(),W:1536,q:[],mb:0};
+function hhModel(gl){ let H=HH.M.get(gl); if(H) return H; H={gl,haz:false,clip:new Map(),t:0}; HH.M.set(gl,H); return H; }
+function hhBasla(H){ const root=cloneSkinned(H.gl.scene), S=[]; root.traverse(o=>{ if(o.isSkinnedMesh) S.push(o); }); let nb=0;
+  H.ms=S.map(o=>{ const si=o.geometry.attributes.skinIndex, sw=o.geometry.attributes.skinWeight, us=[], ix=new Map(), ni=new Uint16Array(si.count*4); for(let k=0;k<si.count;k++) for(let c=0;c<4;c++){ if(sw.getComponent(k,c)<=0) continue; const b=si.getComponent(k,c); let i=ix.get(b); if(i===undefined){ i=us.length; ix.set(b,i); us.push(b); } ni[k*4+c]=i; }
+    const q={bas:nb,ni,bn:us.map(i=>o.skeleton.bones[i]),inv:us.map(i=>new THREE.Matrix4().multiplyMatrices(o.skeleton.boneInverses[i],o.bindMatrix))}; nb+=us.length; return q; });
+  H.nb=nb; let nf=0; H.is=[]; for(const c of H.gl.animations){ const n=Math.max(2,Math.round(c.duration*30)+1); H.clip.set(c.uuid,{f0:nf,n,d:c.duration}); H.is.push([c,nf,n]); nf+=n; }
+  const top=nf*nb*3, h=Math.max(1,Math.ceil(top/HH.W)); if(!nf||h>4096||h*HH.W*16>8e6){ H.red=true; return; }
+  H.dt=new Float32Array(h*HH.W*4); H.h=h; H.root=root; H.mx=new THREE.AnimationMixer(root); H.ci=0; H.fi=0; H.ri=new THREE.Matrix4(); H.cal=true; }
+const _hhM=new THREE.Matrix4();
+function hhKare(H){ const [c,f0,n]=H.is[H.ci]; if(H.fi===0){ H.mx.stopAllAction(); H.a=H.mx.clipAction(c); H.a.reset(); H.a.setLoop(THREE.LoopOnce,1); H.a.clampWhenFinished=true; H.a.setEffectiveWeight(1); H.a.play(); }
+  H.a.enabled=true; H.a.paused=false; H.a.time=Math.min(c.duration,H.fi/(n-1)*c.duration); H.a.paused=true; H.mx.update(0); H.root.updateMatrixWorld(true); H.ri.copy(H.root.matrixWorld).invert(); const D=H.dt; let q=(f0+H.fi)*H.nb*12;
+  for(const m of H.ms) for(let i=0;i<m.bn.length;i++){ const e=_hhM.multiplyMatrices(H.ri,m.bn[i].matrixWorld).multiply(m.inv[i]).elements; for(let r=0;r<3;r++){ D[q++]=e[r]; D[q++]=e[r+4]; D[q++]=e[r+8]; D[q++]=e[r+12]; } }
+  if(++H.fi>=n){ H.fi=0; H.mx.uncacheAction(c); if(++H.ci>=H.is.length) hhBitir(H); } }
+function hhBitir(H){ const t=new THREE.DataTexture(H.dt,HH.W,H.h,THREE.RGBAFormat,THREE.FloatType); t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; t.needsUpdate=true; renderer.initTexture(t); t.image={width:HH.W,height:H.h,data:null}; H.tex=t; H.mb=H.h*HH.W*16/1048576; HH.mb+=H.mb; freeSkel(H.root); H.dt=H.root=H.mx=H.a=null; for(const m of H.ms){ m.bn=null; m.inv=null; } H.haz=true; H.cal=false; }
+/* hazırlık sırası: ekranda en az 3 tane olan tür; karede en çok 3 ms */
+function hhIsle(){ if(!HH.on) return; let H=HH.is; if(!H||!H.cal){ HH.is=null; if((HH.sy=(HH.sy|0)+1)%20) return; const N=new Map(); for(const m of mobs){ const g=m.b.fx&&m.b.fx.gl; if(g&&!m.dead&&!m.T.boss&&!isStoneM(m)&&m.group.visible&&m.b.g.visible) N.set(g,(N.get(g)||0)+1); }
+    let en=2; for(const [g,n] of N){ const h=hhModel(g); if(!h.haz&&!h.red&&n>en){ en=n; H=h; } } if(!H||H.haz||H.red) return; try{ hhBasla(H); }catch(e){ H.red=true; console.warn('[Hazır hareket]',e); } if(!H.cal) return; HH.is=H; return; }
+  const t0=performance.now(); try{ do hhKare(H); while(H.cal&&performance.now()-t0<3); }catch(e){ H.red=true; H.cal=false; console.warn('[Hazır hareket]',e); } }
+/* klip zamanı/ağırlığı: AnimationAction._update ile aynı sıra, yalnız kemik değerleri hesaplanmaz (tam: hesaplanır) */
+function hhUpd(mx,dt,tam){ dt*=mx.timeScale; const A=mx._actions, n=mx._nActiveActions, time=mx.time+=dt, yon=Math.sign(dt), ac=mx._accuIndex^=1;
+  for(let i=0;i<n;i++){ const a=A[i]; if(!a){ break; } if(!a.enabled){ a._updateWeight(time); a._kW=0; continue; } let d=dt; const st=a._startTime; if(st!==null){ const tr=(time-st)*yon; if(tr<0||yon===0) d=0; else { a._startTime=null; d=yon*tr; } }
+    d*=a._updateTimeScale(time); a._kT=a._updateTime(d); const w=a._kW=a._updateWeight(time); if(tam&&w>0) for(let j=0,I=a._interpolants;j<I.length;j++){ I[j].evaluate(a._kT); a._propertyBindings[j].accumulate(ac,w); } }
+  if(tam){ const B=mx._bindings; for(let i=0;i<mx._nActiveBindings;i++) B[i].apply(ac); } return mx; }
+function hhBagla(m){ const fx=m.b.fx, mx=fx.mixer; if(m._hh!==undefined) return m._hh; if(!fx.gl||!m.b.root||fx.kind!=='croc'||fx.post){ return m._hh=null; } fx._tamT=fx.lfx&&fx.lfx.length?Infinity:0;
+  mx.update=function(dt){ if(!fx._hz) return THREE.AnimationMixer.prototype.update.call(this,dt); return hhUpd(this,dt,fx._tamT>time); };
+  const bn=fx.bone; fx.bone=n=>{ if(fx._hz&&!(fx._tamT>time)) hhUpd(mx,0,true); return bn(n); }; return m._hh={}; }
+function hhGrup(H,L){ const k=L.map(e=>klbSig(e.o,e.a)).join('#'); let G=HH.G.get(k); if(G) return G; G={H,L:[],p:[],haz:0};
+  L.forEach((e,i)=>{ const o=e.o, a=o.material, G0=o.geometry, q=H.ms[i], g=new THREE.InstancedBufferGeometry(); g.index=G0.index; for(const n in G0.attributes) if(n!=='skinIndex') g.setAttribute(n,G0.attributes[n]); g.setAttribute('skinIndex',new THREE.BufferAttribute(q.ni,4)); g.instanceCount=0; if(G0.drawRange.count!==Infinity) g.setDrawRange(G0.drawRange.start,G0.drawRange.count);
+    const mt=a.clone(), eski=a.onBeforeCompile, ck=a.customProgramCacheKey(), U={kT:{value:null},kA:{value:H.tex},kB:{value:0},kS:{value:q.bas*3},kNB:{value:H.nb*3}}; mt.emissiveIntensity=a.emissiveIntensity; mt.customProgramCacheKey=()=>'hh'+ck;
+    mt.onBeforeCompile=function(sh,r){ eski.call(a,sh,r); Object.assign(sh.uniforms,U);
+      sh.vertexShader=`attribute vec4 skinIndex; attribute vec4 skinWeight; uniform highp sampler2D kT; uniform highp sampler2D kA; uniform int kB; uniform int kS; uniform int kNB;
+vec4 kF(int i){ return texelFetch(kT,ivec2(i%768,i/768),0); } vec4 kG(int i){ return texelFetch(kA,ivec2(i%1536,i/1536),0); }
+void kPoz(vec4 P,inout vec4 X,inout vec4 Y,inout vec4 Z){ int A=int(P.x)*kNB+kS, B=int(P.y)*kNB+kS; for(int c=0;c<4;c++){ float w=skinWeight[c]*P.w; if(w<=0.) continue; int j=int(skinIndex[c])*3; X+=mix(kG(A+j),kG(B+j),P.z)*w; Y+=mix(kG(A+j+1),kG(B+j+1),P.z)*w; Z+=mix(kG(A+j+2),kG(B+j+2),P.z)*w; } }
+`+sh.vertexShader
+       .replace('#include <skinbase_vertex>',`int kI=kB+gl_InstanceID*6; vec4 kM0=kF(kI), kM1=kF(kI+1), kM2=kF(kI+2), kP0=kF(kI+3), kP1=kF(kI+4), kP2=kF(kI+5), kx=vec4(0.), ky=vec4(0.), kz=vec4(0.);
+ kPoz(kP0,kx,ky,kz); if(kP1.w>0.) kPoz(kP1,kx,ky,kz); if(kP2.w>0.) kPoz(kP2,kx,ky,kz);
+ vec4 kX=kM0.x*kx+kM0.y*ky+kM0.z*kz, kY=kM1.x*kx+kM1.y*ky+kM1.z*kz, kZ=kM2.x*kx+kM2.y*ky+kM2.z*kz; kX.w+=kM0.w; kY.w+=kM1.w; kZ.w+=kM2.w;`)
+       .replace('#include <skinnormal_vertex>','objectNormal=vec3(dot(kX.xyz,objectNormal),dot(kY.xyz,objectNormal),dot(kZ.xyz,objectNormal));')
+       .replace('#include <skinning_vertex>','{ vec4 kP=vec4(transformed,1.); transformed=vec3(dot(kX,kP),dot(kY,kP),dot(kZ,kP)); }'); };
+    const me=new THREE.Mesh(g,mt); me.frustumCulled=false; me.matrixAutoUpdate=false; me.renderOrder=o.renderOrder; me.receiveShadow=o.receiveShadow; me.visible=false; me.raycast=()=>{}; me.userData.klb=1; scene.add(me); G.p.push({me,g,mt,U,col:mt.color.getHex()}); const bit=()=>{ G.haz++; }; if(renderer.compileAsync) renderer.compileAsync(me,camera,scene).then(bit,bit); else bit(); });
+  HH.G.set(k,G); return G; }
+/* bu karede hazır hareketle çizilecek mi? (m._klb: canavarın bütün ağları) */
+function hhSec(m){ const fx=m.b.fx; if(!HH.on||!KLB.on||!fx||!fx.gl||m.T.boss||!m._klHep) return null; const H=HH.M.get(fx.gl); if(!H||!H.haz||m._klb.length!==H.ms.length||!hhBagla(m)) return null; H.t=time;
+  for(const e of m._klb){ const o=e.o, a=o.material; if(!o.visible||a!==e.a||a.transparent||a.opacity<1||!a.visible||(a.emissiveIntensity>0&&a.emissive.getHex()!==0&&!a.userData.keepEm)) return null; }
+  let G=m._hh.G; if(!G||m._hh.map!==m._klb[0].a.map){ G=m._hh.G=hhGrup(H,m._klb); m._hh.map=m._klb[0].a.map; } if(G.haz<G.p.length) return null; for(let i=0;i<G.p.length;i++) if(m._klb[i].a.color.getHex()!==G.p[i].col) return null; return G; }
+function hhYaz(m,H,D,q){ const e=m.b.root.matrixWorld.elements; for(let r=0;r<3;r++){ D[q++]=e[r]; D[q++]=e[r+4]; D[q++]=e[r+8]; D[q++]=e[r+12]; }
+  const mx=m.b.fx.mixer, A=mx._actions; let a0=null,a1=null,a2=null; for(let i=0;i<mx._nActiveActions;i++){ const a=A[i], w=a._kW||0; if(w<=0) continue; if(!a0||w>a0._kW){ a2=a1; a1=a0; a0=a; } else if(!a1||w>a1._kW){ a2=a1; a1=a; } else if(!a2||w>a2._kW) a2=a; }
+  if(!a0){ a0=m.b.fx.curA||A[0]; if(a0){ a0._kW=1; a0._kT=a0.time; } } const tw=((a0&&a0._kW)||0)+((a1&&a1._kW)||0)+((a2&&a2._kW)||0)||1;
+  for(const a of [a0,a1,a2]){ const c=a&&H.clip.get(a._clip.uuid); if(!c){ D[q++]=0; D[q++]=0; D[q++]=0; D[q++]=0; continue; } const x=Math.max(0,Math.min(c.n-1,(a._kT||0)/c.d*(c.n-1))), i0=Math.min(c.n-2,Math.floor(x)); D[q++]=c.f0+i0; D[q++]=c.f0+i0+1; D[q++]=x-i0; D[q++]=a._kW/tw; } }
+function hhGrupSil(){ for(const G of HH.G.values()) for(const b of G.p){ scene.remove(b.me); b.g.index=null; for(const n of Object.keys(b.g.attributes)) if(n!=='skinIndex') delete b.g.attributes[n]; b.g.dispose(); const k=b.mt.customProgramCacheKey()+b.mt.side+b.mt.alphaTest+!!b.mt.normalMap; if(!KLB.seed.has(k)&&KLB.seed.size<8){ KLB.seed.set(k,b.mt); b.mt.map=null; } else b.mt.dispose(); } HH.G.clear(); for(const m of mobs) if(m._hh) m._hh.G=null;
+  if(HH.mb>16) for(const H of [...HH.M.values()].filter(H=>H.haz).sort((a,b)=>a.t-b.t)){ if(HH.mb<=10) break; hhSil(H); } }   /* harita değişince: 16 MB'ı aşarsa en eski kullanılan türlerin dokusu bırakılır */
+function hhSil(H){ if(H.tex) H.tex.dispose(); HH.mb-=H.mb||0; HH.M.delete(H.gl); }
+renderer.domElement.addEventListener('webglcontextrestored',()=>{ HH.is=null; hhGrupSil(); for(const H of [...HH.M.values()]) hhSil(H); for(const m of mobs) if(m.b.fx&&m.b.fx._hz){ m.b.fx._hz=false; m.b.root.visible=true; } });
 /* görüntü aynı: bu karede duruşu ve yeri değişmeyen canavarın ~100 kemiğinin dünya matrisi yeniden hesaplanmaz; ekran dışındaki (12 m'den uzak, patron olmayan) canavarınki ekrana girdiği karede hesaplanır */
 function klbMat(){ CAMFR.setFromProjectionMatrix(_cfm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); const px=P.pos.x, pz=P.pos.z;
-  for(const m of mobs){ const g=m.b.g; if(m.pvp||m.dead||isStoneM(m)||!m.b._sks||!m.b._sks.length){ g._dur=false; g._gec=false; continue; } if(!g.visible||!m.group.visible){ g._gec=false; continue; }
+  for(const m of mobs){ const g=m.b.g, fx=m.b.fx, hz=!!(fx&&m._klb&&g.visible&&m.group.visible&&hhSec(m)); if(fx){ if(!hz&&fx._hz){ fx._hz=false; m.b.root.visible=true; hhUpd(fx.mixer,0,true); g._gec=false; } else if(hz&&!fx._hz){ fx._hz=true; m.b.root.visible=false; /* kemik ağacı çizim taramasına girmez */ hhUpd(fx.mixer,0,true); } g._hz=hz; if(hz){ g._dur=false; g._gec=false; continue; } }
+    if(m.pvp||m.dead||isStoneM(m)||!m.b._sks||!m.b._sks.length){ g._dur=false; g._gec=false; continue; } if(!g.visible||!m.group.visible){ g._gec=false; continue; }
     if(!m.b._sks[0]._skip) g._gec=false; if(g._gec){ g._dur=true; continue; }
     const p=m.group.position; if(KLB.on&&m._klHep&&!m.T.boss&&Math.abs(p.x-px)+Math.abs(p.z-pz)>17&&!onScr(m)){ g._dur=true; continue; } g._dur=false; g._gec=true; } }
-function klbKapat(){ for(const m of mobs) for(const e of m._klb||[]) klbYol(e,true); for(const b of KLB.B.values()) b.me.visible=false; }
-function klbTemiz(){ for(const b of KLB.B.values()){ scene.remove(b.me); b.g.index=null; for(const n of Object.keys(b.g.attributes)) if(n!=='skinIndex') delete b.g.attributes[n]; b.g.dispose(); const k=b.mt.customProgramCacheKey()+b.mt.side+b.mt.alphaTest+!!b.mt.normalMap; if(!KLB.seed.has(k)&&KLB.seed.size<8){ KLB.seed.set(k,b.mt); b.mt.map=null; } else b.mt.dispose(); } KLB.B.clear(); for(const m of mobs) for(const e of m._klb||[]){ e.B=null; e.ok=false; klbYol(e,true); } }
+function klbKapat(){ for(const G of HH.G.values()) for(const b of G.p) b.me.visible=false; for(const m of mobs){ m.b.g._hz=false; if(m.b.fx&&m.b.fx._hz){ m.b.fx._hz=false; m.b.root.visible=true; hhUpd(m.b.fx.mixer,0,true); } } for(const m of mobs) for(const e of m._klb||[]) klbYol(e,true); for(const b of KLB.B.values()) b.me.visible=false; }
+function klbTemiz(){ hhGrupSil(); HH.is=null; for(const H of HH.M.values()) if(H.cal){ H.cal=false; HH.M.delete(H.gl); } for(const b of KLB.B.values()){ scene.remove(b.me); b.g.index=null; for(const n of Object.keys(b.g.attributes)) if(n!=='skinIndex') delete b.g.attributes[n]; b.g.dispose(); const k=b.mt.customProgramCacheKey()+b.mt.side+b.mt.alphaTest+!!b.mt.normalMap; if(!KLB.seed.has(k)&&KLB.seed.size<8){ KLB.seed.set(k,b.mt); b.mt.map=null; } else b.mt.dispose(); } KLB.B.clear(); for(const m of mobs) for(const e of m._klb||[]){ e.B=null; e.ok=false; klbYol(e,true); } }
 const CAMFR=new THREE.Frustum(), _cfm=new THREE.Matrix4(), _cfs=new THREE.Sphere();
 function onScr(m){ _cfs.center.copy(m.group.position); _cfs.center.y+=(m.b&&m.b.h||1.6)*m.T.scale*.5; _cfs.radius=2.6*m.T.scale+1; return CAMFR.intersectsSphere(_cfs); }
 function frame(now){
