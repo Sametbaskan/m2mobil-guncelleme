@@ -132,7 +132,9 @@ export async function createCharacter(uid, { name, king }) {
   name = String(name || '').trim().replace(/\s+/g, ' ');
   if (!RULES.char.test(name)) throw new AuthError('valkor/val', 'Karakter adı 2-14 karakter olmalı (harf, rakam, boşluk, - ve _).');
   king = +king; if (!(king >= 0 && king <= 2)) throw new AuthError('valkor/val', 'Bir krallık seç.');
-  if ((await listCharacters(uid)).length >= MAX_CHARS) throw new AuthError('valkor/char-limit', MSG['valkor/char-limit']);
+  const mevcut = await listCharacters(uid);
+  if (mevcut.length) king = mevcut[0].king | 0;   // Metin2: krallık hesaba aittir; hesapta karakter varken değişmez (CInputLogin::Empire)
+  if (mevcut.length >= MAX_CHARS) throw new AuthError('valkor/char-limit', MSG['valkor/char-limit']);
   const nref = M.doc(db, 'charnames', lc(name));
   if ((await M.getDoc(nref)).exists()) throw new AuthError('valkor/charname-taken', MSG['valkor/charname-taken']);
   const cref = M.doc(M.collection(db, 'users', uid, 'characters'));
