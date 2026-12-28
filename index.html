@@ -1629,7 +1629,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798474444;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798482960;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -1807,9 +1807,9 @@ const ANIM_SET='yeni';   // bekleme+koşu animasyon seti: 'yeni' (Standing_Idle_
 
 const npcMap=()=>!!MAP.m2;                                                         // tıklanabilir NPC'lerin olduğu harita (Valkor köyü ya da M2 haritası)                                    // köy NPC'lerinin bulunduğu harita (köy artık Kızıl Orman'ın ortasında)
 const MAPS={
-  m2a1:{id:'m2a1',m2:true,name:'Yongan Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:135,z:-53},spawn:{x:135,z:-44,yaw:Math.PI}},   // Metin2 metin2_map_a1 (Shinsoo 1. köy)
-  m2b1:{id:'m2b1',m2:true,name:'Joan Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:130,z:-3},spawn:{x:130,z:6,yaw:Math.PI}},   // Metin2 metin2_map_b1 (Chunjo 1. köy) · Town.txt (557, 555)
-  m2c1:{id:'m2c1',m2:true,name:'Pyungmoo Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:-129,z:0},spawn:{x:-129,z:9,yaw:Math.PI}},   // Metin2 metin2_map_c1 (Jinno 1. köy) · Town.txt (480, 736)
+  m2a1:{id:'m2a1',m2:true,name:'Yongan Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:135,z:-53},spawn:{x:131.6,z:-42,yaw:Math.PI},gel:{x:90.8,z:40.3,yaw:-.98}},   // Metin2 metin2_map_a1 (Shinsoo 1. köy)
+  m2b1:{id:'m2b1',m2:true,name:'Joan Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:130,z:-3},spawn:{x:127.1,z:9.6,yaw:Math.PI}},   // Metin2 metin2_map_b1 (Chunjo 1. köy) · Town.txt (557, 555)
+  m2c1:{id:'m2c1',m2:true,name:'Pyungmoo Köyü',bound:509,hz:637,objs:[],sets:[],gate:{x:-129,z:0},spawn:{x:-130.6,z:9.8,yaw:Math.PI},gel:{x:-44,z:83.6,yaw:.81} /* ışınlanınca geliş: ejderha kapısının önündeki yol */},   // Metin2 metin2_map_c1 (Jinno 1. köy) · Town.txt (480, 736)
   m2a3:{id:'m2a3',m2:true,name:'Jayang Köyü',bound:509,hz:509,objs:[],sets:[],gate:{x:46,z:39},spawn:{x:46,z:48,yaw:Math.PI}},   // Metin2 metin2_map_a3 (Shinsoo 2. köy) · Town.txt (558, 560)
   m2b3:{id:'m2b3',m2:true,name:'Bokjung Köyü',bound:509,hz:509,objs:[],sets:[],gate:{x:-158,z:-223},spawn:{x:-158,z:-214,yaw:Math.PI}},   // Metin2 metin2_map_b3 (Chunjo 2. köy) · Town.txt (354, 298)
   m2c3:{id:'m2c3',m2:true,name:'Bakra Köyü',bound:509,hz:509,objs:[],sets:[],gate:{x:70,z:-32},spawn:{x:70,z:-23,yaw:Math.PI}},   // Metin2 metin2_map_c3 (Jinno 2. köy) · Town.txt (582, 489)
@@ -9263,10 +9263,12 @@ const M2NPC_ROLE={9001:{vend:'w'},9002:{vend:'a'},9003:{vend:'han'},9012:{tp:1},
 for(let v=20300;v<=20307;v++) M2NPC_ROLE[v]={vend:'trainer'};
 M2NPC_ROLE[20394]={fn:()=>fdEntryNpc()}; M2NPC_ROLE[20092]={fn:()=>cryEntry()}; M2NPC_ROLE[20013]={fn:()=>hyEntry()}; M2NPC_ROLE[20815]={fn:()=>alEntry()}; M2NPC_ROLE[4030]={fn:n=>alEgg(n)}; M2NPC_ROLE[20436]={fn:n=>hyNpc(n)}; M2NPC_ROLE[20434]={fn:n=>hyNpc(n)}; M2NPC_ROLE[3949]={fn:n=>hyNpc(n)}; M2NPC_ROLE[9210]={fn:n=>cryNpc(n)}; M2NPC_ROLE[9212]={fn:n=>cryNpc(n)}; M2NPC_ROLE[20348]={fn:()=>dtGuardNpc()}; M2NPC_ROLE[30130]={fn:()=>sdTomb()}; M2NPC_ROLE[20073]={fn:n=>dtNpc(n)}; for(const v of [20395,20397,20398,20379]) M2NPC_ROLE[v]={fn:n=>ndNpc(n)}; M2NPC_ROLE[20074]={fn:n=>dtNpc(n)}; M2NPC_ROLE[20366]={fn:n=>dtNpc(n)}; M2NPC_ROLE[-2]={fn:()=>avciOpen()}; M2NPC_ROLE[-4]={fn:()=>cubeOpen()}; M2NPC_ROLE[20018]={fn:()=>cubeOpen(DEWCUBE,'Baek-Go')}; M2NPC_ROLE[20383]={fn:()=>cubeOpen()}; M2NPC_ROLE[-5]={fn:()=>cubeOpen(DNS,'Yang-Shin',true)}; M2NPC_ROLE[-6]={fn:()=>sashOpen()}; M2NPC_ROLE[-3]={fn:()=>bioOpen()}; M2NPC_ROLE[20385]={fn:()=>fdMan()}; M2NPC_ROLE[30121]={fn:n=>skNpc(n)}; for(const v of [20367,20368,30101,30102,30103,30104]) M2NPC_ROLE[v]={fn:n=>dcNpc(n)}; M2NPC_ROLE[20386]={fn:n=>fdStone(n)};
 const M2NPCU=[]; let M2NPC_SAVE=null;
+/* köy meydanındaki havuzun merkezi (üç köy) ve çevresindeki NPC'ler: [x yönü, z yönü]; z+ doğma noktası tarafı. 11000/11002/11004 Köy Gardiyanı */
+const HAVUZ={m2a1:[131.6,-51.33],m2b1:[127.13,.27],m2c1:[-130.6,.43]}, HAVUZ_NPC={'-5':[-1,1],'-4':[1,1],'-6':[-1,-1],11000:[1,-1],11002:[1,-1],11004:[1,-1]};
 function m2Npcs(D){
   M2NPC_SAVE={npcs:npcs.splice(0,npcs.length),smith:smithNPC,trans:transNPC}; transNPC=null; smithNPC=null;
   const gx=MAP.gate.x, gz=MAP.gate.z; let n0=0;
-  for(const o of D.NPC) if((o.v===-4||o.v===-5||o.v===-6)&&MAP.spawn){ const sx=MAP.spawn.x, sz=MAP.spawn.z, x=sx+(o.v===-4?5.5:o.v===-5?-5.5:0), z=sz-(o.v===-6?7:2.5); o.x=x+D.c.ox; o.z=z+D.c.oz; o.d=0; o.deg=THREE.MathUtils.radToDeg(Math.atan2(sx-x,sz-z)); }   // Jae-Seon Kim (Küp): köy meydanında, doğma noktasının yanında, meydana bakar
+  const hv=HAVUZ[MAP.id]; if(hv) for(const o of D.NPC){ const k=HAVUZ_NPC[o.v]; if(!k) continue; o.x=hv[0]+k[0]*4.17+D.c.ox; o.z=hv[1]+k[1]*4.17+D.c.oz; o.d=0; o.deg=THREE.MathUtils.radToDeg(Math.atan2(k[0],k[1])); }   // köy meydanı: dört NPC havuzun dört çaprazında, kenardan 1,4 m dışarıda, sırtı havuza dönük
   for(const o of D.NPC){ const gl=D.npcM[o.m]; if(!gl) continue; const x=o.x-D.c.ox, z=o.z-D.c.oz, ro=M2NPC_ROLE[o.v]||{};
     const g=new THREE.Group(); g.userData.m2npc=1; g.position.set(x,o.up?groundY(x,z,hAt(x,z)+o.up):hAt(x,z),z);   // up: merdiven/köprü üstündeki NPC
     g.rotation.y=o.deg!==undefined?THREE.MathUtils.degToRad(o.deg):o.d>0?THREE.MathUtils.degToRad((o.d-1)*45):Math.atan2(gx-x,gz-z);   // Metin2 yönü: 1..8 → 0..315°, 0 → meydana bak
@@ -9654,7 +9656,7 @@ const TP_ICON={ boss:'<path d="M5 9l3-5 4 4 4-4 3 5-2 9H7z"/><path d="M9 13h.01M
 /* başka krallığın köyü mü (Metin2: oyuncu yalnız kendi krallığının köylerine ışınlanır; Seungryong ortak harita) */
 const kingBlocked=id=>KMAPS.some((L,i)=>i!==(S.king|0)&&L.includes(id));
 const TP_LIST=[{id:'m2a1',ic:'home',lv:'1-15'},{id:'m2b1',ic:'home',lv:'1-15'},{id:'m2c1',ic:'home',lv:'1-15'},{id:'m2a3',ic:'home',lv:'20-45'},{id:'m2b3',ic:'home',lv:'20-45'},{id:'m2c3',ic:'home',lv:'20-45'},{id:'m2a2',ic:'peak',lv:'26-55'},{id:'m2desert',ic:'dune',lv:'35-60'},{id:'m2snow',ic:'peak',lv:'50-75'},{id:'m2flame',ic:'flame',lv:'65-75'},{id:'m2sd1',ic:'peak',lv:'40-60'},{id:'m2dt',ic:'peak',lv:'40-75',go:['m2a2',{x:0,z:33,yaw:Math.PI}]},{id:'m2trent',ic:'tree',lv:'60-80'},{id:'m2trent2',ic:'tree',lv:'70-90'},{id:'m2cd',ic:'flame',lv:'90-105'},{id:'m2sk1',ic:'peak',lv:'75-95'},{id:'m2bs',ic:'dune',lv:'95-105'},{id:'m2mt',ic:'peak',lv:'98-110'},{id:'m2dw',ic:'tree',lv:'97-110'},{id:'m2rs',ic:'peak',lv:'116-120'},{id:'m2wb',ic:'boss',lv:''}];
-let TPRING=false;
+let TPRING=false, TPNPC=null;   /* TPNPC: listeyi açan Işınlayıcı; yanından uzaklaşınca pencere kapanır */
 /* Işınlama Yüzüğü: iki sekme — Köyler (üç krallığın altı köyü) ve Haritalar */
 const TP_VIL=[['c','Mavi','m2c1','m2c3'],['a','Kırmızı','m2a1','m2a3'],['b','Sarı','m2b1','m2b3']];
 let TPTAB='vil';
@@ -10187,15 +10189,15 @@ function warpFx(){ if(WARPFX.id===MAP.id||!M2_READY()) return; for(const g of WA
     g.add(ring,col); g.position.set(w.x,y,w.z); g.userData.ring=ring; scene.add(g); WARPFX.L.push(g); } }
 function M2_READY(){ return !!(MAP&&(!MAP.m2||M2CUR)); }
 function mapGates(){
-  const m=MAP, c={x:m.gate.x,z:m.gate.z,menu:true,to:'__menu',label:'Haritalar'};   // merkez portal: harita listesi penceresini açar
-  return [c,...(M2WARP[MAP.id]||[]).map(w=>({x:w.x,z:w.z,to:'w:'+w.to,label:w.label,w}))];
+  const m=MAP, c={x:m.gate.x,z:m.gate.z,menu:true,to:'__menu',label:'Haritalar'};   // merkez portal (Valkor'dan kalma): harita listesi. Işınlayıcı NPC'si olan köylerde yok, orada listeyi o açar
+  return [...(M2NPCU.some(n=>n.tp)?[]:[c]),...(M2WARP[MAP.id]||[]).map(w=>({x:w.x,z:w.z,to:'w:'+w.to,label:w.label,w}))];
 }
 function updateMapPrompt(){
   warpFx(); for(const g of WARPFX.L){ g.userData.ring.rotation.z+=.02; }
   if(!mapPromptEl) return; let hit=null;
   if(!TRAVEL.busy&&!S.dead&&started) for(const g of mapGates()) if(Math.hypot(P.pos.x-g.x,P.pos.z-g.z)<4.8){ hit=g; break; }
   const on=!!hit, key=hit?hit.to:null;
-  if(!on&&tpEl&&tpEl.style.display==='block'&&!TPRING){ tpEl.style.display='none'; }   // portaldan uzaklaşınca kapanır (yüzükle açıldıysa açık kalır)
+  if(!on&&tpEl&&tpEl.style.display==='block'&&!TPRING&&!(TPNPC&&npcs.includes(TPNPC)&&Math.hypot(P.pos.x-TPNPC.pos.x,P.pos.z-TPNPC.pos.z)<8)){ tpEl.style.display='none'; }   // portaldan uzaklaşınca kapanır (yüzükle açıldıysa açık kalır)
   if(on!==TRAVEL.near||key!==TRAVEL.to){ TRAVEL.near=on; TRAVEL.to=key; mapPromptEl.style.display=on&&!(tpEl&&tpEl.style.display==='block')?'block':'none'; if(on) mapPromptEl.textContent=hit.label+(coarse?'':'  [F]'); }
 }
 function tryTravel(){ if(!TRAVEL.near||TRAVEL.busy||S.dead||!TRAVEL.to) return; if(TRAVEL.to==='__menu'){ toggleTP(); return; } if(TRAVEL.to.startsWith('w:')){ const w=(M2WARP[MAP.id]||[]).find(q=>'w:'+q.to===TRAVEL.to); if(w) travelTo(w.to,{at:w.at}); return; } travelTo(TRAVEL.to); }
@@ -10228,7 +10230,7 @@ async function travelTo(id,opt={}){
     m2Evict([from,id]);
     if(MAPS[id].m2) await loadM2(id);
     leaveMap(); enterMap(id);
-    { const sp=MAPS[id].spawn; placePlayer(sp.x,sp.z,sp.yaw); }
+    { const sp=MAPS[id].gel||MAPS[id].spawn; placePlayer(sp.x,sp.z,sp.yaw); }
     if(opt.at){ placePlayer(opt.at.x,opt.at.z,opt.at.yaw); if(Number.isFinite(opt.at.cam)) cam.yaw=opt.at.cam; collide(P.pos,.5); P.pos.y=hAt(P.pos.x,P.pos.z); cam.tx=P.pos.x; cam.ty=P.pos.y+1.55; cam.tz=P.pos.z; }   // kayıtlı son konum (harita yüklendikten sonra)
     updatePlants(0,true); prewarm();
     say(MAPS[id].name+' bölgesine girdin.','c-sys');
@@ -10349,7 +10351,7 @@ function updatePlayer(dt){
   if(P.npc&&P.dest===null&&!$('shop').classList.contains('hidden')===false&&Math.hypot(P.npc.pos.x-P.pos.x,P.npc.pos.z-P.pos.z)<3.2){ openShop(P.npc); P.npc=null; }
 }
 function faceNPC(n){ P.yawGoal=Math.atan2(n.pos.x-P.pos.x,n.pos.z-P.pos.z); P.yaw=P.yawGoal; }
-function openShop(n){ if(n&&n.hide) return; if(n&&n.fn){ n.fn(n); return; } if(n&&n.depo){ say(n.name+': Eşyalarını güvenle saklarım.','c-sys'); openDepo(); return; } if(n&&n.tp){ say(n.name+': Nereye gitmek istersin?','c-sys'); openTP(); return; } if(n&&n.talk){ say(n.name+': '+n.talk,'c-sys'); return; } if(n&&n.trans){ openTrans(); return; } if(n&&VEND[n.vend]){ openVend(n); return; } vClose(); closeWins(); SHOPMODE=''; LSHOPSIG=''; $('shopMain').classList.toggle('hidden',!!SHOPMODE); $('legShop').classList.toggle('hidden',!SHOPMODE); $('legShop').style.maxHeight=SHOPMODE?'62vh':'';
+function openShop(n){ if(n&&n.hide) return; if(n&&n.fn){ n.fn(n); return; } if(n&&n.depo){ say(n.name+': Eşyalarını güvenle saklarım.','c-sys'); openDepo(); return; } if(n&&n.tp){ say(n.name+': Nereye gitmek istersin?','c-sys'); TPNPC=n; openTP(); return; } if(n&&n.talk){ say(n.name+': '+n.talk,'c-sys'); return; } if(n&&n.trans){ openTrans(); return; } if(n&&VEND[n.vend]){ openVend(n); return; } vClose(); closeWins(); SHOPMODE=''; LSHOPSIG=''; $('shopMain').classList.toggle('hidden',!!SHOPMODE); $('legShop').classList.toggle('hidden',!SHOPMODE); $('legShop').style.maxHeight=SHOPMODE?'62vh':'';
   $('shopTitle').textContent=SHOPMODE==='w'?'Silah Satıcısı':SHOPMODE==='a'?'Zırh Satıcısı':'Tüccar Han'; $('shop').classList.remove('hidden'); refreshWins();
   say(SHOPMODE==='w'?'Silah Satıcısı: Kılıcını seç, savaşçı. Burada yalnız silah bulursun.':SHOPMODE==='a'?'Zırh Satıcısı: Sınıfına uygun zırhlar burada.':'Tüccar Han: Hoş geldin savaşçı!','c-sys'); }
 
