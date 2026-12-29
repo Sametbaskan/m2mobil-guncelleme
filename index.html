@@ -1636,7 +1636,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798503623;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798506428;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -2980,23 +2980,30 @@ function netSaveRej(m){ console.warn('[Çevrimiçi]',m.m); say(m.m,'c-bad');
   else { safe(()=>localStorage.removeItem(SAVEKEY)); if(denemeOn()){ safe(()=>localStorage.setItem('drakon.den0','1')); alert('Karakterinin kopyası deneme sunucusuna alınamadı: '+(m.m||'')+'\n\nDenemeye 1. seviyeden yeni başlayacaksın. Asıl karakterin duruyor. (Bu yazının ekran görüntüsünü Claude\'a at.)'); } setTimeout(()=>location.reload(),1500); } }
 /* Sunucunun yaptığı eşya/yang değişimi (ticaret, pazar): fark oyuna işlenir. Eşya yerinde değilse ya da sürüm atlamışsa sunucudaki kayıt yüklenir. */
 function netOp(m){ if(m.rev<=(S.rev|0)) return; const fail=()=>{ netSend({t:'resync'}); }; if(m.rev!==(S.rev|0)+1){ fail(); return; }
-  const inv=S.inv.slice(0,BELT0).map(x=>x?{...x}:null), bak=S.inv;
+  const inv=S.inv.slice(0,BELT0).map(x=>x?{...x}:null), bak=S.inv, dg=[];
+  for(const g of m.deg||[]){ const i=inv.findIndex(x=>x&&x.iid===g.iid), e=i<0&&S.eq?Object.keys(S.eq).find(k=>S.eq[k]&&S.eq[k].iid===g.iid):null; if(i<0&&!e){ fail(); return; } const y=g.sil?null:cpIt(g); if(i>=0) inv[i]=y; else dg.push([e,y]); }   // yükseltme, dönüşüm, efsun: eşya yerinde değişir
   for(const r of m.rem||[]){ if(r.iid){ const i=inv.findIndex(x=>x&&x.iid===r.iid); if(i<0){ fail(); return; } inv[i]=null; } else { let n=r.n; for(let i=0;i<BELT0&&n>0;i++){ const x=inv[i]; if(!x||x.id!==r.id) continue; const k=Math.min(n,x.n); n-=k; if(x.n>k) x.n-=k; else inv[i]=null; } if(n>0){ fail(); return; } } }
   if(S.yang+(Number(m.yang)||0)<0){ fail(); return; }
     S.inv=[...inv,...bak.slice(BELT0)];
   for(const a of m.add||[]){ const d=ITEMS[a.id]; if(!d){ S.inv=bak; fail(); return; } const st=d.stack&&S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===a.id); if(d.stack&&st>=0){ S.inv[st].n+=a.n; continue; } const f=firstEmpty(-1,d.sz||1); if(f<0){ S.inv=bak; fail(); return; } S.inv[f]=cpIt(a); }
-  S.yang+=Number(m.yang)||0; if(m.ep) S.ep=(S.ep|0)+(m.ep|0); S.rev=m.rev; INVV++; saveGame(); netSave(true); try{ renderMenu&&renderMenu(true); refreshPlate(true); }catch(e){} }
+  for(const [k,y] of dg) S.eq[k]=y; if(m.bil) S.bil={...S.bil,...m.bil};
+  if(UPGW.it&&UPGW.it.iid) UPGW.it=iidBul(UPGW.it.iid); for(const t of SB.tabs) if(t.it&&t.it.iid) t.it=S.inv.find(x=>x&&x.iid===t.it.iid)||t.it;
+  S.yang+=Number(m.yang)||0; if(m.ep) S.ep=(S.ep|0)+(m.ep|0); S.rev=m.rev; INVV++; saveGame(); if(m.k!=='us') netSave(true); try{ renderMenu&&renderMenu(true); refreshPlate(true); }catch(e){} }
+/* Sunucudaki usta (server/usta.mjs): yükseltme, dönüşüm, küp, efsun, kanat, sandık ve Nesne Market zarını sunucu atar. Çevrimdışı (ONLINE değil) eskisi gibi telefonda. */
+const US={q:0,w:new Map()}, usOn=()=>NET.on&&NET.us, iidBul=i=>S.inv.find(x=>x&&x.iid===i)||Object.values(S.eq||{}).find(x=>x&&x.iid===i)||null;
+const usKopuk=()=>{ if(!ONLINE||usOn()) return false; say('Sunucuya bağlı değilsin; bağlantı gelince tekrar dene.','c-bad'); return true; };
+function usIste(a,o){ return new Promise(ok=>{ iidStamp(); const q=++US.q, son=r=>{ clearTimeout(to); US.w.delete(q); if(r&&r.h) say(r.h,'c-bad'); ok(r&&r.s?r:null); }, to=setTimeout(()=>son({h:'Sunucu yanıt vermedi, tekrar dene.'}),16000); US.w.set(q,son); netSend({t:'us',q,a,...o}); }); }
 function netSend(o){ if(NET.ws&&NET.ws.readyState===1) NET.ws.send(JSON.stringify(o)); }
 async function netStart(){ if(NET.want) return; await netCfg(); if(NET.want) return; const url=netUrl(); if(!url||!S.name||!MAP) return; NET.want=true; NET.url=url; netConnect(); }
 async function netConnect(){ if(!NET.want) return; let tok=null; try{ tok=await netToken(); }catch(e){} if(!tok){ NET.want=false; console.info('[Çevrimiçi] giriş yok, tek oyunculu.'); return; }
   let ws; try{ ws=new WebSocket(NET.url); }catch(e){ netRetry(); return; } NET.ws=ws;
   ws.onopen=()=>{ netSend({t:'hello',v:1,tok,cid:CLOUD.cid||'',n:S.name,c:HERO_PICK,s:/kad|nink|samk|surak/.test(HERO_PICK)?1:0,lv:S.lvl,k:S.king|0,map:curMapId(),x:P.pos.x,z:P.pos.z,y:P.yaw,eq:netEq(),bw:OPT.bw?1:0,bx:OPT.bx?1:0,rev:S.rev|0}); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(x){ return; } try{ netMsg(m); }catch(x){ console.warn('[Çevrimiçi]',x); } };
-  ws.onclose=e=>{ const was=NET.on; NET.on=false; NET.ws=null; document.body.classList.remove('neton','gmon'); gmKapa(); gmFxOff(GMME); ETKN={}; etYaz(); netClear(); if([4001,4002,4004,4007,4008,4009,4010,4011].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
+  ws.onclose=e=>{ const was=NET.on; NET.on=false; for(const f of [...US.w.values()]) f({h:'Bağlantı koptu.'}); NET.ws=null; document.body.classList.remove('neton','gmon'); gmKapa(); gmFxOff(GMME); ETKN={}; etYaz(); netClear(); if([4001,4002,4004,4007,4008,4009,4010,4011].includes(e.code)){ NET.want=false; return; } if(was) say('Sunucuyla bağlantı koptu, yeniden bağlanılıyor…','c-bad'); netRetry(); };
   ws.onerror=()=>{}; }
 function netRetry(){ if(!NET.want) return; NET.retry=Math.min(6,NET.retry+1); clearTimeout(NET.retryT); NET.retryT=setTimeout(netConnect,[0,3,5,10,20,30,60][NET.retry]*1000); }
 function netMsg(m){ switch(m.t){
-  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.gm=!!m.gm; document.body.classList.toggle('gmon',NET.gm); NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`${denemeOn()?'DENEME sunucusuna':'Sunucuya'} bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık':''}`,'c-xp'); return;
+  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.us=!!m.us; NET.gm=!!m.gm; document.body.classList.toggle('gmon',NET.gm); NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`${denemeOn()?'DENEME sunucusuna':'Sunucuya'} bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık':''}`,'c-xp'); return;
   case 'snap': netClear(); for(const p of m.l) netAdd(p); return;
   case 'add': netAdd(m.p); return;
   case 'rm': netDel(m.id); return;
@@ -3011,7 +3018,7 @@ function netMsg(m){ switch(m.t){
   case 'on': NET.count=m.n; return;
   case 'saved': CLOUD.ok=true; CLOUD.lastOk=Date.now(); return;
   case 'saveRej': netSaveRej(m); return;
-  case 'op': netOp(m); return;
+  case 'op': netOp(m); return;   case 'us': { const f=US.w.get(m.q); if(f) f(m); return; }
   case 'ex': exMsg(m); return;
   case 'du': duMsg(m); return;
   case 'ob': obMsg(m); return;
@@ -3209,7 +3216,7 @@ let itemOf=it=>it&&ITEMS[it.id];
 const apOk=x=>Array.isArray(x)&&typeof x[0]==='string'&&/^[A-Za-z0-9_]{1,40}$/.test(x[0])&&Number.isFinite(x[1]);   // efsun satırı: serbest yazı taşıyamaz (eşya başka oyuncudan gelebilir)
 function gpTemiz(g){ if(!g||typeof g!=='object'||typeof g.n!=='string'||!/^[A-Za-z0-9ÇĞİÖŞÜçğıöşü ]{4,20}$/.test(g.n)) return null; const T=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v||0))), A=x=>Array.isArray(x)?x:[];   // büyüyen pet kaydı: yalnız bilinen alanlar
   return {n:g.n,lv:T(g.lv,1,105),x:T(g.x,0,1e12),ix:T(g.ix,0,1e12),ev:T(g.ev,1,4),ty:T(g.ty,1,8),hp:T(g.hp,0,999),sp:T(g.sp,0,999),df:T(g.df,0,999),ba:[0,1,2].map(j=>T(A(g.ba)[j],0,10)),sk:[0,1,2].map(j=>{ const q=A(g.sk)[j]; return Array.isArray(q)?[T(q[0],1,18),T(q[1],1,20)]:q===-1?-1:0; }),b:T(g.b,0,1e11),e:T(g.e,0,1e11),m:T(g.m,1,14*86400),on:g.on?1:0}; }
-const cpIt=it=>{ const o={id:it.id,n:Math.max(1,it.n|0||1)}; if(typeof it.iid==='string') o.iid=it.iid; if(ITEMS[it.id]&&(ITEMS[it.id].gear||ITEMS[it.id].slot==='weapon')&&(it.u|0)) o.u=Math.max(0,Math.min(10,it.u|0)); if(it.test) o.test=true; if(it.bag) o.bag=1; if(it.tm>0) o.tm=Math.floor(it.tm); if((it.used|0)>0) o.used=it.used|0; if(it.on) o.on=true; if(it.gp){ const g=gpTemiz(it.gp); if(g) o.gp=g; } if(Array.isArray(it.ad)&&it.ad.length===2&&it.ad.every(Number.isFinite)) o.ad=[it.ad[0],it.ad[1]]; if(Array.isArray(it.a)&&it.a.length) o.a=it.a.filter(x=>apOk(x)).slice(0,5).map(x=>[x[0],x[1]]); if(Array.isArray(it.sk)) o.sk=it.sk.slice(0,3).map(v=>v|0); if(it.pk&&typeof it.pk==='object'){ const P_={}; for(const k in it.pk) if(ITEMS[k]&&Array.isArray(it.pk[k])) P_[k]=it.pk[k].filter(x=>apOk(x)).slice(0,5).map(x=>[x[0],x[1]]); o.pk=P_; } if(Array.isArray(it.jw)) o.jw=[it.jw[0]|0,it.jw[1]|0]; if(it.abs>0) o.abs=it.abs|0; if(it.av&&ITEMS[it.av.id]) o.av={id:it.av.id,u:it.av.u|0}; if(Array.isArray(it.sa)&&it.sa.length) o.sa=it.sa.filter(x=>apOk(x)).slice(0,7).map(x=>[x[0],x[1]]); return o; };   // taş yuvaları, takı cevherleri, kuşak emişi korunur
+const cpIt=it=>{ const o={id:it.id,n:Math.max(1,it.n|0||1)}; if(typeof it.iid==='string') o.iid=it.iid; if(ITEMS[it.id]&&(ITEMS[it.id].gear||ITEMS[it.id].slot==='weapon')&&(it.u|0)) o.u=Math.max(0,Math.min(10,it.u|0)); if(ITEMS[it.id]&&ITEMS[it.id].kw){ if(it.u|0) o.u=clamp(it.u|0,0,15); if(it.pf|0) o.pf=it.pf|0; } if(it.test) o.test=true; if(it.bag) o.bag=1; if(it.tm>0) o.tm=Math.floor(it.tm); if((it.used|0)>0) o.used=it.used|0; if(it.on) o.on=true; if(it.gp){ const g=gpTemiz(it.gp); if(g) o.gp=g; } if(Array.isArray(it.ad)&&it.ad.length===2&&it.ad.every(Number.isFinite)) o.ad=[it.ad[0],it.ad[1]]; if(Array.isArray(it.a)&&it.a.length) o.a=it.a.filter(x=>apOk(x)).slice(0,5).map(x=>[x[0],x[1]]); if(Array.isArray(it.sk)) o.sk=it.sk.slice(0,3).map(v=>v|0); if(it.pk&&typeof it.pk==='object'){ const P_={}; for(const k in it.pk) if(ITEMS[k]&&Array.isArray(it.pk[k])) P_[k]=it.pk[k].filter(x=>apOk(x)).slice(0,5).map(x=>[x[0],x[1]]); o.pk=P_; } if(Array.isArray(it.jw)) o.jw=[it.jw[0]|0,it.jw[1]|0]; if(it.abs>0) o.abs=it.abs|0; if(it.av&&ITEMS[it.av.id]) o.av={id:it.av.id,u:it.av.u|0}; if(Array.isArray(it.sa)&&it.sa.length) o.sa=it.sa.filter(x=>apOk(x)).slice(0,7).map(x=>[x[0],x[1]]); return o; };   // taş yuvaları, takı cevherleri, kuşak emişi korunur
 const RETIRED={gunes_migfer:['Güneş Şövalyesi Maskesi',900000],gunes_bot:['Güneş Şövalyesi Çizmeleri',700000]};   // tek parça zırha katıldı: eski kayıtta varsa Yang iade
 function retireItems(){ let back=0; const names=[]; const chk=it=>{ const r=it&&RETIRED[it.id]; if(r){ back+=r[1]; names.push(r[0]); return true; } return false; };
   if(Array.isArray(S.inv)) for(let i=0;i<S.inv.length;i++) if(chk(S.inv[i])) S.inv[i]=null;
@@ -4687,6 +4694,7 @@ for(const sk in CSET) for(const h of ['sav','kad','nin','nink','sura','surak','s
     desc:`${CCLS_TR[c]} ${f?'kadın':'erkek'} karakter için ${C.name} kostüm seti. Açınca: ${C.gets?C.gets(c):`${C.name} zırh kostümü, ${C.name} kanadı ve ${CSW_TR[c]} kostümü`} çıkar.`}); }
 function csetOpen(id){ const d=ITEMS[id]; if(!d||!d.cbox||itemCount(id)<1||S.dead) return; const [sk,h]=d.cbox, C=CSET[sk], c=HERO_CLS[h];
   if(HERO_PICK!==h){ say(`Bu sandık yalnız ${CCLS_TR[c]} ${HERO_FEM(h)?'kadın':'erkek'} karakterde açılabilir.`,'c-bad'); return; }
+  if(usKopuk()) return; if(usOn()){ usIste('cs',{id}).then(r=>{ if(!r) return; say(`${d.name} açıldı: ${r.L.map(g=>ITEMS[g].name).join(', ')}.`,'c-xp'); try{ ringFx(P.pos,2.5,0xffc030,1); }catch(_){} renderMenu&&renderMenu(true); }); return; }
   const got=[C.body(c),hairOf(C.body(c)),C.wing,...C.wpn[c],...(C.ext||[])].filter(Boolean), inv0=S.inv.map(x=>x&&Object.assign({},x));
   const ci=S.inv.findIndex(x=>x&&x.id===id), pk=(ci>=0&&S.inv[ci].pk)||{}; if(ci<0) return; S.inv[ci]=null; INVV++; for(const g of got) if(!addItem(g,1,0,pk[g]?pk[g].map(x=>[...x]):null)){ S.inv=inv0; INVV++; say('Envanterde yer yok: sandığı açmak için yer aç.','c-bad'); renderMenu&&renderMenu(true); return; }
   say(`${d.name} açıldı: ${got.map(g=>ITEMS[g].name).join(', ')}.`,'c-xp'); try{ ringFx(P.pos,2.5,sk==='nilufer'?0x3adf8a:sk==='yakut'?0xff2a55:sk==='wukong'?0xffc030:sk==='morai'?0xa050ff:sk==='kahraman'?0xff8a20:0xff2a2a,1); }catch(_){} saveGame(); renderMenu&&renderMenu(true); }
@@ -4734,6 +4742,7 @@ for(const ty in PCK) for(const r in PCRAR){ const K=PCK[ty], R=PCRAR[r];
 function pcRoll(ty,r){ const K=PCK[ty], R=PCRAR[r], a=K.base(r).map(x=>[...x]), used=new Set(a.map(x=>x[0])), pick=Q=>{ const av=Q.filter(x=>!used.has(x[0])); if(!av.length) return; const x=av[ri(0,av.length-1)]; used.add(x[0]); const v=x[1]*R.k; a.push([x[0],ri(Math.ceil(v*.6),v)]); };
   pick(K.pvm); pick(K.pvp); for(let i=2;i<R.n;i++) pick(ri(0,1)?K.pvm:K.pvp); return a; }
 function pcOpen(id){ const d=ITEMS[id]; if(!d||itemCount(id)<1||S.dead) return; const [,ty,r]=d.cbox, L=PC_POOL[ty](r); if(!L.length) return;
+  if(usKopuk()) return; if(usOn()){ usIste('cs',{id}).then(q=>{ if(!q) return; say(`${d.name} açıldı: ${ITEMS[q.L[0]].name} · ${q.a.map(atLine).join(' · ')}`,'c-xp'); try{ ringFx(P.pos,2.5,r==='E'?0xffb52e:r==='N'?0x5fb4ff:0xdddddd,1); }catch(_){} renderMenu&&renderMenu(true); }); return; }
   const cid=L[ri(0,L.length-1)], a=pcRoll(ty,r), inv0=S.inv.map(x=>x&&Object.assign({},x));
   if(firstEmpty(-1,ITEMS[cid].sz||1)<0){ say('Envanterde yer yok: sandığı açmak için yer aç.','c-bad'); return; }
   takeItem(id,1); if(!addItem(cid,1,0,a)){ S.inv=inv0; INVV++; saveGame(); say('Envanterde yer yok: sandığı açmak için yer aç.','c-bad'); renderMenu&&renderMenu(true); return; }
@@ -4847,6 +4856,8 @@ function kwUpgrade(ref){ const it=slotAt(ref), K=it&&KW[it.id]; if(!K) return; c
   m2Dlg(`${K.name} +${u} → +${u+1}`,`Başarı şansı: %${pc}${it.pf?` (biriken şans +%${Math.min(30,it.pf*5)})`:''}\nGereken: ${c.tuy} Kanat Tüyü (sende ${have}) · ${fmt(c.yang)} Yang${u>=10?'\nBaşarısız olursa kanat 1 seviye düşer.':'\nBaşarısız olursa seviye korunur.'}`,
     [['Yükselt',()=>{ const cur=slotAt(ref); if(!cur||cur.id!==it.id||(cur.u|0)!==u) return;
       if(itemCount('kw_tuy')<c.tuy){ say(`Yeterli Kanat Tüyü yok (${c.tuy} gerekli).`,'c-bad'); return; } if(S.yang<c.yang){ say(`Yeterli Yang yok (${fmt(c.yang)} gerekli).`,'c-bad'); return; }
+      if(usKopuk()) return; if(usOn()){ iidStamp(); usIste('kw',{i:cur.iid}).then(r=>{ if(!r) return; if(r.ok){ SFX.refOk&&SFX.refOk(); const ev=kwTier(it.id,r.u)!==kwTier(it.id,r.f); if(ev){ banner('Kanadın evrimleşti!'); try{ ringFx(P.pos,3.5,K.glow,1.2); burst(P.pos.clone().setY(P.pos.y+1.6),K.glow,40,4,1,.5); }catch(_){} } say(`${K.name} +${r.u}${ev?': kanadın evrimleşti!':' oldu.'}`,'c-xp'); }
+          else { SFX.refFail&&SFX.refFail(); say(r.u<r.f?`Yükseltme başarısız: ${K.name} +${r.u} seviyesine düştü.`:'Yükseltme başarısız. Bir sonraki denemede şansın artar.','c-bad'); } renderMenu(true); }); return; }
       takeItem('kw_tuy',c.tuy); S.yang-=c.yang; const t0=kwTier(cur.id,u);
       if(ri(1,100)<=pc){ cur.u=u+1; cur.pf=0; SFX.refOk&&SFX.refOk(); const t1=kwTier(cur.id,cur.u);
         if(t1!==t0){ banner('Kanadın evrimleşti!'); say(`${K.name} +${cur.u}: kanadın evrimleşti!`,'c-xp'); try{ ringFx(P.pos,3.5,K.glow,1.2); burst(P.pos.clone().setY(P.pos.y+1.6),K.glow,40,4,1,.5); }catch(_){} }
@@ -5162,6 +5173,7 @@ function cubeRender(){ const w=$('cubew'); if(!w) return; const L=CUBEUI.list||c
   G.slice(0,24).forEach(([id,u,c],i)=>{ const x=15+(i%8)*32, y=363+Math.floor(i/8)*32; h+=`<button class="cmat" style="${cubePx(x,y,32,32)}" data-cmi="${id}|${u}">${cubeIco(id,u,cubePx(0,0,32,32))}<i class="cgc">${cubeGear(id)?'+'+u:c}</i></button>`; });
   const R=CUBEC[cubeEff(CUBEUI.sel)]; h+=`<b class="cyang">${R?fmt(R[3])+' Yang':''}</b><button class="cbt" style="${cubePx(150,490,57,17)}" data-cgo="1">Üret</button><button class="cbt" style="${cubePx(212,490,57,17)}" data-cclose="1">Kapat</button>`;
   w.innerHTML='<div class="cz">'+h+'</div>'; }
+const cubeAd=()=>CUBEC===CUBE?'kup':CUBEC===DNS?'dns':CUBEC===DEWCUBE?'dew':'ef';   // sunucudaki tarif listesinin adı (tools/sunucu/koken.js)
 function cubeAct(e){ const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
   if(D.cclose){ $('cubew').classList.add('hidden'); return; }
   if(D.cscr){ CUBEUI.off+=(+D.cscr)*3; cubeRender(); return; }
@@ -5170,6 +5182,8 @@ function cubeAct(e){ const b=e.target.closest('button'); if(!b) return; const D=
   if(D.cgo){ const R=CUBEG[CUBEUI.sel]&&CUBEC[cubeEff(CUBEUI.sel)]; if(!R) return; const [rid,ru,rn]=R[0];
     if(!cubeOk(R)){ say(`${CUBEUI.nm}: Malzemelerin eksik.`,'c-bad'); return; } if(S.yang<R[3]){ say(`${CUBEUI.nm}: Yeterli Yang yok (${fmt(R[3])} gerekli).`,'c-bad'); return; }
     if(firstEmpty(-1,(ITEMS[rid]&&ITEMS[rid].sz)||1)<0&&!R[1].some(([id])=>cubeGear(id))){ say('Envanter dolu.','c-bad'); return; }
+    const sonuc=win=>{ if(win){ say(`${CUBEUI.nm}: ${cubeNm(rid,ru)}${rn>1?' x'+rn:''} hazır!`,'c-yang'); SFX.buy&&SFX.buy(); } else say(CUBEUI.keep?`${CUBEUI.nm}: Dönüşüm başarısız oldu. Malzemeler gitti, eşyan duruyor.`:`${CUBEUI.nm}: Üretim başarısız oldu, malzemeler yok oldu.`,'c-bad'); };
+    if(usKopuk()) return; if(usOn()){ if(CUBEUI.bek) return; CUBEUI.bek=true; usIste('kp',{k:cubeAd(),r:CUBEC.indexOf(R)}).then(r=>{ CUBEUI.bek=false; if(r) sonuc(r.ok); renderMenu&&renderMenu(true); cubeRender(); }); return; }
     const win=ri(1,100)<=R[2]; S.yang-=R[3]; for(const [id,u,n] of R[1]) if(win||!CUBEUI.keep||!cubeGear(id)) cubeTake(id,u,n);   // keep: başarısızlıkta +9 eşya kalır
     if(win){ addItem(rid,rn,ru); say(`${CUBEUI.nm}: ${cubeNm(rid,ru)}${rn>1?' x'+rn:''} hazır!`,'c-yang'); SFX.buy&&SFX.buy(); }
     else say(CUBEUI.keep?`${CUBEUI.nm}: Dönüşüm başarısız oldu. Malzemeler gitti, eşyan duruyor.`:`${CUBEUI.nm}: Üretim başarısız oldu, malzemeler yok oldu.`,'c-bad');
@@ -5347,7 +5361,7 @@ const MKCAT=[['c','Kostümler'],['h','Saçlar'],['x','Kostüm Set'],['p','Petler
 /* son seviye dönüşüm eşyaları (M2TRF zincirinin sonu), +9 satılır */
 const MK9=[['z',['m2e20000','m2e20250','m2e20500','m2e20750'],1500],['z',['m2e42120','m2e42130','m2e42140','m2e42150'],2000],['z',['m2e19290','m2e19490','m2e19690','m2e19890'],3000],['k',['m2e12280','m2e12400','m2e12540','m2e12680'],1000],
   ['s',['m2w470','m2w460','m2w2370','m2w3190','m2w1340','m2w5340','m2w7370'],1500],['s',['m2w500','m2w3500','m2w1500','m2w2500','m2w5500','m2w7500'],2000],['s',['m2w300','m2w3220','m2w1180','m2w2200','m2w5160','m2w7300'],3000],['t',['m2e17500','m2e17520','m2e17540','m2e17560','m2e16500','m2e16520','m2e16540','m2e16560'],800],['t',['m2e13140'],800],['t',['m2e15370','m2e15390','m2e15410','m2e15430'],600]];   // iç eşyalar (küpe, kolye, kalkan, ayakkabı) Takılar'da
-const MK_FREE=true;   // ödeme sistemi kurulana kadar her şey 0 EP; fiyatlar aşağıda hazır (false yapınca açılır)
+const MK_FREE=false;   // fiyatlar açık (29 Aralık 2026): EP yalnız GM panelinden verilir, TL ile yükleme ödeme sistemi kurulunca
 const MKI=[...['sav','kad','nin','nink','sura','surak','sam','samk'].map(h=>({id:'csb_kahraman_'+h,c:'x',ep:0,pop:1})),...['war','nin','sura','sam'].map(c=>({id:'cb_kahraman_'+c,c:'c',ep:0})),{id:'pcw_kahraman',c:'c',ep:0},...['sword','twohand','dagger','bow','bell','fan'].map(k=>({id:'cw_pc_kahraman_'+k,c:'c',ep:0})),...['dhwang','akcakal','kabak'].flatMap((k,n)=>[...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_'+k+'_'+h,c:'x',ep:0,pop:i===0?1:0})),...['war','nin','sura','sam'].map(c=>({id:`cb_pm_${k}_${c}`,c:'c',ep:0})),...['sword','twohand','sura','dagger','bow','bell','fan'].map(t=>({id:`cw_pm_${k}_${t}`,c:'c',ep:0}))]),{id:'pmw_dhwang',c:'c',ep:0},{id:'pmw_kabak',c:'c',ep:0},...MNT_PACK.map(([m],i)=>({id:'rd_'+m,c:'b',ep:0,pop:i===1?1:0})),...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_morai_'+h,c:'x',ep:0,pop:i===0?1:0})),...['war','nin','sura','sam'].map(c=>({id:'cb_morai_'+c,c:'c',ep:0})),{id:'pcw_morai',c:'c',ep:0},...['sword','twohand','dagger','bow','bell','fan'].map(k=>({id:'cw_pc_morai_'+k,c:'c',ep:0})),...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_wukong_'+h,c:'x',ep:0,pop:i===0?1:0})),...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_yakut_'+h,c:'x',ep:0,pop:i===0?1:0})),...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_nilufer_'+h,c:'x',ep:0,pop:i===0?1:0})),...['sav','kad','nin','nink','sura','surak','sam','samk'].map((h,i)=>({id:'csb_crimson_'+h,c:'x',ep:0,pop:i===0?1:0})),...['war','nin','sura','sam'].map(c=>({id:'cb_rphoenix_'+c,c:'c',ep:0,pop:c==='war'?1:0})),...['ic_sword','ic_sura_sword','ic_2hand','ic_dagger','ic_bow','ic_bell','ic_fan'].map(k=>({id:'cw_'+k,c:'c',ep:0})),{id:'pt_ice_guardian',c:'p',ep:0,pop:1},
   ...['wukong','yakut','nilufer','crimson'].flatMap(k=>['war','nin','sura','sam'].map(c=>({id:`cb_${k}_${c}`,c:'c',ep:0}))),   // set parçaları tek tek: kostüm (+saç)
   {id:'m2i48237',c:'c',ep:0},{id:'wg_yakut',c:'c',ep:0},{id:'kw_crimson',c:'c',ep:0},{id:'m2i81683',c:'c',ep:0},   // kanat / kuşak
@@ -5562,6 +5576,7 @@ function mkBuy(id,pk){ const r=MKI.find(x=>x.id===id), d=ITEMS[id]; if(!r||!d) r
   if((S.ep|0)<tot){ say(`Yeterli Ejderha Paran yok (${tot} EP gerekli).`,'c-bad'); return; }
   const fi=firstEmpty(-1,d.sz||1);
   if(!pk){ const parts=premParts(id); if(parts.length){ if(fi<0){ say('Envanterde yer yok.','c-bad'); return; } premPick(parts,o=>mkBuy(id,o)); return; } }
+  if(usKopuk()) return; if(usOn()){ usIste('ep',{id,n:q,pk:pk||undefined}).then(x=>{ if(!x) return; (S.mlog=S.mlog||[]).push({id,n:q,ep:x.ep,t:Date.now()}); if(S.mlog.length>50) S.mlog.splice(0,S.mlog.length-50); say(`${d.name} ×${q} aldın (−${x.ep} EP).`,'c-yang'); SFX.buy&&SFX.buy(); saveGame(); mkRender(); renderMenu&&renderMenu(true); }); return; }
   if(!addItem(id,q,r.u||0,pk&&!d.cbox?pk[id]:null)){ say('Envanterde yer yok.','c-bad'); return; }
   if(pk&&d.cbox&&fi>=0&&S.inv[fi]&&S.inv[fi].id===id) S.inv[fi].pk=pk;
   S.ep=(S.ep|0)-tot; (S.mlog=S.mlog||[]).push({id,n:q,ep:tot,t:Date.now()}); if(S.mlog.length>50) S.mlog.splice(0,S.mlog.length-50);
@@ -6722,6 +6737,7 @@ function m2xUse(id){ if(ITEMS[id]&&ITEMS[id].bst){ bstUse(id); return; } const v
   else if(k==='forget'){ m2xForget(id); return; }
   else if(k==='herbbox'){ const H=OT_DEW; if(H.filter(h=>!itemCount(h)).length>S.inv.filter(x=>!x).length){ say('Envanter dolu.','c-bad'); return; }   // Ot Sandığı: 8 şebnem otundan 2'şer
     takeItem(id,1); for(const h of H) addItem(h,2,0); say(`${nm}: 8 şebnem otundan 2'şer adet.`,'c-xp'); }
+  else if(k==='box'&&(ONLINE||usOn())){ if(usKopuk()) return; usIste('ku',{id}).then(r=>{ if(!r) return; if(r.exp){ gainExp(r.exp); say(`${nm}: +${fmt(r.exp)} tecrübe.`,'c-xp'); } else if(r.yang) say(`${nm}: +${fmt(r.yang)} Yang.`,'c-xp'); else say(`${nm}: ${ITEMS[r.id].name}${r.u?' +'+r.u:''}${r.n>1?' x'+r.n:''}.`,'c-xp'); saveGame(); renderMenu(true); }); return; }
   else if(k==='box'){ const L=(M2CHEST[v]||[]).filter(e=>e[0]==='exp'||e[0]==='elk'||e[0]==='bk'||ITEMS[e[0]]); if(!L.length) return; let r=ri(1,L.reduce((a,e)=>a+e[3],0)), e=L[0]; for(const q of L){ r-=q[3]; if(r<=0){ e=q; break; } }
     if(e[0]==='bk') e=[rndBook(),0,e[2],e[3]];   // 50300 Beceri Kitabı: rastgele beceri
     if(e[0]!=='exp'&&e[0]!=='elk'&&firstEmpty(-1,ITEMS[e[0]].sz||1)<0){ say('Envanter dolu.','c-bad'); return; } takeItem(id,1);
@@ -6763,6 +6779,7 @@ function m2TrRender(){ const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk')
   h+=`<div class="trp">Yükseltme bedeli: <b class="${S.yang>=T.c.cost?'w':'bad'}">${T.c.cost} Yang</b></div>`; b.innerHTML=h; ok.classList.toggle('off',!all||UPGW.busy); }
 function m2TrGo(){ if(UPGW.busy) return; const ref=UPGW.ref, it=UPGW.it; if(!ref||!it||slotAt(ref)!==it){ upgClose(); return; } const T=m2TrOf(it); if(!T||!T.id||(it.u|0)<9) return;
   if(S.yang<T.c.cost){ say('Dönüşüm için yeterli Yang yok.','c-bad'); return; } for(const [v,c] of T.c.m) if(itemCount('m2i'+v)<c){ say('Dönüşüm için malzemeler eksik.','c-bad'); return; }
+  if(usKopuk()) return; if(usOn()){ UPGW.busy=true; iidStamp(); const id=it.iid; usIste('tr',{i:id}).then(r=>{ UPGW.busy=false; if(r){ UPGW.it=null; UPGW.res={ok:true,id:T.id,src:iidBul(id)}; say(`Dönüşüm başarılı: ${ITEMS[T.id].name} +${T.c.u|0}`,'c-xp'); SFX.refOk&&SFX.refOk(); } if(!$('mw').classList.contains('hidden')) renderMenu(true); m2TrRender(); }); return; }
   S.yang-=T.c.cost; for(const [v,c] of T.c.m) takeItem('m2i'+v,c);
   const ni={id:T.id,n:1,u:T.c.u|0}; if(it.bag) ni.bag=1; if(it.a&&it.a.length) ni.a=it.a.map(x=>[x[0],x[1]]); slotPut(ref,ni); UPGW.it=null; UPGW.res={ok:true,id:T.id,src:ni};
   say(`Dönüşüm başarılı: ${ITEMS[T.id].name} +${T.c.u|0}`,'c-xp'); SFX.refOk&&SFX.refOk(); INVV++; saveGame(); if(!$('mw').classList.contains('hidden')) renderMenu(true); m2TrRender(); }
@@ -6823,7 +6840,8 @@ const EFCUBE=EF_REC.map(r=>[[r.id,0,1],[[r.p,0,r.parca]],100,r.yang]).concat(OZ_
 function openEfsunUret(){ vClose(); cubeOpen(EFCUBE,'Demirci Kaan'); }
 const VPACK={pk71084:['m2i71084',200],pk71085:['m2i71085',200]};   // satıcı paketleri: alınınca içindeki eşya adediyle envantere girer
 registerItem('m2i71085',{name:'Efsun Ekleme',icon:'m2/icon/71085.webp',slot:null,stack:true,price:0,desc:'Bir eşyaya yeni efsun ekler (en fazla 4). Başarısız olabilir. Eşyanın üzerine sürükle.'});
-function atUse(scroll,it,quiet){ const set=atSet(it), d=ITEMS[it.id];
+function atSun(sc,it,quiet){ iidStamp(); const d=ITEMS[it.id]; return usIste('ef',{i:it.iid,sc}).then(r=>{ if(!r) return false; if(!quiet){ if(r.ok){ say(sc==='m2i71084'?`${d.name}: efsunlar değişti.`:sc==='m2i70024'?`${d.name}: 5. efsun eklendi.`:`${d.name}: efsun eklendi.`,'c-xp'); SFX.refOk&&SFX.refOk(); } else say(sc==='m2i70024'?'5. efsun ekleme başarısız oldu.':'Efsun ekleme başarısız oldu.','c-bad'); renderMenu(true); } return true; }); }
+function atUse(scroll,it,quiet){ const set=atSet(it), d=ITEMS[it.id]; if(ONLINE||usOn()){ if(!usKopuk()&&set>=0) atSun(scroll.id,it,quiet); else if(set<0) say(`${d.name} efsunlanamaz.`,'c-bad'); return false; }
   if(set<0){ say(`${d.name} efsunlanamaz.`,'c-bad'); return false; }
   if(scroll.id==='m2i71084'){ if(!(it.a&&it.a.length)&&!isAddon(it)){ say('Bu eşyada değiştirilecek efsun yok.','c-bad'); return false; } atChange(it); if(!quiet) say(`${d.name}: efsunlar değişti.`,'c-xp'); }
   else if(scroll.id==='m2i70024'){ if((it.a||[]).length!==4){ say('Kutsama Küresi yalnız 4 efsunlu eşyada kullanılır.','c-bad'); return false; }
@@ -7035,7 +7053,7 @@ function sbRender(){ const w=$('sbw'); if(!w) return; const H=SB.tabs.length?397
   w.innerHTML=`<div class="sbz" style="height:${H}px">${h}</div>`; }
 function sbLight(){ const w=$('sbw'); if(!w||w.classList.contains('hidden')) return; SB.tabs.forEach((q,i)=>{ const e=w.querySelector(`[data-sbst="${i}"]`), [st,c]=sbStatus(q); if(e){ e.textContent=st; e.style.background=c; } if(i===SB.sel){ const b=w.querySelector('[data-sbst2]'); if(b) b.style.background=c; } }); }
 function sbStop(t,msg){ t.st='off'; if(msg) say(msg,'c-bad'); }
-function sbTick(){ if(!SB.tabs.length) return; let ch=false, tr=false;
+function sbTick(){ if(!SB.tabs.length||SB.bek) return; if(ONLINE||usOn()){ SB.bek=true; sbTickNet().catch(e=>console.warn('[Efsun botu]',e)).finally(()=>{ SB.bek=false; }); return; } let ch=false, tr=false;
   for(const t of SB.tabs){ if(t.st!=='on') continue; const bl=sbBlocked(t); if(bl){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — ${bl}`); ch=tr=true; continue; }
     t.prob=sbProb(t); if(t.prob>=90){ t.st='fin'; say(`Yuva ${t.idx+1}: efsunlama bitti!`,'c-xp'); SFX.refOk&&SFX.refOk(); ch=tr=true; continue; }
     let k=S.inv.findIndex((x,i)=>i<BELT0&&x&&x.id===SB_VN);
@@ -7043,6 +7061,14 @@ function sbTick(){ if(!SB.tabs.length) return; let ch=false, tr=false;
     if(k<0){ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — Efsun Nesnesi kalmadı${SB.rebuy?', parça ya da Yang yetmiyor':''}.`); ch=tr=true; continue; }
     const sc=S.inv[k], r=atUse(sc,t.it,true); if(r==='gone') S.inv[k]=null; t.prob=sbProb(t); INVV++; ch=true; }
   if(ch){ saveGame(); const mw=$('mw'); if(mw&&!mw.classList.contains('hidden')) renderMenu&&renderMenu(true); const w=$('sbw'); if(tr&&w&&!w.classList.contains('hidden')&&SB.dd===null&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sbv)) sbRender(); else sbLight(); } }
+/* sunucuda efsun botu: her yuva sırayla bir Efsun Nesnesi harcar, zarı sunucu atar */
+async function sbTickNet(){ let ch=false, tr=false; const dur=(t,m)=>{ sbStop(t,`Yuva ${t.idx+1}: efsunlama durdu — ${m}`); ch=tr=true; }, var_=()=>S.inv.some((x,i)=>i<BELT0&&x&&x.id===SB_VN);
+  for(const t of [...SB.tabs]){ if(t.st!=='on') continue; if(!usOn()){ dur(t,'sunucu bağlantısı yok.'); continue; } const bl=sbBlocked(t); if(bl){ dur(t,bl); continue; }
+    t.prob=sbProb(t); if(t.prob>=90){ t.st='fin'; say(`Yuva ${t.idx+1}: efsunlama bitti!`,'c-xp'); SFX.refOk&&SFX.refOk(); ch=tr=true; continue; }
+    if(!var_()&&SB.rebuy&&itemCount(EF_REC[0].p)>=EF_REC[0].parca&&S.yang>=EF_REC[0].yang) await usIste('kp',{k:'ef',r:0});
+    if(!var_()){ dur(t,`Efsun Nesnesi kalmadı${SB.rebuy?', parça ya da Yang yetmiyor':''}.`); continue; }
+    if(!await atSun(SB_VN,t.it,true)){ dur(t,'işlem yapılamadı.'); continue; } t.prob=sbProb(t); ch=true; }
+  if(ch){ const mw=$('mw'); if(mw&&!mw.classList.contains('hidden')) renderMenu&&renderMenu(true); const w=$('sbw'); if(tr&&w&&!w.classList.contains('hidden')&&SB.dd===null&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sbv)) sbRender(); else sbLight(); } }
 let SB_T=0; setInterval(()=>{ if(!SB.tabs.some(q=>q.st==='on')) return; SB_T+=100; if(SB_T>=(SB_MIN+SB.speed*SB_APP)/60*1000){ SB_T=0; try{ sbTick(); }catch(e){ console.warn('[Efsun botu]',e); } } },100);
 function sbAct(e){ const b=e.target.closest('[data-sbclose],[data-sbhelp],[data-sbstop],[data-sbtab],[data-sbdel],[data-sbadd],[data-sbdd],[data-sbgo],[data-sbrb],[data-sbpr],[data-sbpk],[data-sbpi],[data-sbsl]'); 
   if(!b){ if(SB.dd!==null||SB.pick){ SB.dd=null; SB.pick=false; sbRender(); } return; } const D=b.dataset, t=SB.tabs[SB.sel]; if(!D.sbadd) SB.pick=false;
@@ -7921,12 +7947,14 @@ let bilT=0, bilS=0; function bilTick(dt){ if(!started) return; bilT+=dt; if(bilT
 const bilVar=(q,i)=>i<bilLv()&&!((q?S.bil.q:S.bil.f)>>i&1)&&(!q||S.bil.b);
 function bilHazir(){ let n=0; if(S.bil&&S.bil.m) for(let i=0;i<BILL;i++) n+=(bilVar(0,i)?1:0)+(bilVar(1,i)?1:0); return n; }
 function bilNokta(){ const e=$('bpBtn').querySelector('.bpd'); e.classList.toggle('hidden',!bilHazir()); }
-function bilAl(q,i,ses){ if(!bilVar(q,i)||S.dead) return false; let [x,n]=(q?BIL_Q:BIL_F)[i], id=x==='*bk'?null:bilId(x); const ids=id?null:Array.from({length:n},()=>rndBook()); if(id&&!ITEMS[id]) return false;
+function bilAl(q,i,ses){ if(!bilVar(q,i)||S.dead) return false; if(ONLINE||usOn()){ if(!usKopuk()&&!BILU.bek){ BILU.bek=true; bilAlSun(q,i).then(r=>{ BILU.bek=false; if(r) SFX.buy&&SFX.buy(); bilCiz(); bilNokta(); }); } return false; } let [x,n]=(q?BIL_Q:BIL_F)[i], id=x==='*bk'?null:bilId(x); const ids=id?null:Array.from({length:n},()=>rndBook()); if(id&&!ITEMS[id]) return false;
   const L=ids||(ITEMS[id].stack?[id]:Array(n).fill(id)); let bos=0; { const c=S.inv.slice(); for(const k of L){ if(ITEMS[k].stack&&S.inv.some(z=>z&&z.id===k)){ bos++; continue; } const f=firstEmpty(-1,ITEMS[k].sz||1); if(f<0) break; bos++; S.inv[f]={id:k,n:1}; } S.inv.length=0; S.inv.push(...c); }
   if(bos<L.length){ if(ses) say('Envanter dolu. Yer açıp tekrar dene.','c-bad'); return false; }
   if(q) S.bil.q|=1<<i; else S.bil.f|=1<<i; for(const k of L){ addItem(k,ITEMS[k].stack&&!ids?n:1); if(hairOf(k)) addItem(hairOf(k),1); } say(`Bilet ödülü: ${ITEMS[ids?ids[0]:id].name}${n>1?' ×'+n:''}`,'c-yang'); saveGame(); return true; }
-function bilHepsi(){ let n=0; for(let i=0;i<BILL;i++) for(const q of [0,1]) if(bilVar(q,i)){ if(!bilAl(q,i,true)){ bilCiz(); bilNokta(); return; } n++; } if(n){ SFX.buy&&SFX.buy(); } else say('Alınacak ödül yok.','c-sys'); bilCiz(); bilNokta(); }
-function bilBilet(){ if(S.bil.b) return; const f=MK_FREE?0:BIL_EP; qsAsk(f?`Sezon Bileti ${fmt(f)} EP. Satın almak istiyor musun?`:'Sezon Biletini açmak istiyor musun? (test döneminde ücretsiz)',()=>{ if(S.bil.b) return; if((S.ep|0)<f){ say('Yeterli Ejderha Paran yok.','c-bad'); return; } S.ep=(S.ep|0)-f; S.bil.b=1; say('Sezon Bileti açıldı! Bilet ödülleri de artık senin.','c-yang'); bilFx('bilet',true); saveGame(); bilCiz(); bilNokta(); }); }
+async function bilAlSun(q,i){ const r=await usIste('bo',{s:q,i}); if(!r) return false; say(`Bilet ödülü: ${ITEMS[r.L[0]].name}${r.n>1?' ×'+r.n:''}`,'c-yang'); return true; }
+async function bilHepsiSun(){ if(BILU.bek) return; BILU.bek=true; let n=0; try{ for(let i=0;i<BILL;i++) for(const q of [0,1]) if(bilVar(q,i)){ if(!await bilAlSun(q,i)) return; n++; } if(n){ SFX.buy&&SFX.buy(); } else say('Alınacak ödül yok.','c-sys'); } finally{ BILU.bek=false; bilCiz(); bilNokta(); } }
+function bilHepsi(){ if(ONLINE||usOn()){ if(!usKopuk()) bilHepsiSun(); return; } let n=0; for(let i=0;i<BILL;i++) for(const q of [0,1]) if(bilVar(q,i)){ if(!bilAl(q,i,true)){ bilCiz(); bilNokta(); return; } n++; } if(n){ SFX.buy&&SFX.buy(); } else say('Alınacak ödül yok.','c-sys'); bilCiz(); bilNokta(); }
+function bilBilet(){ if(S.bil.b) return; const f=MK_FREE?0:BIL_EP; qsAsk(f?`Sezon Bileti ${fmt(f)} EP. Satın almak istiyor musun?`:'Sezon Biletini açmak istiyor musun? (test döneminde ücretsiz)',()=>{ if(S.bil.b) return; if((S.ep|0)<f){ say('Yeterli Ejderha Paran yok.','c-bad'); return; } if(usKopuk()) return; if(usOn()){ usIste('bb',{}).then(r=>{ if(!r) return; say('Sezon Bileti açıldı! Bilet ödülleri de artık senin.','c-yang'); bilFx('bilet',true); bilCiz(); bilNokta(); }); return; } S.ep=(S.ep|0)-f; S.bil.b=1; say('Sezon Bileti açıldı! Bilet ödülleri de artık senin.','c-yang'); bilFx('bilet',true); saveGame(); bilCiz(); bilNokta(); }); }
 function bilOpen(){ if(!$('bpw').classList.contains('hidden')){ $('bpw').classList.add('hidden'); return; } closeWins(); bilYeni(); BILU.sec=null; if(!M2FX.packs.bp) m2fxLoad('bp'); $('bpw').classList.remove('hidden'); bilCiz(true); pzFit(); }
 const bilIc=id=>{ const d=ITEMS[id]; return d?(d.icon||UIIMG[d.img]||''):''; };
 function bilCiz(ilk){ const w=$('bpw'); if(w.classList.contains('hidden')) return; const z=w.firstElementChild, B=bilYeni(), lv=bilLv(), tr0=z.querySelector('.tr'), sx=tr0?tr0.scrollLeft:0, D=new Date(), son=new Date(D.getFullYear(),D.getMonth()+1,1), kal=Math.ceil((son-D)/864e5), ic=lv>=BILL?BILP:B.p%BILP, ks=bilId('*ks'), sl=bilId('*sl'), kn=bilId('*kn'), hz=bilHazir();
@@ -8503,7 +8531,12 @@ function m2UpgRender(){ const it=UPGW.it, R=UPGW.res, b=$('upBody'), ok=$('upOk'
   b.innerHTML=h; ok.classList.toggle('off',!all||UPGW.busy); }
 function m2UpgGo(){ if(UPGW.busy) return; const ref=UPGW.ref, it=UPGW.it; if(!ref||!it||slotAt(ref)!==it){ upgClose(); return; } const rf=m2RefOf(it); if(!rf) return; const u=it.u|0;
   if(S.yang<rf.cost){ say('Yükseltme için yeterli Yang yok.','c-bad'); return; } for(const [v,c] of rf.m) if(itemCount('m2i'+v)<c){ say('Yükseltme için malzemeler eksik.','c-bad'); return; }
-  UPGW.busy=true; UPGW.res=null; m2UpgRender(); SFX.hit&&SFX.hit();
+  if(usKopuk()) return; UPGW.busy=true; UPGW.res=null; m2UpgRender(); SFX.hit&&SFX.hit();
+  if(usOn()){ iidStamp(); const d=ITEMS[it.id], SC=UPGW.sc?UPG_SC.find(x=>x[0]===UPGW.sc):null; Promise.all([usIste('yk',{i:it.iid,sc:SC?'m2i'+SC[0]:undefined}),new Promise(r=>setTimeout(r,900))]).then(([r])=>{ UPGW.busy=false; if(r){
+      if(r.ok){ UPGW.res={ok:true,to:r.u}; say(`Nesnenin yükseltmesi başarılı: ${d.name} +${r.u}`,'c-xp'); SFX.refOk(); }
+      else if(r.u>=0){ UPGW.res={ok:false,down:true,from:r.f,to:r.u,by:SC?SC[1]:''}; say(`Yükseltme başarısız oldu; ${SC?SC[1]:'kağıt'} ${d.name} eşyasını korudu (+${r.f} → +${r.u}).`,'c-bad'); SFX.refFail(); }
+      else { UPGW.res={ok:false,gone:true,name:d.name,from:r.f}; UPGW.it=null; say(`Yükseltme başarısız oldu, ${d.name} +${r.f} yok oldu.`,'c-bad'); SFX.refFail(); }
+      S.hp=Math.min(S.hp,maxHP()); INVV++; saveGame(); } if(!$('mw').classList.contains('hidden')) renderMenu(true); m2UpgRender(); }); return; }
   setTimeout(()=>{ UPGW.busy=false; if(slotAt(ref)!==it||(it.u|0)!==u){ upgClose(); return; } const d=ITEMS[it.id];
     const SC=UPGW.sc?UPG_SC.find(x=>x[0]===UPGW.sc):null; if(SC&&itemCount('m2i'+SC[0])<1){ say(`${SC[1]} kalmadı.`,'c-bad'); m2UpgRender(); return; } const pr=upgProb(rf); S.yang-=rf.cost; for(const [v,c] of rf.m) takeItem('m2i'+v,c); if(SC) takeItem('m2i'+SC[0],1);
     if(ri(1,100)<=pr){ it.u=u+1; UPGW.res={ok:true,to:u+1}; say(`Nesnenin yükseltmesi başarılı: ${d.name} +${u+1}`,'c-xp'); SFX.refOk(); }
