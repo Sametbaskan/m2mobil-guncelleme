@@ -815,6 +815,7 @@ body.mktr #me,body.mktr #buffs,body.mktr #tgt,body.mktr #mini,body.mktr #topbtns
 #gmBtn{display:none;position:absolute;left:calc(env(safe-area-inset-left,0px) + 43px);top:calc(env(safe-area-inset-top,0px) + 19px);width:46px;height:24px;padding:0;border:0;background:url(m2/gm/gm.webp) 50%/contain no-repeat;z-index:4;cursor:pointer;pointer-events:auto;touch-action:manipulation}#gmBtn::after{content:'';position:absolute;inset:-8px -5px}#gmBtn:active{transform:scale(.92)}body.gmon #gmBtn{display:block}
 #etB{position:absolute;left:calc(env(safe-area-inset-left,0px) + 44px);top:calc(env(safe-area-inset-top,0px) + 11px);z-index:3;pointer-events:none;font:11px/14px Tahoma,Verdana,sans-serif;color:#ffd770;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000;white-space:nowrap}#etB:empty{display:none}body.gmon #etB{left:calc(env(safe-area-inset-left,0px) + 96px)}
 /* Lonca penceresi (uiscript/guildwindow*.py) */
+#gvd,#gva{transform:none;left:0;top:0;z-index:32}#lsk{position:absolute;right:calc(8px + env(safe-area-inset-right));top:120px;z-index:7;height:50px;padding:7px 12px 0 10px;box-sizing:border-box;border:6px solid transparent;border-image:url(m2/ui/thinboard.webp) 25 fill/6px stretch;font-size:12px;color:#fff;white-space:nowrap;cursor:pointer}#lsk>div{height:17px;line-height:17px;margin:-3px 0 3px -2px}#lsk img{width:16px;height:12px;vertical-align:-2px;margin-right:4px}#lsk .bos{display:inline-block;width:20px}#lsk .ben{color:#9fe08a}#lsk .dus{color:#ff8a78}#lsk i{font-style:normal;position:absolute;right:4px;top:50px;font-size:11px;color:#e8d8a8;text-shadow:0 1px 2px #000}
 #gsw,#gli{transform:none;left:0;top:0;z-index:31}#gli{z-index:32}#gsw .im,#gli .im,#glw .im{display:flex;align-items:center;justify-content:center}#gsw .im img{margin:0}#glw .imk{background:rgba(0,0,0,.467);box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 rgba(255,255,255,.13)}#glw .imk img{position:static;width:32px;height:24px;margin:0}
 #gsw .ps{height:18px;line-height:18px;text-align:center;overflow:hidden;white-space:nowrap;background-size:100% 100%}#gsw .h{color:#e8d8a8;white-space:nowrap}#gsw .gsl{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}#gsw .gsl::-webkit-scrollbar{display:none}#gsw .gsl>div{position:relative;height:20px}#gsw .gsl>div>*{position:absolute;top:0}#gsw .gsl>.ben .ps{color:#ffd770}#gli canvas{background:rgba(0,0,0,.467);box-shadow:0 0 0 1px #000}
 #glw,#gln,#gls,#gld,#glr{transform:none;left:0;top:0;z-index:30}#gln,#gls,#gld,#glr{z-index:32}#glw .gv{left:8px;top:30px;width:360px;height:298px}#glw .gv *{position:absolute}#glw .gv b{font-weight:normal;color:#fff}
@@ -1449,6 +1450,7 @@ body.mktr #gpm,body.mktr #gpw{visibility:hidden}
   <div id="pops"></div>
   <div id="joy"><i></i></div>
   <div id="banner"></div>
+  <div id="lsk" class="hidden"></div>
 
   <div id="me">
     <div class="pl" title="Can, enerji ve tecrübe">
@@ -1585,6 +1587,10 @@ body.mktr #gpm,body.mktr #gpw{visibility:hidden}
   <div id="gli" class="m2o hidden"><div class="z bd" style="width:200px;height:188px"><div class="tb" style="left:8px;top:7px;width:184px"><b>Lonca İmzası</b><i data-gl="ix"></i></div><canvas id="glCv" width="48" height="36" style="left:52px;top:38px;width:96px;height:72px"></canvas><span class="tx" style="left:0;width:200px;top:119px;text-align:center" id="glOn"></span>
     <button class="sb" data-gl="iki" style="left:20px;top:148px">Kırp</button><button class="mb" data-gl="iok" style="left:68px;top:148px">Tamam</button><button class="sb" data-gl="ix" style="left:134px;top:148px">iptal</button></div></div>
   <input type="file" id="glF" accept="image/*" style="display:none">
+  <div id="gvd" class="m2o hidden"><div class="z bd" style="width:230px;height:130px"><div class="tb" style="left:8px;top:7px;width:214px"><b>Lonca Savaşı İlanı</b><i data-gl="vdx"></i></div><span class="tx" style="left:15px;top:40px">Düşman</span><div class="sbr" style="left:80px;top:37px;width:130px"><input id="gvIn" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
+    <span class="tx" style="left:15px;top:68px">Savaş Türü</span><button class="sb" data-gt="0" style="left:80px;top:65px">Alan</button><button class="sb" data-gt="1" style="left:125px;top:65px">Arena</button><button class="sb" data-gt="2" style="left:170px;top:65px">Bayrak</button><button class="mb" data-gl="vdo" style="left:48px;top:95px">Tamam</button><button class="mb" data-gl="vdx" style="left:119px;top:95px">iptal</button></div></div>
+  <div id="gva" class="m2o hidden"><div class="z bd" style="width:230px;height:130px"><div class="tb" style="left:8px;top:7px;width:214px"><b>Savaş İlanı Kabulü</b><i data-gl="vax"></i></div><span class="tx" style="left:15px;top:40px">Düşman</span><div class="sbr" style="left:80px;top:37px;width:130px"><span class="tx" id="gvAd" style="left:5px;top:3px"></span></div>
+    <span class="tx" style="left:15px;top:68px">Savaş Türü</span><button class="sb" data-gt="0" style="left:80px;top:65px">Alan</button><button class="sb" data-gt="1" style="left:125px;top:65px">Arena</button><button class="sb" data-gt="2" style="left:170px;top:65px">Bayrak</button><button class="mb" data-gl="vao" style="left:48px;top:95px">Tamam</button><button class="mb" data-gl="vax" style="left:119px;top:95px">iptal</button></div></div>
   <div id="gln" class="m2o hidden"><div class="z bd" style="width:170px;height:90px"><div class="tb" style="left:8px;top:7px;width:154px"><b>Lonca İsmi</b><i data-gl="nx"></i></div>
     <div class="sbr" style="left:20px;top:34px;width:130px"><input id="glIn" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div><button class="mb" data-gl="nok" style="left:19px;top:58px">Tamam</button><button class="mb" data-gl="nx" style="left:90px;top:58px">iptal</button></div></div>
   <div id="gls" class="m2o hidden"><div class="z bd" style="width:340px;height:105px"><span class="tx" id="glTx" style="left:0;width:340px;top:28px;text-align:center;white-space:pre"></span><button class="mb" data-gl="ev" style="left:99px;top:63px">Evet</button><button class="mb" data-gl="ha" style="left:179px;top:63px">Hayır</button></div></div>
@@ -1660,7 +1666,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798570249;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798577455;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -3041,7 +3047,7 @@ async function netConnect(){ if(!NET.want) return; let tok=null; try{ tok=await 
   ws.onerror=()=>{}; }
 function netRetry(){ if(!NET.want) return; NET.retry=Math.min(6,NET.retry+1); clearTimeout(NET.retryT); NET.retryT=setTimeout(netConnect,[0,3,5,10,20,30,60][NET.retry]*1000); }
 function netMsg(m){ switch(m.t){
-  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.us=!!m.us; NET.lo=m.lo|0; document.body.classList.toggle('netlo',NET.lo); if(!NET.lo) glDur(null); NET.gm=!!m.gm; document.body.classList.toggle('gmon',NET.gm); NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`${denemeOn()?'DENEME sunucusuna':'Sunucuya'} bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık':''}`,'c-xp'); return;
+  case 'hi': if(ONLINE) setTimeout(()=>netSave(true),1500); NET.on=true; document.body.classList.add('neton'); WH.blk=new Set((m.blk||[]).map(whk)); NET.id=m.id; NET.us=!!m.us; NET.lo=m.lo|0; document.body.classList.toggle('netlo',NET.lo); if(!NET.lo) glDur(null); if(NET.lo<3) lsDur(null); NET.gm=!!m.gm; document.body.classList.toggle('gmon',NET.gm); NET.retry=0; NET.map=curMapId(); NET.look=JSON.stringify([netEq(),S.lvl]); NET.count=m.on; say(`${denemeOn()?'DENEME sunucusuna':'Sunucuya'} bağlandın · ${m.on} oyuncu çevrimiçi${NET.gm?' · GM yetkisi açık':''}`,'c-xp'); return;
   case 'snap': netClear(); for(const p of m.l) netAdd(p); return;
   case 'add': netAdd(m.p); return;
   case 'rm': netDel(m.id); return;
@@ -3049,10 +3055,11 @@ function netMsg(m){ switch(m.t){
   case 'chat': { const ch=m.ch==='s'?'shout':m.ch==='l'?'guild':'normal'; chatRecv(ch,(m.gm?'[GM] ':'')+m.n,m.m,curMapId()); if(ch==='normal'){ if(m.id===NET.id) headBub(m.m); else { const r=NET.pl.get(m.id); if(r) netBub(r,m.m); } } return; }
   case 'w': case 'ws': case 'we': whRecv(m); return;
   case 'blk': WH.blk=new Set((m.l||[]).map(whk)); say(m.on?`${m.n} engellendi.`:`${m.n} için engel kaldırıldı.`,'c-sys'); if(WH.cur) whShow(); return;
-  case 'gm': banner('[GM] '+m.m); $('banner').classList.add('gmb'); chatLine('sys','[GM] '+m.m,'c-gm'); bannerT=6; return;
+  case 'gm': { const e='['+(m.n||'GM')+'] '; banner(e+m.m); $('banner').classList.add('gmb'); chatLine('sys',e+m.m,'c-gm'); } bannerT=6; return;
   case 'sys': say(m.m,m.ok?'c-xp':'c-bad'); return;
   case 'gy': gmMsg(m); return;
   case 'lo': glMsg(m); return;
+  case 'sv': lsMsg(m); return;
   case 'pz': pzMsg(m); return;
   case 'on': NET.count=m.n; return;
   case 'saved': CLOUD.ok=true; CLOUD.lastOk=Date.now(); return;
@@ -3076,7 +3083,7 @@ function rpClips(c){ return RPC[c]||(RPC[c]=pvJson(c).then(async J=>{ if(!J) ret
 function netAdd(p){ if(p.id===NET.id) return; let r=NET.pl.get(p.id);
   if(!r){ r={id:p.id,x:p.x,z:p.z,yaw:p.y,tx:p.x,tz:p.z,ty:p.y,a:p.a|0,cur:-1,m:null,c:null}; NET.pl.set(p.id,r);
     r.lbl=document.createElement('div'); r.lbl.className='pn'; popsEl.appendChild(r.lbl); }
-  r.n=p.n; r.lv=p.lv; r.gm=p.gm; r.eq=p.eq||{}; r.g=p.g||''; r.lbl.innerHTML=plateHTML(p.lv,0,(p.gm?'[GM] ':'')+p.n,r.g,p.gi?glIm(p.gi[0],p.gi[1]):''); r.lbl.style.color=p.gm?'#ffd770':'';
+  r.n=p.n; r.lv=p.lv; r.gm=p.gm; if(LS.on) later(0,()=>lsKat(p.id)); r.eq=p.eq||{}; r.g=p.g||''; r.lbl.innerHTML=plateHTML(p.lv,0,(p.gm?'[GM] ':'')+p.n,r.g,p.gi?glIm(p.gi[0],p.gi[1]):''); r.lbl.style.color=p.gm?'#ffd770':'';
   if(r.c!==p.c){ r.c=p.c; netModel(r); } else if(r.m) pvDress(r.m,netEqObj(r.eq)); }
 const netEqObj=e=>{ const o={}; for(const k in e) if(ITEMS[e[k]]) o[k]={id:e[k]}; return o; };
 function netModel(r){ const c=r.c; if(r.m){ scene.remove(r.m.g); r.m=null; }
@@ -3085,7 +3092,7 @@ function netModel(r){ const c=r.c; if(r.m){ scene.remove(r.m.g); r.m=null; }
     const g=new THREE.Group(); g.add(b.root); scene.add(g); const mx=new THREE.AnimationMixer(b.root), A={};
     for(const k of ['idle','run','atk','death']) if(C[k]){ A[k]=mx.clipAction(C[k]); if(k==='death'){ A[k].setLoop(THREE.LoopOnce,1); A[k].clampWhenFinished=true; } }
     r.m={id:c,g,mx,A,b,root:b.root,dk:null,dress:[]}; r.cur=-1; pvDress(r.m,netEqObj(r.eq)); g.position.set(r.x,hAt(r.x,r.z),r.z); }); }
-function netDel(id){ const r=NET.pl.get(id); if(!r) return; gmFxOff(r); if(r.m) scene.remove(r.m.g); r.lbl.remove(); if(r.bub) r.bub.remove(); NET.pl.delete(id); DU.rel.delete(id); if(DU.on&&DU.id===id) duEnd(); if(WH.sel===id) tbClose(); }
+function netDel(id){ const r=NET.pl.get(id); if(!r) return; gmFxOff(r); if(r.m) scene.remove(r.m.g); r.lbl.remove(); if(r.bub) r.bub.remove(); NET.pl.delete(id); DU.rel.delete(id); lsYok(id); if(DU.on&&DU.id===id) duEnd(); if(WH.sel===id) tbClose(); }
 function netClear(){ exHide(); pzClear(); duEnd(); obClear(); for(const id of [...NET.pl.keys()]) netDel(id); }
 function netBub(r,t){ if(!r.bub){ r.bub=document.createElement('div'); r.bub.className='pbub'; popsEl.appendChild(r.bub); } r.bub.textContent=t; r.bubT=time+6; }
 const _rpv=new THREE.Vector3();
@@ -6356,23 +6363,24 @@ function killPlayer(){
   SFX.die(); say('Öldünüz.','c-bad');
 }
 async function respawnPlayer(mode){                                    // mode: 'here' | 'city'
-  if(!S.dead||DEATH.busy||TRAVEL.busy) return; DEATH.busy=true; const d=$('death'); clearTimeout(DEATH.t); d.classList.remove('btns');
+  if(!S.dead||DEATH.busy||TRAVEL.busy) return; const lsY=LS.dog; LS.dog=null; if(LS.on&&!lsY){ svS({a:'dog',y:mode==='here'?'b':'s'}); return; } DEATH.busy=true; const d=$('death'); clearTimeout(DEATH.t); d.classList.remove('btns');
   try{
     mapFadeTxt.textContent=''; mapFadeSub.textContent=''; mapFadeEl.style.pointerEvents='auto'; mapFadeShow(); await wait(380);
     if(!S.dead) return;
-    if(mode==='city'&&MAP.id==='m2dt'&&DT&&DT.lv>1){ const q=dtXZ(DTF[DT.lv]); placePlayer(q.x,q.z,Math.PI); }
+    if(lsY){ if(!lsY.b) placePlayer(lsY.x,lsY.z,Math.atan2(-lsY.x,-lsY.z)); else P.pos.y=groundY(P.pos.x,P.pos.z,P.pos.y); }   // lonca savaşı: takımın başlangıcı ya da öldüğün yer (sunucu karar verir)
+    else if(mode==='city'&&MAP.id==='m2dt'&&DT&&DT.lv>1){ const q=dtXZ(DTF[DT.lv]); placePlayer(q.x,q.z,Math.PI); }
     else if(mode==='city'&&MAP.id==='m2dc'&&DC){ const q=dcXZ(DCF[DC.lv]); placePlayer(q.x,q.z,Math.PI); }
     else if(mode==='city'&&MAP.id==='m2hyd'&&HY){ const q=hyXZ(HYC.start); placePlayer(q.x,q.z,0); }   // Gemi Savunması: güvertede
     else if(mode==='city'&&MAP.id==='m2cry'&&CRY){ const q=cryXZ(CRYF[CRY.f]); placePlayer(q.x,q.z,Math.PI); }   // Kristal Zindanı: bulunduğu katın başında
     else if(mode==='city'&&MAP.id==='m2nd'&&ND){ const q=ndXZ(NDW[ND.lv]); placePlayer(q.x,q.z,Math.PI); }   // Şeytan Kulesi: bulunduğu katın başında
     else if(mode==='city'){ const sp=MAPS[MAP.id].spawn; placePlayer(sp.x,sp.z,sp.yaw); }          // bulunduğu haritanın tanımlı doğma noktası
     else { P.pos.y=hAt(P.pos.x,P.pos.z); }                                                       // öldüğü yerde
-    const k=mode==='city'?1:.5; S.dead=false; S.hp=Math.max(1,Math.round(maxHP()*k)); S.sp=Math.round(maxSP()*k);
+    const k=mode==='city'||lsY?1:.5; S.dead=false; S.hp=Math.max(1,Math.round(maxHP()*k)); S.sp=Math.round(maxSP()*k);
     S.shield=0; S.shieldT=0; S.haste=0; S.regenT=0; S.combat=0; P.dest=null; P.target=null; P.atk=null; P.dash=null; P.flinch=0; P.deadAt=0; P.deadT=0; P.mounted=false;
     HOLDER.rotation.set(0,0,0); HOLDER.position.y=HBASE; try{ setAnim('idle',.1); }catch(e){}
     DEATH.grace=performance.now()+2500;  PST.pz=PST.st=PST.sl=0;   // yeniden doğuşta canavar etkileri silinir                                                           // kısa süreli koruma: anında tekrar öldürülmesin
     d.classList.remove('show','btns'); d.classList.add('hidden');
-    say(mode==='city'?'Şehirde yeniden doğdunuz.':'Öldüğünüz yerde yeniden doğdunuz.','c-sys');
+    say(lsY?'Yeniden doğdun, 5 saniye korunuyorsun.':mode==='city'?'Şehirde yeniden doğdunuz.':'Öldüğünüz yerde yeniden doğdunuz.','c-sys');
   } finally { await wait(260); mapFadeEl.style.opacity='0'; await wait(380); if(!TRAVEL.busy) mapFadeEl.style.pointerEvents='none'; DEATH.busy=false; }
 }
 /* efsun: canavarın element saldırısına direnç (battle.cpp NPC→PC: hasar −hasar×30×direnç/10000) ve büyü saldıran canavarlara büyü direnci */
@@ -8106,7 +8114,7 @@ function glSor(t,f,h,ms){ glCev(0); GL.f=[f,h]; $('glTx').textContent=t.includes
 function glCev(ok){ clearTimeout(GL.ds); const f=GL.f; GL.f=null; pzOff('gls'); if(f){ if(ok) f[0](); else if(f[1]) f[1](); } }
 function glAc(){ if(glAcik()){ pzOff('glr'); pzOff('glw'); return; } if(!NET.on||!NET.lo){ say('Lonca için sunucuya bağlı olmalısın.','c-bad'); return; } if(!GL.g){ say(`Bir Loncaya üye değilsin. Lonca kurmak için köy meydanındaki Köy Gardiyanı ile konuş (40. seviye, 200.000 Yang).`,'c-bad'); return; } closeWins(); pzHide(); GL.sec=0; glS({a:'ac'}); pzShow('glw'); glCiz(); }
 /* Köy Gardiyanı: guild_create / guild_manage görevleri */
-function glNpc(n){ if(!NET.on||!NET.lo){ say(n.name+': Köy güvende. Dışarıda kurtlar ve yaban köpekleri dolaşıyor, dikkatli ol.','c-sys'); return; } closeWins(); pzHide(); const L=GL.g?(glLider()?[['ac','Lonca penceresi'],['dag','Loncayı dağıt']]:[['ac','Lonca penceresi'],['ayr','Loncadan ayrıl']]):[['kur','Lonca kur']]; if(NET.lo>1) L.push(['sr','Lonca sıralaması']); L.push(['dx','iptal']);
+function glNpc(n){ if(!NET.on||!NET.lo){ say(n.name+': Köy güvende. Dışarıda kurtlar ve yaban köpekleri dolaşıyor, dikkatli ol.','c-sys'); return; } closeWins(); pzHide(); const L=GL.g?(glLider()?[['ac','Lonca penceresi'],['dag','Loncayı dağıt']]:[['ac','Lonca penceresi'],['ayr','Loncadan ayrıl']]):[['kur','Lonca kur']]; if(LS.w&&LS.w.d&&!LS.on) L.unshift(['vgir','Savaşa katıl']); if(NET.lo>1) L.push(['sr','Lonca sıralaması']); L.push(['dx','iptal']);
   const z=$('gld').firstElementChild; z.style.height=(44+L.length*30)+'px'; z.innerHTML=`<span class="tx" style="left:0;width:200px;top:14px;text-align:center">${glE(n.name)}</span>`+L.map(([k,t],i)=>`<button class="xl" data-gl="${k}" style="left:10px;top:${36+i*30}px">${t}</button>`).join(''); pzShow('gld'); }
 function glKur(){ if(S.lvl<40){ say('Lonca kurmak için 40. seviye olmalısın.','c-bad'); return; } if(S.yang<200000){ say('Lonca kurmak için 200.000 Yang gerekir.','c-bad'); return; } $('glIn').value=''; pzShow('gln'); $('glIn').focus(); }
 function glKurOk(){ const ad=$('glIn').value.trim(); if(!/^[\p{L}0-9]{2,12}$/u.test(ad)){ say('Lonca adı hatalı. 2–12 harf ya da rakam kullan, boşluk olmasın.','c-bad'); return; } pzOff('gln'); glSor(`200.000 Yang karşılığında\n${ad} loncası kurulsun mu?`,()=>glS({a:'kur',ad})); }
@@ -8115,7 +8123,7 @@ function glCiz(){ const g=GL.g, w=$('glw'), v=w.querySelector('.gv'); if(!g) ret
   const sc=v.querySelector('.gll')?.scrollTop||0, od=v.querySelector('#glYz'), yz=od?od.value:'', fo=od&&document.activeElement===od; let h='';
   if(T==='bil'){ const ld=g.L.find(u=>u[2]===1), ort=g.L.length?g.L.reduce((t,u)=>t+u[4],0)/g.L.length:0, top=g.ust?Math.max(0,g.ust-g.exp):0;
     h=glBar(5,10,'Lonca Bilgisi')+[[31,'Lonca İsmi',3,75,g.ad],[57,'Lider',3,75,ld?ld[1]:'?'],[93,'Lonca Seviyesi',1,113,g.lv],[119,'Tecrübe',3,75,fmt(g.exp*100)],[145,'Gereken Tec.',3,75,fmt(top*100)],[171,'Üye Sayısı',3,75,g.L.length+' / '+g.mx],[197,'Ortalama Seviye',1,113,ort.toFixed(1)]].map(([y,a,k,x,t])=>glT(10,y+10,a)+glPs(k,x,y+8,glE(t))).join('')+`<button class="sb" data-gl="ver" style="left:122px;top:233px">Yatırım</button>`
-      +(NET.lo>1?glBar(188,10,'Lonca İmzası')+`<div class="im imk" style="left:193px;top:34px;width:49px;height:37px">${glIm(g.id,g.iv)}</div>`+(glLider()?`<button class="lb" data-gl="im" style="left:260px;top:33px">İmza Yükle</button>`+(g.iv?`<button class="lb" data-gl="imx" style="left:260px;top:56px">İmzayı kaldır</button>`:''):''):'')+glBar(188,85,'Düşman Lonca')+[0,1,2,3,4,5].map(i=>glPs(4,192,112+26*i,'Yok')).join('')+glT(10,270,'Çevrimiçi üye: '+g.L.filter(u=>u[7]).length)+(NET.lo>1?`<button class="lb" data-gl="sr" style="left:${glLider()?260:166}px;top:268px">Sıralama</button>`:'')+(glLider()?'':`<button class="lb" data-gl="ayr" style="left:260px;top:268px">Loncadan ayrıl</button>`); }
+      +(NET.lo>1?glBar(188,10,'Lonca İmzası')+`<div class="im imk" style="left:193px;top:34px;width:49px;height:37px">${glIm(g.id,g.iv)}</div>`+(glLider()?`<button class="lb" data-gl="im" style="left:260px;top:33px">İmza Yükle</button>`+(g.iv?`<button class="lb" data-gl="imx" style="left:260px;top:56px">İmzayı kaldır</button>`:''):''):'')+glBar(188,85,'Düşman Lonca')+[0,1,2,3,4,5].map(i=>glPs(4,192,112+26*i,!i&&LS.w?glE(LS.w.ad[1-LS.w.T]):'Yok')).join('')+(g.sv?glT(10,284,`Savaş: ${g.sv[0]} G, ${g.sv[1]} B, ${g.sv[2]} Y`):'')+glT(10,270,'Çevrimiçi üye: '+g.L.filter(u=>u[7]).length)+(NET.lo>1?`<button class="lb" data-gl="sr" style="left:${glLider()&&NET.lo<3?260:166}px;top:268px">Sıralama</button>`:'')+(NET.lo>2&&LS.w&&LS.w.d&&!LS.on?`<button class="lb" data-gl="vgir" style="left:260px;top:268px">Savaşa katıl</button>`:glLider()?(NET.lo>2?`<button class="lb${LS.w?' off':''}" data-gl="vd" style="left:260px;top:268px">Savaş İlanı</button>`:''):`<button class="lb" data-gl="ayr" style="left:260px;top:268px">Loncadan ayrıl</button>`); }
   else if(T==='yaz'){ h=glH(42,8,'İsim')+glH(212,8,'Mesaj')+`<button class="rf" data-gl="ac0" style="left:337px;top:5px"></button>`+g.Y.map(([id,no,ad,m],i)=>{ const y=25+20*i, d=m[0]==='!'; return (d?`<i style="left:5px;top:${y+3}px;width:3px;height:10px;background:url(m2/gl/duy.webp)"></i>`:'')+glPs(3,15,y,glE(ad))+`<div class="ps" style="left:114px;top:${y}px;width:220px;text-align:left;padding:0 4px;box-sizing:border-box;background-image:url(m2/gl/ps6.webp)${d?';color:#ffd770':''}" data-gy="${id}">${glE(d?m.slice(1):m)}</div>`+(no===g.ben||glLider()?`<i class="cl" data-gx="${id}" style="left:340px;top:${y+2}px"></i>`:''); }).join('')
       +`<div class="sbr" style="left:15px;top:272px;width:315px"><input id="glYz" maxlength="49" autocomplete="off" enterkeyhint="send" placeholder="${glYet(4)?'! ile başlayan yazı duyuru olur':''}"></div><button class="gd2" data-gl="yaz" style="left:337px;top:273px"></button>`; }
   else if(T==='uye'){ const tp=Math.max(1,g.L.reduce((t,u)=>t+u[5],0)), bn=glLider(), at=glYet(2), sc1=g.L.find(u=>u[0]===GL.sec); if(!sc1) GL.sec=0; h=[[43,'İsim'],[119,'Sıra'],[177,'Sınıf'],[217,'Seviye'],[251,'Yatırım'],[304,'Lider']].map(([x,t])=>glH(x,8,t)).join('')
@@ -8129,12 +8137,46 @@ function glRutAd(i){ GL.ri=i; $('gln').querySelector('.tb b').textContent='Yeni 
 function glAdOk(){ if(!GL.ri){ glKurOk(); return; } const ad=$('glIn').value.trim(), i=GL.ri; if(!/^[\p{L}0-9 ]{1,8}$/u.test(ad)){ say('Rütbe adı hatalı. En çok 8 harf ya da rakam kullan.','c-bad'); return; } pzOff('gln'); glS({a:'rad',i,ad}); }
 function glTus(k){ switch(k){ case 'x': pzOff('glr'); pzOff('glw'); break; case 'nx': pzOff('gln'); break; case 'nok': glAdOk(); break; case 'ev': glCev(1); break; case 'ha': glCev(0); break; case 'dx': pzOff('gld'); break; case 'ac': pzOff('gld'); glAc(); break; case 'ac0': glS({a:'ac'}); break; case 'sx': pzOff('gsw'); break; case 'sr': closeWins(); glS({a:'sir'}); break;
   case 'im': if(!glLider()){ say('Lonca imzasını yalnız lider değiştirebilir.','c-bad'); break; } if(GL.g.lv<3){ say('En az 3. seviye gerekir','c-bad'); break; } $('glF').value=''; $('glF').click(); break; case 'imx': glSor('Lonca imzası kaldırılsın mı?',()=>glS({a:'im',d:null})); break;
+  case 'vd': if(LS.w){ say('Loncan zaten bir savaşta.','c-bad'); break; } $('gvIn').value=''; lsTur($('gvd'),1); pzShow('gvd'); $('gvIn').focus(); break; case 'vdx': pzOff('gvd'); break; case 'vdo': { const ad=$('gvIn').value.trim(); if(!ad){ say('Düşman loncanın adını yaz.','c-bad'); break; } pzOff('gvd'); svS({a:'ilan',ad,tip:1}); break; }
+  case 'vao': pzOff('gva'); clearTimeout(LS.ist); svS({a:'kabul',ad:LS.istAd}); break; case 'vax': pzOff('gva'); clearTimeout(LS.ist); svS({a:'ret',ad:LS.istAd}); break; case 'vgir': pzOff('gld'); svS({a:'gir'}); break;
   case 'ix': pzOff('gli'); GLI.im=null; break; case 'iki': GLI.kirp=!GLI.kirp; glImCiz(); break; case 'iok': glImYolla(); break; case 'yaz': glYolla(); break;
   case 'kur': pzOff('gld'); GL.ri=0; $('gln').querySelector('.tb b').textContent='Lonca İsmi'; $('glIn').maxLength=12; glKur(); break;
   case 'ayr': pzOff('gld'); glSor('Loncadan ayrılmak istiyor musun?\n1 gün boyunca yeni loncaya giremezsin.',()=>glS({a:'ayr'})); break;
   case 'dag': pzOff('gld'); glSor('Loncayı dağıtmak istiyor musun?\nBütün üyeler çıkarılır, geri alınamaz.',()=>glS({a:'dag'})); break;
   case 'at': { const no=GL.sec; glSor('Bu üyeyi kaldırmak mı istiyorsun?',()=>glS({a:'at',no})); break; }
   case 'ver': { const mx=Math.floor(S.exp/100)*100; if(GL.g.lv>=20){ say('Lonca zaten en yüksek seviyede.','c-bad'); break; } if(mx<100){ say('En az 100 tecrübe yatırabilirsin.','c-bad'); break; } pkOpen('Yatırım',mx,100,n=>{ if(n<100){ say('En az 100 tecrübe yatırabilirsin.','c-bad'); return; } glS({a:'ver',n}); }); } } }
+/* ===== Lonca savaşı — uiguild.py DeclareGuildWarDialog / AcceptGuildWarDialog / GuildWarScoreBoard, sunucu server/savas.mjs. Can, hasar, ölüm ve puan sunucuda.
+   w={ad:[a,b],g:[no,no],im,s:[skor,skor],n:[üye,üye],d:1 başladı,k:kalan sn,h:hedef,T:takımım}. Düşmanlar düellodaki gibi vurulabilir hedef olur (pvMob). */
+const LS={w:null,on:false,T:-1,F:new Map(),kT:0,soru:'',dog:null,ist:0,istAd:'',git:0,sk:null,zT:0}, svS=o=>{ if(NET.on&&NET.lo>2) netSend({t:'sv',...o}); else say('Lonca savaşı için sunucuya bağlı olmalısın.','c-bad'); };
+const lsMob=id=>{ const f=LS.F.get(id); return f&&f.m; }, lsTur=(w,t)=>w.querySelectorAll('[data-gt]').forEach(b=>b.classList.toggle('on',+b.dataset.gt===t));
+/* düşman görünür olunca hedef kur; ölü ya da dost ise kurma */
+function lsKat(id){ const f=LS.F.get(id), r=NET.pl.get(id); if(!LS.on||!f||!r||f.T===LS.T) return; r.lbl.classList.add('duo'); if(f.olu||f.m) return; f.m=pvMob(r); f.m.hp=f.hp; f.m.maxHp=f.mx; }
+function lsYok(id){ const f=LS.F.get(id); if(f&&f.m){ pvSil(f.m); f.m=null; } }
+function lsBitir(){ if(!LS.on) return; LS.on=false; DU.on=DU.sav=false; for(const [id,f] of LS.F){ if(f.m) pvSil(f.m); f.m=null; const r=NET.pl.get(id); if(r) r.lbl.classList.remove('duo'); } LS.F.clear(); }
+function lsDur(w){ LS.w=w; if(!w) LS.soru=''; else { LS.kT=performance.now()+w.k*1000; if(w.d&&!w.ic&&!LS.on&&!GWAR[MAP.id]) lsSor(w.ad[1-w.T],w.g.join()); } if(glAcik()&&GL.g) glCiz(); }
+function lsSor(ad,k){ if(LS.soru===k) return; LS.soru=k; glSor(`${ad} loncasıyla savaş başladı!\nSavaşa katılmak istiyor musun?`,()=>svS({a:'gir'}),null,55000); say('Savaşa sonradan lonca penceresinden de katılabilirsin.','c-sys'); }
+function lsTablo(w){ const e=$('lsk'); LS.sk=w; if(!w||!GWAR[MAP.id]&&!LS.on){ e.classList.add('hidden'); return; } LS.kT=performance.now()+w.k*1000; const T=LS.on?LS.T:-1, L=T===1?[1,0]:[0,1]; e.innerHTML=L.map(i=>`<div class="${T<0?'':i===T?'ben':'dus'}">${w.im[i]?glIm(w.g[i],w.im[i]):'<span class="bos"></span>'}${glE(w.ad[i])}(${w.n[i]}) <b>${w.s[i]}</b></div>`).join('')+'<i></i>'; e.classList.remove('hidden'); { const z=$('zone').getBoundingClientRect(); if(z.bottom>20) e.style.top=Math.round(z.bottom+6)+'px'; } lsSaat(); }
+function lsSaat(){ const e=$('lsk').querySelector('i'); if(!e||$('lsk').classList.contains('hidden')) return; const k=Math.max(0,Math.round((LS.kT-performance.now())/1000)); e.textContent=`${Math.floor(k/60)}:${String(k%60).padStart(2,'0')}`; }
+setInterval(()=>{ lsSaat(); if(!GWAR[MAP.id]&&!TRAVEL.busy) $('lsk').classList.add('hidden'); },1000);
+async function lsGit(id,at){ if(++LS.git>60000) LS.git=1; const n=LS.git; for(let i=0;i<40&&(TRAVEL.busy||DEATH.busy);i++) await wait(250); if(n!==LS.git||id===MAP.id&&!at) return; if(S.dead){ LS.dog={b:1}; await respawnPlayer('here'); } if(EX.on) exHide(); closeWins(); pzHide(); if(id===MAP.id){ placePlayer(at.x,at.z,at.yaw); return; } await travelTo(id,{menu:true,at}); }
+const lsEv=()=>{ const h=kingHome(), sp=MAPS[h].gel||MAPS[h].spawn, l=LS.loc; LS.loc=null; return l&&MAPS[l.map]&&!GWAR[l.map]&&!gmZin(l.map)&&!kingBlocked(l.map)?[l.map,l]:[h,{x:sp.x,z:sp.z,yaw:sp.yaw}]; };
+function lsMsg(m){ const f=LS.F.get(m.id); switch(m.a){
+  case 'st': lsDur(m.w); return;
+  case 'ist': LS.istAd=m.ad; $('gvAd').textContent=m.ad; lsTur($('gva'),m.tip); pzShow('gva'); clearTimeout(LS.ist); LS.ist=setTimeout(()=>pzOff('gva'),115000); say(`${m.ad} loncası sana savaş ilan etti!`,'c-gm'); SFX.ui&&SFX.ui('open'); return;
+  case 'cag': return;   // 'st' ile birlikte gelir, soruyu lsDur açar
+  case 'gir': if(!MAPS[m.m]) return; if(!GWAR[MAP.id]) LS.loc={map:MAP.id,x:P.pos.x,z:P.pos.z,yaw:P.yaw}; lsGit(m.m,{x:m.x,z:m.z,yaw:Math.atan2(-m.x,-m.z)}); return;
+  case 'bas': lsBitir(); LS.on=true; DU.on=DU.sav=true; DU.id=0; DU.m=null; LS.T=m.T; LS.F.clear(); if(Math.hypot(P.pos.x-m.x,P.pos.z-m.z)>12&&!S.dead){ placePlayer(m.x,m.z,Math.atan2(-m.x,-m.z)); } if(P.mounted) toggleMount(); say('Savaş başladı! 5 saniye korunuyorsun.','c-gm'); return;
+  case 'tk': for(const [id,T,hp,mx,olu] of m.L){ if(id===NET.id){ if(!S.dead) S.hp=Math.min(S.hp,hp); continue; } LS.F.set(id,{T,hp,mx,olu:!!olu,m:null}); lsKat(id); } return;
+  case 'kat': if(!LS.on||m.id===NET.id) return; lsYok(m.id); LS.F.set(m.id,{T:m.T,hp:m.hp,mx:m.mx,olu:false,m:null}); lsKat(m.id); return;
+  case 'ay': if(f){ lsYok(m.id); LS.F.delete(m.id); const r=NET.pl.get(m.id); if(r) r.lbl.classList.remove('duo'); } return;
+  case 'c': if(!LS.on) return; for(const [id,hp,mx] of m.L){ if(id===NET.id){ if(!S.dead&&hp>0) S.hp=Math.min(hp,Math.max(maxHP(),mx)); continue; } const o=LS.F.get(id); if(!o) continue; o.hp=hp; o.mx=mx; if(o.m){ o.m.hp=hp; o.m.maxHp=mx; } } return;
+  case 'can1': if(f){ f.olu=false; f.hp=m.hp; f.mx=m.mx; lsKat(m.id); } return;
+  case 'ol': { const T=m.T===LS.T; if(m.s) say(`${m.sn}, ${m.vn} adlı oyuncuyu öldürdü.`,LS.on?(T?'c-xp':'c-bad'):'c-sys'); if(!LS.on) return; if(m.v===NET.id){ if(!S.dead) killPlayer(); return; } const o=LS.F.get(m.v); if(o){ o.olu=true; o.hp=0; lsYok(m.v); } if(m.s===NET.id) popup('+1',P.pos.clone().setY(P.pos.y+2.5),'crit'); return; }
+  case 'dog': LS.dog=m; if(S.dead) respawnPlayer(m.b?'here':'city'); else LS.dog=null; return;
+  case 'sk': lsTablo(m.w); return;
+  case 'son': { const T=LS.T, on=LS.on; lsBitir(); banner(m.k<0?'BERABERE':on?(m.k===T?'SAVAŞI KAZANDINIZ!':'SAVAŞI KAYBETTİNİZ'):m.ad[m.k]+' KAZANDI'); bannerT=6; say(`Savaş bitti: ${m.ad[0]} ${m.s[0]} – ${m.s[1]} ${m.ad[1]}. ${m.c} saniye sonra geri döneceksin.`,'c-gm'); return; }
+  case 'cik': lsBitir(); $('lsk').classList.add('hidden'); if(GWAR[MAP.id]&&!NET.gm||GWAR[MAP.id]&&LS.loc){ const [h,at]=lsEv(); lsGit(h,at); } return; } }
+$('lsk').addEventListener('click',e=>{ e.stopPropagation(); if(!GWAR[MAP.id]) return; glSor('Savaş haritasından çıkmak istiyor musun?\nSavaş sürerken yeniden katılabilirsin.',()=>{ if(!GWAR[MAP.id]) return; const [h,at]=lsEv(); lsGit(h,at); }); }); $('lsk').addEventListener('pointerdown',e=>e.stopPropagation());
 /* lonca imzası (GUILD_MARK): sunucudaki PNG; sürüm değişince adres değişir */
 const GLI={im:null,kirp:false}, glHttp=()=>netUrl().replace(/^ws/,'http').replace(/\/ws\/?(\?.*)?$/,''), glIm=(id,v)=>v&&NET.lo>1&&Number.isInteger(id)&&Number.isInteger(v)?`<img src="${glE(glHttp())}/siralama?im=${id}&amp;v=${v}" alt="" onerror="this.remove()">`:'';
 $('glF').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const u=URL.createObjectURL(f); try{ if(f.size>25e6) throw 0; const im=new Image(); im.src=u; await im.decode(); if(!im.naturalWidth||!im.naturalHeight) throw 0;
@@ -8150,13 +8192,13 @@ function glSira(m){ const K=['#ff6a5a','#ffd24a','#6aa8ff'], w=$('gsw'); w.query
   $('gsB').textContent=m.ben?(m.s?'Loncanın sırası: '+m.s:'GM loncaları sıralamada görünmez.'):''; pzShow('gsw'); w.querySelector('.gsl').scrollTop=0; }
 /* hedef tahtası: loncam yoksa düğme görünmez; aynı loncadaysa çıkarma, loncasızsa davet */
 function glHedef(r){ const b=$('tbd').querySelector('[data-tb=lo]'), ay=!!r.g&&r.g===S.guild, on=!!GL.g&&(ay?glYet(2):!r.g&&glYet(1)); b.style.display=on?'':'none'; b.textContent=ay?'Loncadan çıkar':'Lonca daveti'; $('tbd').firstElementChild.style.height=on?'88px':'65px'; }
-for(const id of ['glw','gln','gls','gld','glr','gsw','gli']){ const w=$(id); w.addEventListener('pointerdown',e=>e.stopPropagation()); w.addEventListener('click',e=>{ e.stopPropagation(); const c=k=>{ const x=e.target.closest(`[data-${k}]`); return x&&x.getAttribute('data-'+k); }; let k; if(k=c('gl')){ glTus(k); return; } if(k=c('gz')){ if(NET.gm&&NET.lo>1){ const id=+k, L=(GL.sr||[]).find(x=>x[0]===id); if(L&&L[5]) glSor(`${L[1]} loncasının imzası\nkaldırılsın mı?`,()=>{ glS({a:'gmim',id}); setTimeout(()=>glS({a:'sir'}),700); }); } return; } if(!GL.g) return;
+for(const id of ['glw','gln','gls','gld','glr','gsw','gli','gvd','gva']){ const w=$(id); w.addEventListener('pointerdown',e=>e.stopPropagation()); w.addEventListener('click',e=>{ e.stopPropagation(); const c=k=>{ const x=e.target.closest(`[data-${k}]`); return x&&x.getAttribute('data-'+k); }; let k; if(k=c('gl')){ glTus(k); return; } if(k=c('gt')){ if(id==='gvd'&&k!=='1') say(k==='0'?'Alan savaşı henüz açılmadı.':'Bayrak savaşı henüz açılmadı.','c-sys'); return; } if(k=c('gz')){ if(NET.gm&&NET.lo>1){ const id=+k, L=(GL.sr||[]).find(x=>x[0]===id); if(L&&L[5]) glSor(`${L[1]} loncasının imzası\nkaldırılsın mı?`,()=>{ glS({a:'gmim',id}); setTimeout(()=>glS({a:'sir'}),700); }); } return; } if(!GL.g) return;
   if(k=c('gs')){ if(k==='bec'){ say('Lonca yetenekleri henüz açılmadı.','c-sys'); return; } GL.tab=k; pzOff('glr'); glCiz(); $('glw').querySelector('.gll')?.scrollTo(0,0); }
   else if(k=c('gx')) glS({a:'sil',id:+k}); else if(k=c('gy')){ const y=GL.g.Y.find(x=>x[0]===+k); if(y) say(y[2]+': '+y[3],'c-sys'); }
   else if((k=c('gr'))&&+k) glRutbe(+k); else if(k=c('gi')){ pzOff('glr'); glS({a:'rut',no:GL.rn,i:+k}); }
   else if((k=c('gk'))&&glLider()){ const u=GL.g.L.find(x=>x[0]===+k); if(u) glS({a:'ko',no:+k,on:u[6]?0:1}); } else if(k=c('gu')){ GL.sec=GL.sec===+k?0:+k; glCiz(); }
   else if(k=c('ga')){ if(glLider()&&+k>1) glRutAd(+k); } else if(k=c('gb')){ const [i,b]=k.split(',').map(Number); if(glLider()&&i>1) glS({a:'yet',i,b,on:GL.g.gr[i-1][1]&b?0:1}); } }); }
-for(const id of ['glw','gln']) $(id).addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter'){ if(e.target.id==='glYz') glYolla(); else glAdOk(); } });
+for(const id of ['glw','gln','gvd']) $(id).addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter'){ if(e.target.id==='glYz') glYolla(); else if(e.target.id==='gvIn') glTus('vdo'); else glAdOk(); } });
 $('loBtn').addEventListener('click',e=>{ e.stopPropagation(); glAc(); });
 /* GM'in başının üstündeki logo: orijinal staff_effect/gm/gm.mse */
 const gmFxOff=r=>{ if(r.gfx){ r.gfx.stop=true; r.gfx=null; } }, GMME={};
@@ -8218,7 +8260,7 @@ const itNm=(id,u)=>(ITEMS[id]?ITEMS[id].name:'?')+(u?'+'+u:''), pzP=n=>fmt(n)+' 
 function gCell(it,pos,W,i){ const d=itemOf(it), e=document.createElement('div'); e.dataset.xi=i; e.style.cssText=`left:${pos%W*32}px;top:${Math.floor(pos/W)*32}px;height:${iSz(it)*32}px`; const im=document.createElement('img'); im.alt=d.name; im.src=d.icon||UIIMG[d.img]||''; e.appendChild(im); const t=it.u?'+'+it.u:it.n>1?it.n:''; if(t){ const b=document.createElement('em'); b.textContent=t; e.appendChild(b); } return e; }
 /* pencere yeri: envanter açıksa yanına, değilse ortaya */
 function pzFit(){ const mw=$('mw'), r=!mw.classList.contains('hidden')&&mw.getBoundingClientRect(), v=window.visualViewport, vh=v?v.height+v.offsetTop:innerHeight;
-  for(const id of ['pnm','pbd','prd','psd','qsd','psr','tsw','bpw','gmw','glw','gln','gls','gld','glr','gsw','gli']){ const w=$(id); if(w.classList.contains('hidden')) continue; const z=w.firstElementChild, W0=parseFloat(z.style.width), H0=parseFloat(z.style.height), [W,H]=whSize(w,Math.min(id==='psr'?1.12:1.3,(innerHeight-6)/H0,(innerWidth-8)/W0,id==='pbd'||id==='psd'||id==='psr'||id==='tsw'||id==='bpw'||id==='gmw'||id==='glw'||id==='gsw'?9:whK()));
+  for(const id of ['pnm','pbd','prd','psd','qsd','psr','tsw','bpw','gmw','glw','gln','gls','gld','glr','gsw','gli','gvd','gva']){ const w=$(id); if(w.classList.contains('hidden')) continue; const z=w.firstElementChild, W0=parseFloat(z.style.width), H0=parseFloat(z.style.height), [W,H]=whSize(w,Math.min(id==='psr'?1.12:1.3,(innerHeight-6)/H0,(innerWidth-8)/W0,id==='pbd'||id==='psd'||id==='psr'||id==='tsw'||id==='bpw'||id==='gmw'||id==='glw'||id==='gsw'?9:whK()));
     const yan=r&&(id==='pbd'||id==='psd'||id==='tsw'); w.style.left=Math.round(yan?(r.left-W-4>=0?r.left-W-4:Math.min(innerWidth-W,r.right+4)):(innerWidth-W)/2)+'px'; w.style.top=Math.max(0,Math.min(Math.round((innerHeight-H)/2),vh-H))+'px'; } }
 addEventListener('resize',pzFit); if(window.visualViewport) visualViewport.addEventListener('resize',pzFit);
 const pzShow=id=>{ $(id).classList.remove('hidden'); pzFit(); }, pzOff=id=>{ const w=$(id); if(w.contains(document.activeElement)) document.activeElement.blur(); w.classList.add('hidden'); };
@@ -8333,14 +8375,18 @@ function obMsg(q){ if(q.a==='snap'){ obClear(); OB.map=q.m; for(const x of q.L) 
    normal saldırı ve beceriler ona canavarmış gibi isabet eder ama hasar yerine sunucuya "vurdum" gider. Sonuç (h) iki tarafta gösterilir. */
 const DU={on:false,id:0,m:null,rel:new Map(),bufs:new Map()};
 const duOpp=()=>NET.pl.get(DU.id);
-function duHit(m){ if(!DU.on||S.dead) return; const k=HITSK||(P.atk&&P.atk.skill)||(P.dash?'dash':null); netSend({t:'du',a:'v',k:k||undefined}); S.combat=6; }
-function duLoss(n){ if(DU.on&&!DU.srv) netSend({t:'du',a:'z',n:Math.ceil(n)}); }   // düello sırasında canavarın verdiği hasar
-function duStart(r){ if(DU.on) duEnd(); exHide(); pzHide(); tbClose(); if(P.mounted) toggleMount(); DU.on=true; DU.id=r.id; DU.ilk=true;
+function duHit(m){ if(!DU.on||S.dead) return; const k=HITSK||(P.atk&&P.atk.skill)||(P.dash?'dash':null); netSend({t:'du',a:'v',id:m.rid,k:k||undefined}); S.combat=6; }
+function duLoss(n){ if(DU.on&&!DU.sav&&!DU.srv) netSend({t:'du',a:'z',n:Math.ceil(n)}); }   // düello sırasında canavarın verdiği hasar
+/* başka oyuncu → vurulabilir hedef (düello rakibi, savaştaki düşman) */
+function pvMob(r){
   const g=new THREE.Group(), hit=new THREE.Mesh(new THREE.SphereGeometry(.9,8,6),new THREE.MeshBasicMaterial({visible:false})); hit.position.y=.95; g.add(hit); const bg=new THREE.Group(); g.add(bg); scene.add(g);
-  const tag=document.createElement('div'); tag.className='tag'; tag.style.display='none'; popsEl.appendChild(tag); const T={name:r.n,scale:1,hit:.9,speed:0,range:0,aggro:0,cd:9,boss:false}, m=DU.m={pvp:1,type:'pvp',T,b:{g:bg,h:1.85,legs:[],arms:[],head:bg,bn:{}},group:g,hit,lvl:r.lv|0||1,hp:1,maxHp:1,home:new THREE.Vector3(r.x,0,r.z),yaw:r.yaw,state:'wander',st:0,wdest:null,cdT:0,phase:0,dead:false,respT:1e9,tag,temp:true,flash:0,fade:0,mats:[],spawned:0,id:'pvp'+r.id};
-  hit.userData.mob=m; mobs.push(m); mobHits.push(hit); duMob(m); P.target=m; P.passive=true; r.lbl.classList.add('duo'); SFX.ui&&SFX.ui('open'); }
-function duMob(m){ const r=duOpp(); if(!r) return; m.group.visible=true; m.group.position.set(r.x,hAt(r.x,r.z),r.z); m.group.rotation.set(0,r.yaw,0); m.yaw=r.yaw; m.stunT=m.slowT=m.curseT=0; m.lift=null; m.stagger=null; m.T.name=r.n; m.lvl=r.lv|0||1; }
-function duEnd(){ if(!DU.on) return; DU.on=false; const m=DU.m, r=duOpp(); DU.m=null; if(m){ m.dead=true; if(P.target===m) P.target=null; for(const k of ['stun','poison','fire','slow']){ const L=(m2Loop.on||{})['m'+m.id+k]; if(L&&L.I) L.I.stop=true; } m.gone=true; scene.remove(m.group); m.hit.geometry.dispose(); m.tag.remove(); let i=mobs.indexOf(m); if(i>=0) mobs.splice(i,1); i=mobHits.indexOf(m.hit); if(i>=0) mobHits.splice(i,1); } if(r) r.lbl.classList.remove('duo'); }
+  const tag=document.createElement('div'); tag.className='tag'; tag.style.display='none'; popsEl.appendChild(tag); const T={name:r.n,scale:1,hit:.9,speed:0,range:0,aggro:0,cd:9,boss:false}, m={pvp:1,rid:r.id,type:'pvp',T,b:{g:bg,h:1.85,legs:[],arms:[],head:bg,bn:{}},group:g,hit,lvl:r.lv|0||1,hp:1,maxHp:1,home:new THREE.Vector3(r.x,0,r.z),yaw:r.yaw,state:'wander',st:0,wdest:null,cdT:0,phase:0,dead:false,respT:1e9,tag,temp:true,flash:0,fade:0,mats:[],spawned:0,id:'pvp'+r.id};
+  hit.userData.mob=m; mobs.push(m); mobHits.push(hit); duMob(m); return m; }
+function pvSil(m){ m.dead=true; if(P.target===m) P.target=null; for(const k of ['stun','poison','fire','slow']){ const L=(m2Loop.on||{})['m'+m.id+k]; if(L&&L.I) L.I.stop=true; } m.gone=true; scene.remove(m.group); m.hit.geometry.dispose(); m.tag.remove(); let i=mobs.indexOf(m); if(i>=0) mobs.splice(i,1); i=mobHits.indexOf(m.hit); if(i>=0) mobHits.splice(i,1); }
+function duStart(r){ if(DU.on) duEnd(); exHide(); pzHide(); tbClose(); if(P.mounted) toggleMount(); DU.on=true; DU.id=r.id; DU.ilk=true;
+  const m=DU.m=pvMob(r); P.target=m; P.passive=true; r.lbl.classList.add('duo'); SFX.ui&&SFX.ui('open'); }
+function duMob(m){ const r=NET.pl.get(m.rid); if(!r) return; m.group.visible=true; m.group.position.set(r.x,hAt(r.x,r.z),r.z); m.group.rotation.set(0,r.yaw,0); m.yaw=r.yaw; m.stunT=m.slowT=m.curseT=0; m.lift=null; m.stagger=null; m.T.name=r.n; m.lvl=r.lv|0||1; }
+function duEnd(){ if(!DU.on) return; if(DU.sav){ lsBitir(); return; } DU.on=false; const m=DU.m, r=duOpp(); DU.m=null; if(m) pvSil(m); if(r) r.lbl.classList.remove('duo'); }
 const duMe=()=>({group:playerGroup,pvpMe:1,dead:S.dead,T:{scale:1},b:{h:1.85},id:'ben'});
 function duMsg(m){ const r=NET.pl.get(m.id);
   if(m.a==='istek'){ const t=`${m.n} seni düelloya davet etti. Kabul etmek için oyuncuya dokunup "Anlaşma" de.`; say(t,'c-gm'); const c=whGet(m.n); whAdd(c,t,'s'); if(c!==WH.cur){ c.mail=true; whMail(); } return; }   // orijinal: istek ayrıca fısıltı olarak gelir
@@ -8348,11 +8394,11 @@ function duMsg(m){ const r=NET.pl.get(m.id);
   if(m.a==='c'){ if(!DU.on||m.id!==DU.id) return; if(DU.ilk){ DU.ilk=false; if(S.hp<m.me[0]-1){ netSend({t:'du',a:'z',n:Math.floor(m.me[0]-S.hp)}); m.me[0]=S.hp; } } if(!S.dead) S.hp=Math.min(m.me[0],Math.max(maxHP(),m.me[1])); if(DU.m){ DU.m.hp=m.he[0]; DU.m.maxHp=m.he[1]; } return; }
   if(m.a==='h'){ duShow(m); return; }
   if(m.a==='st'&&m.k==='sil'){ const L=m2Loop.on||{}, on=m.v===NET.id?'b':'r'+m.v; for(const k in L) if(k.startsWith(on)&&M2AFX[k.slice(on.length)]!==undefined){ if(L[k].I) L[k].I.stop=true; delete L[k]; } if(m.v===NET.id){ S.ua={}; S.auraT=0; S.buff=0; S.rageT=0; S.bfx={}; if(S.stlT>0){ S.stlT=0; stealthLook(false); } buffBar(); say('Güçlendirmelerin kaldırıldı.','c-bad'); } return; }
-  if(m.a==='st'){ const ben=m.v===NET.id, o=ben?duMe():DU.m; if(!o) return; const ad={stun:'SERSEMLEDİ',slow:'YAVAŞLADI',poison:'ZEHİRLENDİ',fire:'YANIYOR'}[m.k]; m2MobLoop(o,m.k,m.d,1); popup(ad+(ben&&m.k!=='fire'?'N':''),o.group.position.clone().setY(o.group.position.y+2.6),'bwarn'); if(ben&&m.k==='stun') PST.st=time+m.d; if(ben&&m.k==='slow') PST.sl=time+m.d; return; }
+  if(m.a==='st'){ const ben=m.v===NET.id, o=ben?duMe():DU.sav?lsMob(m.v):DU.m; if(!o) return; const ad={stun:'SERSEMLEDİ',slow:'YAVAŞLADI',poison:'ZEHİRLENDİ',fire:'YANIYOR'}[m.k]; m2MobLoop(o,m.k,m.d,1); popup(ad+(ben&&m.k!=='fire'?'N':''),o.group.position.clone().setY(o.group.position.y+2.6),'bwarn'); if(ben&&m.k==='stun') PST.st=time+m.d; if(ben&&m.k==='slow') PST.sl=time+m.d; return; }
   if(m.a==='son'){ const yen=m.k===NET.id; say(m.m,yen?'c-xp':m.k?'c-bad':'c-sys'); DU.srv=true; duEnd(); if(m.k&&!yen&&!S.dead) killPlayer(); DU.srv=false; return; }
   if(m.a==='b'){ if(r) rCast(r,m.k,m.tr|0,m.d|0); } }
 /* hasar sonucu: bayrak 1 kritik · 2 delici · 4 blok · 8 kaçtı · 16 süreli · 32 yansıma */
-function duShow(m){ if(!DU.on) return; const ben=m.v===NET.id, o=ben?duMe():DU.m; if(!o) return; const at=o.group.position.clone().setY(o.group.position.y+2.15), f=m.f|0;
+function duShow(m){ if(!DU.on) return; const ben=m.v===NET.id, o=ben?duMe():DU.sav?lsMob(m.v):DU.m; if(!o) return; const at=o.group.position.clone().setY(o.group.position.y+2.15), f=m.f|0;
   if(ben){ if(!S.dead) S.hp=Math.min(S.hp,m.hp); } else { o.hp=m.hp; o.maxHp=m.mx; o.pHit=8; }
   if(f&12){ popup(f&4?'BLOK':'KAÇTI',at,'heal'); return; }
   popup(String(m.n),at,ben?'me':f&16?'dot':(f&1?'crit':'hit')+(f&2?' pen':'')); if(f&16) return; m2HitFx(o,!!(f&1),!!(f&2)); 
@@ -8423,7 +8469,7 @@ function clickAt(cx,cy){
   if(S.dead||!playerGroup.userData.ready) return;
   pointerRay(cx,cy);
   let h=ray.intersectObjects(mobHits,false).filter(i=>!i.object.userData.mob.dead||false);
-  const rp=NET.on&&netPick(); if(rp&&DU.on&&DU.id===rp.r.id&&DU.m){ P.target=DU.m; P.passive=false; P.dest=null; P.npc=null; return; } if(rp&&!(h.length&&h[0].distance<rp.d&&!h[0].object.userData.mob?.pvp)){ P.target=null; P.npc=null; tbOpen(rp.r); return; }
+  const rp=NET.on&&netPick(); if(rp&&DU.on&&DU.id===rp.r.id&&DU.m){ P.target=DU.m; P.passive=false; P.dest=null; P.npc=null; return; } if(rp&&LS.on){ const q=lsMob(rp.r.id); if(q){ P.target=q; P.passive=false; P.dest=null; P.npc=null; return; } } if(rp&&!(h.length&&h[0].distance<rp.d&&!h[0].object.userData.mob?.pvp)){ P.target=null; P.npc=null; tbOpen(rp.r); return; }
   const sp_=NET.on&&pzPick(); if(sp_&&!(h.length&&h[0].distance<sp_.d)){ pzGo(sp_.s); return; }
   if(h.length) tbClose();
   if(h.length){ const m=h[0].object.userData.mob; if(isStoneM(m)||true){ if(P.target!==m&&P.atk&&P.atk.combo&&!P.atk.skill) P.atk=null; P.target=m; P.passive=false; P.dest=null; P.npc=null; return; } }
@@ -8722,7 +8768,7 @@ function dropOnSmith(x,y,ref){
   if(smithNPC.dw) playSmith(smithNPC,smithNPC.dw.A.sword_swing?'sword_swing':'wave');
   { const it=slotAt(ref); if(it&&(it.u|0)>=9&&m2TrOf(it)){ say(`Demirci: Ben yalnız artı basarım. ${ITEMS[it.id].name} +9 eşyanı Jae-Seon Kim bir üst eşyaya dönüştürür.`,'c-sys'); return true; } }   // dönüşümler (item_proto +9 REFINE) Jae-Seon Kim Küp'ünde
   openUpg(ref); return true; }
-function closeWins(){ if(TGD.v) tgdShow(0); $('gpw').classList.add('hidden'); $('gph').classList.add('hidden'); $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew','wkw','sashw','sbw','sysd','sopt','gopt','bpw','gmw','glw','gln','gld','glr','gsw','gli']){ const e=$(w); if(e) e.classList.add('hidden'); } }
+function closeWins(){ if(TGD.v) tgdShow(0); $('gpw').classList.add('hidden'); $('gph').classList.add('hidden'); $('gfxw').classList.add('hidden'); $('mw').classList.add('hidden'); $('shop').classList.add('hidden'); for(const w of ['avw','biow','bsw','mkw','dsw','cubew','wkw','sashw','sbw','sysd','sopt','gopt','bpw','gmw','glw','gln','gld','glr','gsw','gli','gvd']){ const e=$(w); if(e) e.classList.add('hidden'); } }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-win],[data-close],[data-buy],[data-sbuy],[data-kbuy],[data-stat],[data-skup],[data-skact],[data-tab],[data-use],[data-ipg],[data-sksel],[data-lbuy],[data-abuy],[data-belt],#upg'); if(!t) return;
   if(t.dataset.belt!==undefined){ BELTOPEN=t.dataset.belt==='1'; renderMenu(true); return; }
@@ -10763,7 +10809,7 @@ let MMZ=1; try{ MMZ=Math.min(2,Math.max(.5,+localStorage.getItem('m2_mmz')||1));
 function mobDiffCol(m){ const d=m.lvl-S.lvl; return d>=3?'#ff4a3a':d>=-4?'#ffd24a':'#7ad16a'; }   // zor (kırmızı) / denk (sarı) / kolay (yeşil)
 let _huntT=0, _hunt=null;
 function nearestHunt(){ const now=performance.now(); if(now-_huntT<600&&_hunt) return _hunt; _huntT=now;   // seviyene uygun en yakın canavar (yoksa en yakın canavar)
-  let best=null, bd=1e9, any=null, ad=1e9; for(const m of mobs){ if(m.dead||m.pvp||isStoneM(m)||m.T.boss) continue; const d=Math.hypot(m.group.position.x-P.pos.x,m.group.position.z-P.pos.z); const df=m.lvl-S.lvl;
+  let best=null, bd=1e9, any=null, ad=1e9; for(const m of mobs){ if(m.dead||m.pvp&&!LS.on||isStoneM(m)||m.T.boss) continue; const d=Math.hypot(m.group.position.x-P.pos.x,m.group.position.z-P.pos.z); const df=m.lvl-S.lvl;
     if(df>=-5&&df<=3&&d<bd){ bd=d; best=m; } if(d<ad){ ad=d; any=m; } }
   const t=best||any; _hunt=t?{x:t.group.position.x,z:t.group.position.z,d:best?bd:ad}:null; return _hunt; }
 /* orijinal mini harita resimleri (<harita>/XXXYYY/minimap.dds, alan başına 256×256; 1 piksel = 1 m) → m2/<harita>/mini.webp */
