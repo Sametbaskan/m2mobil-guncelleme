@@ -1673,7 +1673,7 @@ document.getElementById('splImg').src=VBG.url(VBG.a);
 /* ===== Oyun içi güncelleme (OTA): açılışta herkese açık güncelleme deposundaki listeye bakar, yalnız değişen dosyaları
    files/ota/ altına indirir (APK'daki dosyanın yerine MainActivity bunları sunar), sonra oyunu yeniden yükler.
    İndirme yarıda kalırsa eski çalışan sürüm aynen kalır (önce ota_new'a iner, bittiğinde yer değiştirir). */
-window.OTA_SELF=1798793343;   // yayında bu dosyanın sürümüyle değiştirilir
+window.OTA_SELF=1798810414;   // yayında bu dosyanın sürümüyle değiştirilir
 let GT=0; window.OTA_GATE=new Promise(r=>{ window.__otaGate=r; GT=setTimeout(r,9000); });   // oyun yüklemesi (boot) bunu bekler: güncelleme yoksa hemen, varsa indirme bitip sayfa yenilenene dek
 const gate=()=>{ clearTimeout(GT); window.__otaGate&&window.__otaGate(); };
 (function(){ const C=window.Capacitor;
@@ -4107,6 +4107,7 @@ const M2ARM={key:null,mesh:[],json:{},pend:{},fail:{},tex:{}};
 function m2ArmTex(cls,k){ const u=M2ARM_TEX[cls]&&M2ARM_TEX[cls][k]; if(!u) return null; if(!M2ARM.tex[u]){ const t=new THREE.TextureLoader().load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI(); M2ARM.tex[u]=t; } return M2ARM.tex[u]; }
 /* ===== Metin2 aynasal parlama (EterGrnLib/Material.cpp __ApplySpecularRenderState) — zırh, kuşak:
    renk = doku × ışık + (doku alfası × güç) × küre haritası; küre haritası kamera uzayındaki yansıma vektörünün x,y'si ile okunur ve her karede 0,007 kayar (TranslateSpecularMatrix → akan parlama).
+   Metin2 toplamayı ekran renginde (gama) yapar; doğrusal ışıkta eklemek parlamayı ~3 kat güçlendirip deseni beyazla kapatıyordu → boyasız yansıma gama uzayında eklenir.
    Küre haritaları: 0 = ymir work/special/spheremap.jpg (zırh), 1 = spheremap01.jpg (silah/kuşak).
    Zırh gücü = item_proto "Specular" / 100 (çoğu zırhta +4..+9: 30/40/50/65/80/100); kuşak: 0,65, emiş %19+ ise 1,0 (InstanceBase::SetSash). Alfa maskeleri özgün DDS dosyalarından. */
 const M2SPEC_DEF=[0,0,0,0,30,40,50,65,80,100], M2SPEC_EX={"7050":[0,0,0,30,40,50,65,80,100,100],"9000":[0,40,40,40,40,0,0,0,0,0],"9500":[0,40,40,40,40,40,0,0,0,0],"11300":[80,80,80,80,80,80,80,80,80,80],"11500":[80,80,80,80,80,80,80,80,80,80],"11700":[80,80,80,80,80,80,80,80,80,80],"11950":[0,100,100,100,100,0,0,0,0,0],"11970":[0,100,100,100,100,0,0,0,0,0],"12000":[80,80,80,80,80,80,80,80,80,80],"7200":[0,0,0,0,0,0,0,0,0,0],"8000":[0,0,0,0,0,0,0,0,0,0],"11000":[0,0,0,0,0,0,0,0,0,0],"11010":[0,0,0,0,0,0,0,0,0,0],"11020":[0,0,0,0,0,0,0,0,0,0],"11030":[0,0,0,0,0,0,0,0,0,0],"11900":[0,0,0,0,0,0,0,0,0,0],"11910":[0,0,0,0,0,0,0,0,0,0],"50200":[0,0,0,0,0,0,0,0,0,0]};
@@ -4125,7 +4126,7 @@ function m2Spec(mat,sph,pow,mask,tint){ if(!mat) return; const U=mat.userData.sp
       .replace('#include <project_vertex>','#include <project_vertex>\n{ vec3 spR=reflect(normalize(mvPosition.xyz),normalize(transformedNormal)); vSpUV=vec2(spR.x+uSpT,-(spR.y+uSpT)); }');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uSph; uniform sampler2D uSpM; uniform float uSpP; uniform float uSpK; uniform float uSpC; varying vec2 vSpUV;')
       .replace('#include <map_fragment>','#include <map_fragment>\nfloat spAl=diffuseColor.a;')
-      .replace('#include <opaque_fragment>','if(uSpP>0.){ float spA=uSpK>1.5?1.:uSpK>.5?texture2D(uSpM,vMapUv).r:spAl; outgoingLight+=texture2D(uSph,vSpUV).rgb*spA*uSpP*mix(vec3(1.),diffuseColor.rgb*2.2,uSpC); }\n#include <opaque_fragment>'); };
+      .replace('#include <opaque_fragment>','if(uSpP>0.){ float spA=uSpK>1.5?1.:uSpK>.5?texture2D(uSpM,vMapUv).r:spAl; vec3 spS=texture2D(uSph,vSpUV).rgb; if(uSpC>.5) outgoingLight+=spS*spA*uSpP*diffuseColor.rgb*2.2; else { vec3 spG=pow(max(outgoingLight,0.),vec3(1./2.2))+pow(spS,vec3(1./2.2))*spA*uSpP; outgoingLight=pow(spG,vec3(2.2)); } }\n#include <opaque_fragment>'); };
   mat.customProgramCacheKey=function(){ return (pk?pk.call(this):'')+'|m2sp'; }; mat.needsUpdate=true; }
 /* pc_* kostümleri ikili (.bin, tools/m2kostum/arm2bin.py): JSON ile aynı yapıya açılır */
 function m2ArmBin(buf){ const dv=new DataView(buf), hl=dv.getUint32(0,true), M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))); let o=(4+hl+3)&~3; const take=(Ty,n)=>{ const a=new Ty(buf,o,n); o=(o+a.byteLength+3)&~3; return a; };
